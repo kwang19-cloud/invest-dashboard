@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""建置「投資交易研究檢視台」單檔離線響應式 HTML 與 index.md 索引總表。"""
+"""建置「投資交易決策座艙」單檔離線響應式 HTML 與 index.md 索引總表（三層架構）。"""
 
 from __future__ import annotations
 
@@ -30,6 +30,12 @@ TYPE_ORDER = {
     "背景框架": 5,
 }
 
+LIGHT_LABEL_DEFAULT = {
+    "green": "綠燈順風",
+    "yellow": "黃燈警戒",
+    "red": "紅燈防禦",
+}
+
 
 def _to_str_list(val: Any) -> list[str]:
     if isinstance(val, list):
@@ -37,6 +43,10 @@ def _to_str_list(val: Any) -> list[str]:
     if isinstance(val, str) and val.strip():
         return [p.strip() for p in re.split(r"[,、，]", val) if p.strip()]
     return []
+
+
+def _date_sort_key(date_str: str) -> int:
+    return int(date_str.replace("-", "")) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_str) else 0
 
 
 def _extract_summary(body: str, fallback: str = "") -> str:
@@ -64,6 +74,9 @@ def _load_notes(processed_dir: Path) -> list[dict[str, Any]]:
         date = str(meta.get("date") or "")
         ntype = str(meta.get("type") or "背景知識")
         status = str(meta.get("status") or "追蹤中")
+        superseded_by = str(meta.get("superseded_by") or "")
+        linked_theme = str(meta.get("linked_theme") or "")
+        is_historical = status == "歷史快照" or bool(superseded_by)
         assets = _to_str_list(meta.get("assets")) or ["跨資產"]
         tags = _to_str_list(meta.get("tags"))
         tickers = _to_str_list(meta.get("tickers"))
@@ -83,6 +96,9 @@ def _load_notes(processed_dir: Path) -> list[dict[str, Any]]:
                 "date": date,
                 "type": ntype,
                 "status": status,
+                "isHistorical": is_historical,
+                "supersededBy": superseded_by,
+                "linkedTheme": linked_theme,
                 "assets": assets,
                 "tags": tags,
                 "tickers": tickers,
@@ -95,28 +111,49 @@ def _load_notes(processed_dir: Path) -> list[dict[str, Any]]:
                 "driveUrl": drive_url,
                 "bodyHtml": markdown_to_html(body),
                 "searchText": " ".join(
-                    [title, summary, ntype, " ".join(assets), " ".join(tags), " ".join(tickers), transmission, falsification, re.sub(r"\s+", " ", body[:4000])]
+                    [
+                        title,
+                        summary,
+                        ntype,
+                        status,
+                        " ".join(assets),
+                        " ".join(tags),
+                        " ".join(tickers),
+                        transmission,
+                        falsification,
+                        re.sub(r"\s+", " ", body[:4000]),
+                    ]
                 ).lower(),
             }
         )
 
-    notes.sort(key=lambda x: (TYPE_ORDER.get(x["type"], 9), "" if not x["date"] else f"~{x['date']}"), reverse=False)
-    # 同一類型內依日期新到舊排序，整體則保留焦點優先順序
-    notes.sort(key=lambda x: (0 if x["type"] != "背景框架" else 1, -(int(x["date"].replace("-", "")) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x["date"]) else 0), TYPE_ORDER.get(x["type"], 9), x["title"]))
+    notes.sort(
+        key=lambda x: (
+            0 if (x["type"] != "背景框架" and not x["isHistorical"]) else (1 if x["isHistorical"] else 2),
+            -_date_sort_key(x["date"]),
+            TYPE_ORDER.get(x["type"], 9),
+            x["title"],
+        )
+    )
     return notes
 
 
-def _load_outputs(outputs_dir: Path) -> list[dict[str, Any]]:
+def _load_outputs_and_themes(outputs_dir: Path) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    themes: list[dict[str, Any]] = []
     outputs: list[dict[str, Any]] = []
     if not outputs_dir.exists():
-        return outputs
+        return themes, outputs
+
     for path in sorted(outputs_dir.glob("*.md")):
         raw = path.read_text(encoding="utf-8")
         meta, body = parse_frontmatter(raw)
+        kind = str(meta.get("kind") or "")
+        is_theme = kind == "living_theme" or path.name.lower().startswith("theme_")
+
         title = str(meta.get("title") or path.stem)
         date = str(meta.get("date") or "")
+        updated = str(meta.get("updated") or date)
         version = str(meta.get("version") or "v1")
-        status = str(meta.get("status") or "已完成")
         assets = _to_str_list(meta.get("assets")) or ["跨資產"]
         tags = _to_str_list(meta.get("tags"))
         tickers = _to_str_list(meta.get("tickers"))
@@ -124,39 +161,75 @@ def _load_outputs(outputs_dir: Path) -> list[dict[str, Any]]:
         falsification = str(meta.get("falsification") or "")
         summary = _extract_summary(body, str(meta.get("summary") or ""))
         drive_url = str(meta.get("drive_url") or meta.get("drive_archive_url") or "")
-        source_whiteboard = str(meta.get("source_whiteboard") or "")
         is_sample = bool(meta.get("is_sample", False)) or "[範例]" in title or "範例" in path.name
 
-        has_checklist = "假設驗證清單" in body
-        has_bear_test = "空方壓力測試" in body
-        has_options = "交易策略選項" in body
+        if is_theme:
+            risk_light = str(meta.get("risk_light") or "yellow").lower()
+            if risk_light not in ("green", "yellow", "red"):
+                risk_light = "yellow"
+            theme_id = str(meta.get("theme_id") or path.stem)
+            themes.append(
+                {
+                    "id": path.stem,
+                    "themeId": theme_id,
+                    "filename": path.name,
+                    "title": title,
+                    "date": date,
+                    "updated": updated,
+                    "version": version,
+                    "stance": str(meta.get("stance") or "觀察追蹤中"),
+                    "riskLight": risk_light,
+                    "riskLightLabel": str(meta.get("risk_light_label") or LIGHT_LABEL_DEFAULT[risk_light]),
+                    "assets": assets,
+                    "tags": tags,
+                    "tickers": tickers,
+                    "tickersLong": _to_str_list(meta.get("tickers_long")),
+                    "tickersWatch": _to_str_list(meta.get("tickers_watch")),
+                    "tickersAvoid": _to_str_list(meta.get("tickers_avoid")),
+                    "transmission": transmission,
+                    "falsification": falsification,
+                    "summary": summary,
+                    "entryTriggers": _to_str_list(meta.get("entry_triggers")),
+                    "exitTriggers": _to_str_list(meta.get("exit_triggers")),
+                    "downsideRisks": _to_str_list(meta.get("downside_risks")),
+                    "deltaLog": _to_str_list(meta.get("delta_log")),
+                    "nextOptions": _to_str_list(meta.get("next_options")),
+                    "evidenceFiles": _to_str_list(meta.get("evidence_files")),
+                    "driveUrl": drive_url,
+                    "isSample": is_sample,
+                    "bodyHtml": markdown_to_html(body),
+                }
+            )
+        else:
+            status = str(meta.get("status") or "已完成")
+            outputs.append(
+                {
+                    "id": path.stem,
+                    "filename": path.name,
+                    "title": title,
+                    "date": date,
+                    "version": version,
+                    "status": status,
+                    "assets": assets,
+                    "tags": tags,
+                    "tickers": tickers,
+                    "transmission": transmission,
+                    "falsification": falsification,
+                    "summary": summary,
+                    "isSample": is_sample,
+                    "driveUrl": drive_url,
+                    "sourceWhiteboard": str(meta.get("source_whiteboard") or ""),
+                    "hasChecklist": "假設驗證清單" in body,
+                    "hasBearTest": "空方壓力測試" in body,
+                    "hasOptions": "交易策略選項" in body,
+                    "bodyHtml": markdown_to_html(body),
+                    "searchText": " ".join([title, summary, " ".join(assets), " ".join(tags), " ".join(tickers), transmission, falsification]).lower(),
+                }
+            )
 
-        outputs.append(
-            {
-                "id": path.stem,
-                "filename": path.name,
-                "title": title,
-                "date": date,
-                "version": version,
-                "status": status,
-                "assets": assets,
-                "tags": tags,
-                "tickers": tickers,
-                "transmission": transmission,
-                "falsification": falsification,
-                "summary": summary,
-                "isSample": is_sample,
-                "driveUrl": drive_url,
-                "sourceWhiteboard": source_whiteboard,
-                "hasChecklist": has_checklist,
-                "hasBearTest": has_bear_test,
-                "hasOptions": has_options,
-                "bodyHtml": markdown_to_html(body),
-                "searchText": " ".join([title, summary, " ".join(assets), " ".join(tags), " ".join(tickers), transmission, falsification]).lower(),
-            }
-        )
-    outputs.sort(key=lambda x: (-(int(x["date"].replace("-", "")) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x["date"]) else 0), x["title"]))
-    return outputs
+    themes.sort(key=lambda x: (-_date_sort_key(x["updated"]), x["title"]))
+    outputs.sort(key=lambda x: (-_date_sort_key(x["date"]), x["title"]))
+    return themes, outputs
 
 
 def _load_whiteboards(whiteboard_dir: Path) -> list[dict[str, Any]]:
@@ -174,11 +247,7 @@ def _load_whiteboards(whiteboard_dir: Path) -> list[dict[str, Any]]:
         updated = str(meta.get("updated") or date)
         status = str(meta.get("status") or "pending")
         version = str(meta.get("version") or "v1")
-        assets = _to_str_list(meta.get("assets"))
-        tags = _to_str_list(meta.get("tags"))
-        tickers = _to_str_list(meta.get("tickers"))
         last_output = str(meta.get("last_output") or "")
-        drive_url = str(meta.get("drive_url") or "")
         is_sample = bool(meta.get("is_sample", False)) or "[範例]" in title or "sample" in path.name.lower()
 
         boards.append(
@@ -190,18 +259,18 @@ def _load_whiteboards(whiteboard_dir: Path) -> list[dict[str, Any]]:
                 "updated": updated,
                 "status": status,
                 "version": version,
-                "assets": assets,
-                "tags": tags,
-                "tickers": tickers,
+                "assets": _to_str_list(meta.get("assets")),
+                "tags": _to_str_list(meta.get("tags")),
+                "tickers": _to_str_list(meta.get("tickers")),
                 "lastOutput": last_output,
                 "lastOutputId": Path(last_output).stem if last_output else "",
-                "driveUrl": drive_url,
+                "driveUrl": str(meta.get("drive_url") or ""),
                 "isSample": is_sample,
                 "bodyText": clean_body,
                 "bodyHtml": markdown_to_html(clean_body),
             }
         )
-    boards.sort(key=lambda x: (0 if x["status"] != "completed" else 1, -(int(x["updated"].replace("-", "")) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x["updated"]) else 0), x["title"]))
+    boards.sort(key=lambda x: (0 if x["status"] != "completed" else 1, -_date_sort_key(x["updated"]), x["title"]))
     return boards
 
 
@@ -217,37 +286,56 @@ def _load_whiteboard_template(template_path: Path | None) -> str:
 
 def _build_index_md(
     generated_at: str,
+    themes: list[dict[str, Any]],
     notes: list[dict[str, Any]],
     outputs: list[dict[str, Any]],
     whiteboards: list[dict[str, Any]],
 ) -> str:
-    focus_notes = [n for n in notes if n["type"] != "背景框架"]
+    latest_evidence = [n for n in notes if n["type"] != "背景框架" and not n["isHistorical"]]
+    historical_notes = [n for n in notes if n["isHistorical"]]
     framework_notes = [n for n in notes if n["type"] == "背景框架"]
     pending_wb = [w for w in whiteboards if w["status"] != "completed"]
 
     lines = [
-        "# 投資交易研究檢視台｜索引總表（index.md）",
+        "# 投資交易決策座艙｜索引總表（index.md）",
         "",
         f"> **最後更新（台灣時間）**：{generated_at}",
-        f"> **統計**：筆記總數 **{len(notes)}** 筆（焦點研究 **{len(focus_notes)}**／背景框架 **{len(framework_notes)}**）｜策略報告 **{len(outputs)}** 篇｜白板 **{len(whiteboards)}** 份（待擴寫 **{len(pending_wb)}**）",
+        f"> **統計**：活主線 **{len(themes)}** 條｜最新證據 **{len(latest_evidence)}** 篇（歷史快照 **{len(historical_notes)}**／框架 **{len(framework_notes)}**）｜策略報告 **{len(outputs)}** 篇｜白板 **{len(whiteboards)}** 份（待擴寫 **{len(pending_wb)}**）",
         "",
         "---",
         "",
-        "## 一、正式策略報告（05_Outputs_結論與策略）",
+        "## 一、決策座艙｜活躍跨資產主線（Living Theses）",
         "",
     ]
+    if themes:
+        for t in themes:
+            icon = {"green": "🟢", "yellow": "🟡", "red": "🔴"}.get(t["riskLight"], "🟡")
+            lines.extend(
+                [
+                    f"### {icon} {t['title']}（{t['version']}｜更新 {t['updated']}）",
+                    f"- **當前立場**：{t['stance']}",
+                    f"- **風險燈號**：{t['riskLightLabel']}",
+                    f"- **機會標的**：優先 `{', '.join(t['tickersLong'])}`｜驗證 `{', '.join(t['tickersWatch'])}`｜避開 `{', '.join(t['tickersAvoid'])}`",
+                    f"- **跨資產傳導鏈**：{t['transmission']}",
+                    f"- **失效條件**：{t['falsification']}",
+                    "",
+                ]
+            )
+    else:
+        lines.append("（目前尚無活躍主線）")
+
+    lines.extend(["## 二、單題策略報告（memo_*.md）", ""])
     if outputs:
         lines.append("| 日期 | 版本 | 報告標題 | 受影響資產 | 跨資產傳導鏈 | 檔名 |")
         lines.append("| :--- | :---: | :--- | :--- | :--- | :--- |")
         for o in outputs:
-            sample = "[範例] " if o["isSample"] else ""
             lines.append(
-                f"| {o['date']} | {o['version']} | {sample}{o['title']} | {'、'.join(o['assets'])} | {o['transmission']} | `{o['filename']}` |"
+                f"| {o['date']} | {o['version']} | {o['title']} | {'、'.join(o['assets'])} | {o['transmission']} | `{o['filename']}` |"
             )
     else:
-        lines.append("（目前尚無正式策略報告）")
+        lines.append("（目前尚無單題策略報告，可從白板區發動步驟 C 產出）")
 
-    lines.extend(["", "## 二、白板骨架追蹤（04_Whiteboard_白板組織）", ""])
+    lines.extend(["", "## 三、白板骨架追蹤（04_Whiteboard_白板組織）", ""])
     if whiteboards:
         lines.append("| 更新日 | 狀態 | 版本 | 白板標題 | 對應策略報告 | 檔名 |")
         lines.append("| :--- | :---: | :---: | :--- | :--- | :--- |")
@@ -256,23 +344,28 @@ def _build_index_md(
             out_ref = f"`{w['lastOutput']}`" if w["lastOutput"] else "—"
             lines.append(f"| {w['updated']} | {st} | {w['version']} | {w['title']} | {out_ref} | `{w['filename']}` |")
     else:
-        lines.append("（目前尚無白板骨架）")
+        lines.append("（目前尚無待處理白板骨架）")
 
-    lines.extend(["", "## 三、焦點研究筆記（點子／假設／事件／市場結論）", ""])
-    lines.append("| 日期 | 類型 | 標題 | 資產 | 主題標籤 | 推翻／失效條件 |")
-    lines.append("| :--- | :---: | :--- | :--- | :--- | :--- |")
-    for n in focus_notes:
-        sample = "[範例] " if n["isSample"] else ""
+    lines.extend(["", "## 四、最新證據與結論（已隱藏歷史快照與框架）", ""])
+    lines.append("| 日期 | 類型 | 標題 | 關聯主線 | 資產 | 推翻／失效條件 |")
+    lines.append("| :--- | :---: | :--- | :---: | :--- | :--- |")
+    for n in latest_evidence:
         falsify = n["falsification"].replace("|", "／")
-        lines.append(
-            f"| {n['date']} | {n['type']} | {sample}{n['title']} | {'、'.join(n['assets'])} | {' '.join(n['tags'])} | {falsify} |"
-        )
+        lt = f"`{n['linkedTheme']}`" if n["linkedTheme"] else "—"
+        lines.append(f"| {n['date']} | {n['type']} | {n['title']} | {lt} | {'、'.join(n['assets'])} | {falsify} |")
 
-    lines.extend(["", "## 四、背景分析框架（核心方法論）", ""])
-    lines.append("| 日期 | 框架標題 | 資產 | 主題標籤 | 檔名 |")
-    lines.append("| :--- | :--- | :--- | :--- | :--- |")
+    if historical_notes:
+        lines.extend(["", "## 五、歷史快照（已被新版整合）", ""])
+        lines.append("| 日期 | 標題 | 取代檔案 |")
+        lines.append("| :--- | :--- | :--- |")
+        for n in historical_notes:
+            lines.append(f"| {n['date']} | {n['title']} | `{n['supersededBy']}` |")
+
+    lines.extend(["", "## 六、核心分析框架（常駐參考）", ""])
+    lines.append("| 日期 | 框架標題 | 資產 | 檔名 |")
+    lines.append("| :--- | :--- | :--- | :--- |")
     for n in framework_notes:
-        lines.append(f"| {n['date']} | {n['title']} | {'、'.join(n['assets'])} | {' '.join(n['tags'])} | `{n['filename']}` |")
+        lines.append(f"| {n['date']} | {n['title']} | {'、'.join(n['assets'])} | `{n['filename']}` |")
 
     lines.append("")
     return "\n".join(lines)
@@ -286,23 +379,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <meta name="robots" content="noindex, nofollow">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="apple-mobile-web-app-title" content="投資研究台">
+  <meta name="apple-mobile-web-app-title" content="投資決策座艙">
   <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1218" media="(prefers-color-scheme: dark)">
-  <title>投資交易研究檢視台</title>
+  <meta name="theme-color" content="#0a1117" media="(prefers-color-scheme: dark)">
+  <title>投資交易決策座艙</title>
   <style>
     :root {
       --bg: #f3f6f9;
       --surface: #ffffff;
       --surface-2: #eaf0f5;
-      --surface-3: #e0e8ef;
+      --surface-3: #dde6ee;
       --text: #0f172a;
       --text-2: #334155;
       --muted: #5b6b7f;
       --border: #d5e0ea;
       --accent: #0f766e;
-      --accent-hover: #0d645d;
       --accent-soft: #e6f5f3;
+      --green: #047857;
+      --green-soft: #ecfdf5;
       --blue: #1d4ed8;
       --blue-soft: #eff6ff;
       --amber: #b45309;
@@ -313,23 +407,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       --purple-soft: #f5f3ff;
       --slate: #475569;
       --slate-soft: #f1f5f9;
-      --shadow: 0 1px 4px rgba(15, 23, 42, 0.06), 0 6px 20px rgba(15, 23, 42, 0.04);
+      --shadow: 0 1px 4px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
       --radius: 14px;
-      --header-bg: rgba(243, 246, 249, 0.88);
+      --header-bg: rgba(243, 246, 249, 0.9);
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0a1117;
+        --bg: #091016;
         --surface: #111b24;
         --surface-2: #172430;
-        --surface-3: #1f3040;
+        --surface-3: #203142;
         --text: #eef3f8;
         --text-2: #cbd5e1;
         --muted: #93a4b6;
         --border: #233344;
         --accent: #2dd4bf;
-        --accent-hover: #5eead4;
         --accent-soft: rgba(45, 212, 191, 0.14);
+        --green: #34d399;
+        --green-soft: rgba(52, 211, 153, 0.14);
         --blue: #60a5fa;
         --blue-soft: rgba(96, 165, 250, 0.15);
         --amber: #fbbf24;
@@ -340,22 +435,23 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         --purple-soft: rgba(167, 139, 250, 0.15);
         --slate: #cbd5e1;
         --slate-soft: rgba(148, 163, 184, 0.14);
-        --shadow: 0 2px 12px rgba(0, 0, 0, 0.38);
-        --header-bg: rgba(10, 17, 23, 0.88);
+        --shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+        --header-bg: rgba(9, 16, 22, 0.9);
       }
     }
     :root[data-theme="dark"] {
-      --bg: #0a1117;
+      --bg: #091016;
       --surface: #111b24;
       --surface-2: #172430;
-      --surface-3: #1f3040;
+      --surface-3: #203142;
       --text: #eef3f8;
       --text-2: #cbd5e1;
       --muted: #93a4b6;
       --border: #233344;
       --accent: #2dd4bf;
-      --accent-hover: #5eead4;
       --accent-soft: rgba(45, 212, 191, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
       --blue: #60a5fa;
       --blue-soft: rgba(96, 165, 250, 0.15);
       --amber: #fbbf24;
@@ -366,8 +462,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       --purple-soft: rgba(167, 139, 250, 0.15);
       --slate: #cbd5e1;
       --slate-soft: rgba(148, 163, 184, 0.14);
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.38);
-      --header-bg: rgba(10, 17, 23, 0.88);
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+      --header-bg: rgba(9, 16, 22, 0.9);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -380,7 +476,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Sticky Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -405,17 +500,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #0f766e, #0284c7);
+      background: linear-gradient(135deg, #0f766e, #0369a1);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fff;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
       flex-shrink: 0;
-      letter-spacing: -0.5px;
     }
-    .brand-title { font-size: 16px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-title { font-size: 16px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .theme-btn {
       border: 1px solid var(--border);
@@ -427,27 +521,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
     }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 14px 14px 20px;
-    }
+    .container { max-width: 980px; margin: 0 auto; padding: 14px 14px 20px; }
 
-    /* KPI Grid */
+    /* KPI */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
       margin-bottom: 14px;
     }
-    @media (max-width: 560px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    @media (max-width: 560px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .kpi {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -455,14 +540,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       padding: 10px 12px;
       box-shadow: var(--shadow);
     }
-    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 500; }
-    .kpi-value { font-size: 22px; font-weight: 800; color: var(--text); line-height: 1.25; margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .kpi-sub { font-size: 11px; color: var(--accent); margin-top: 1px; }
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 22px; font-weight: 800; line-height: 1.25; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11px; color: var(--accent); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Segmented Tabs */
+    /* 4 Segmented Tabs */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -474,27 +559,171 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 9px 6px;
+      padding: 9px 4px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.16s ease;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .tab-btn.active {
       background: var(--surface);
       color: var(--accent);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
     }
-    .tab-count {
-      font-size: 11.5px;
-      font-weight: 600;
-      opacity: 0.85;
-      margin-left: 2px;
+    .tab-count { font-size: 11px; font-weight: 600; opacity: 0.8; }
+
+    /* Cockpit Theme Card */
+    .cockpit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cockpit-card.light-yellow { border-top: 4px solid #f59e0b; }
+    .cockpit-card.light-green { border-top: 4px solid #10b981; }
+    .cockpit-card.light-red { border-top: 4px solid #ef4444; }
+    .cockpit-head { display: flex; flex-direction: column; gap: 7px; }
+    .cockpit-title { font-size: 19px; font-weight: 850; line-height: 1.32; margin: 0; }
+    .stance-strip {
+      background: var(--accent-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border-left: 3.5px solid var(--accent);
+    }
+    .light-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 750;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .lb-yellow { background: var(--amber-soft); color: var(--amber); }
+    .lb-green { background: var(--green-soft); color: var(--green); }
+    .lb-red { background: var(--danger-soft); color: var(--danger); }
+
+    .cockpit-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
+    }
+    .block-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bucket-row { display: flex; flex-direction: column; gap: 7px; }
+    .bucket { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12.5px; }
+    .bucket-label { font-weight: 750; color: var(--muted); min-width: 68px; }
+    .tk-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .tk-long { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); }
+    .tk-watch { background: var(--blue-soft); color: var(--blue); }
+    .tk-avoid { background: var(--danger-soft); color: var(--danger); }
+
+    .timing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 680px) { .timing-grid { grid-template-columns: 1fr; } }
+    .timing-box {
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+    .timing-box.entry { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.35); }
+    .timing-box.exit { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.35); }
+    .timing-box ul, .risk-list, .delta-list { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.55; color: var(--text); }
+    .timing-box li, .risk-list li, .delta-list li { margin-bottom: 6px; }
+    .timing-box li:last-child, .risk-list li:last-child, .delta-list li:last-child { margin-bottom: 0; }
+
+    .option-list { display: flex; flex-direction: column; gap: 8px; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+    .copy-opt-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    /* Controls */
+    .cockpit-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .primary-btn {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 750;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    :root[data-theme="dark"] .primary-btn { color: #05201e; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .primary-btn { color: #05201e; } }
+    .ghost-link {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-2);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    /* Evidence Controls */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -527,17 +756,15 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       cursor: pointer;
       white-space: nowrap;
     }
-
-    /* Scope Quick Toggle */
-    .scope-row {
+    .scope-row, .chip-strip {
       display: flex;
       gap: 6px;
-      margin-top: 10px;
       overflow-x: auto;
       scrollbar-width: none;
       padding-bottom: 2px;
     }
-    .scope-row::-webkit-scrollbar { display: none; }
+    .scope-row { margin-top: 10px; }
+    .scope-row::-webkit-scrollbar, .chip-strip::-webkit-scrollbar { display: none; }
     .scope-pill {
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -550,33 +777,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .scope-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
+    .scope-pill.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
     :root[data-theme="dark"] .scope-pill.active { color: #05201e; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .scope-pill.active { color: #05201e; }
-    }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scope-pill.active { color: #05201e; } }
 
-    /* Filter Chip Groups */
     .filter-group { margin-top: 10px; }
-    .filter-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      margin-bottom: 5px;
-    }
-    .chip-strip {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 2px;
-    }
-    .chip-strip::-webkit-scrollbar { display: none; }
+    .filter-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.04em; margin-bottom: 5px; }
     .chip {
       border: 1px solid var(--border);
       background: var(--bg);
@@ -588,41 +794,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: all 0.14s ease;
     }
-    .chip.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .filter-toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-    .link-btn {
-      border: none;
-      background: none;
-      color: var(--accent);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      padding: 2px 4px;
-    }
+    .chip.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .filter-toggle-row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+    .link-btn { border: none; background: none; color: var(--accent); font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 2px 4px; }
 
-    /* Card List */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    @media (max-width: 720px) {
-      .card-grid { grid-template-columns: 1fr; }
-    }
+    /* Cards */
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 720px) { .card-grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -636,269 +815,69 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       transition: transform 0.12s ease, border-color 0.15s ease;
       text-align: left;
     }
-    .card:active { transform: scale(0.99); }
     .card:hover { border-color: var(--accent); }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .card.historical { opacity: 0.72; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .badge {
-      display: inline-block;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2.5px 8px;
-      border-radius: 999px;
-      line-height: 1.4;
-    }
+    .badge { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 999px; line-height: 1.4; }
     .b-idea { background: var(--accent-soft); color: var(--accent); }
     .b-hypo { background: var(--blue-soft); color: var(--blue); }
     .b-event { background: var(--amber-soft); color: var(--amber); }
     .b-concl { background: var(--purple-soft); color: var(--purple); }
     .b-fw { background: var(--slate-soft); color: var(--slate); }
+    .b-hist { background: var(--surface-3); color: var(--muted); }
+    .b-linked { background: var(--green-soft); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.35); cursor: pointer; }
     .b-sample { background: var(--amber-soft); color: var(--amber); border: 1px dashed var(--amber); }
     .b-done { background: var(--accent-soft); color: var(--accent); }
     .b-pending { background: var(--amber-soft); color: var(--amber); }
     .date-text { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .card-title { font-size: 16px; font-weight: 750; line-height: 1.38; margin: 0; color: var(--text); }
-    .card-summary { font-size: 13.5px; color: var(--text-2); line-height: 1.56; margin: 0; }
-    .chain-bar {
-      background: var(--accent-soft);
-      border-left: 3px solid var(--accent);
-      border-radius: 7px;
-      padding: 7px 10px;
-      font-size: 12.5px;
-      color: var(--text);
-      line-height: 1.45;
-    }
+    .card-title { font-size: 15.5px; font-weight: 750; line-height: 1.38; margin: 0; color: var(--text); }
+    .card-summary { font-size: 13.5px; color: var(--text-2); line-height: 1.54; margin: 0; }
+    .chain-bar { background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 7px; padding: 7px 10px; font-size: 12.5px; color: var(--text); line-height: 1.45; }
     .chain-bar strong { color: var(--accent); }
-    .falsify-bar {
-      background: var(--danger-soft);
-      border-left: 3px solid var(--danger);
-      border-radius: 7px;
-      padding: 7px 10px;
-      font-size: 12.5px;
-      color: var(--text);
-      line-height: 1.45;
-    }
+    .falsify-bar { background: var(--danger-soft); border-left: 3px solid var(--danger); border-radius: 7px; padding: 7px 10px; font-size: 12.5px; color: var(--text); line-height: 1.45; }
     .falsify-bar strong { color: var(--danger); }
     .meta-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 2px; }
-    .m-chip {
-      font-size: 11.5px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--surface-2);
-      color: var(--text-2);
-      font-weight: 500;
-    }
-    .m-chip.ticker {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      background: var(--surface-3);
-      color: var(--text);
-    }
+    .m-chip { font-size: 11.5px; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); color: var(--text-2); font-weight: 500; }
+    .m-chip.ticker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; background: var(--surface-3); color: var(--text); }
     .m-chip.asset { background: var(--blue-soft); color: var(--blue); font-weight: 600; }
-    .card-foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: var(--muted);
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-    }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding-top: 6px; border-top: 1px dashed var(--border); }
     .card-cta { color: var(--accent); font-weight: 700; }
 
     /* Whiteboard Banner */
-    .wb-banner {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .wb-banner { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
     .wb-banner-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .primary-btn {
-      border: none;
-      background: var(--accent);
-      color: #ffffff;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    :root[data-theme="dark"] .primary-btn { color: #05201e; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .primary-btn { color: #05201e; }
-    }
-    .wb-pre {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      font-size: 13px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      margin: 0;
-      color: var(--text-2);
-    }
+    .wb-pre { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; margin: 0; color: var(--text-2); }
 
-    /* Empty State */
-    .empty {
-      background: var(--surface);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 36px 20px;
-      text-align: center;
-      color: var(--muted);
-    }
+    .empty { background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); padding: 34px 18px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.65; }
 
-    /* Modal / Drawer */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(9, 15, 22, 0.58);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
+    /* Drawer */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(9, 15, 22, 0.58); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; }
     .modal-backdrop.open { display: flex; }
-    @media (min-width: 720px) {
-      .modal-backdrop.open { align-items: center; padding: 24px; }
-    }
-    .drawer {
-      background: var(--surface);
-      color: var(--text);
-      width: 100%;
-      max-width: 820px;
-      max-height: 92vh;
-      max-height: 92dvh;
-      border-radius: 18px 18px 0 0;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.25);
-    }
-    @media (min-width: 720px) {
-      .drawer { border-radius: 18px; max-height: 88vh; }
-    }
-    .drawer-head {
-      padding: 14px 16px 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
-      background: var(--surface);
-    }
+    @media (min-width: 720px) { .modal-backdrop.open { align-items: center; padding: 24px; } }
+    .drawer { background: var(--surface); color: var(--text); width: 100%; max-width: 820px; max-height: 92vh; max-height: 92dvh; border-radius: 18px 18px 0 0; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.28); }
+    @media (min-width: 720px) { .drawer { border-radius: 18px; max-height: 88vh; } }
+    .drawer-head { padding: 14px 16px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-shrink: 0; }
     .drawer-title { font-size: 17.5px; font-weight: 800; line-height: 1.35; margin: 6px 0 0; }
-    .close-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      font-size: 18px;
-      line-height: 1;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .drawer-body {
-      padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      font-size: 15.5px;
-      line-height: 1.72;
-    }
-    .drawer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
-    .action-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 7px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-    }
+    .close-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); width: 34px; height: 34px; border-radius: 999px; font-size: 18px; line-height: 1; cursor: pointer; flex-shrink: 0; }
+    .drawer-body { padding: 16px 16px calc(28px + env(safe-area-inset-bottom)); overflow-y: auto; -webkit-overflow-scrolling: touch; font-size: 15.5px; line-height: 1.72; }
+    .drawer-actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 12px; }
+    .action-link { display: inline-flex; align-items: center; gap: 5px; padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--accent); text-decoration: none; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .drawer-body h1 { font-size: 20px; margin: 1.1em 0 0.5em; }
-    .drawer-body h2 {
-      font-size: 17.5px;
-      margin: 1.4em 0 0.55em;
-      padding-bottom: 5px;
-      border-bottom: 2px solid var(--accent-soft);
-    }
+    .drawer-body h2 { font-size: 17.5px; margin: 1.4em 0 0.55em; padding-bottom: 5px; border-bottom: 2px solid var(--accent-soft); }
     .drawer-body h3 { font-size: 15.5px; margin: 1.1em 0 0.4em; color: var(--accent); }
-    .drawer-body h4 { font-size: 14.5px; margin: 0.9em 0 0.35em; }
     .drawer-body p { margin: 0 0 0.9em; }
     .drawer-body ul, .drawer-body ol { padding-left: 20px; margin: 0 0 0.9em; }
     .drawer-body li { margin-bottom: 0.4em; }
-    .drawer-body li.task-item { list-style: none; margin-left: -16px; }
-    .drawer-body .task-mark { color: var(--accent); font-weight: 700; }
-    .drawer-body blockquote {
-      margin: 0 0 1em;
-      padding: 10px 13px;
-      background: var(--surface-2);
-      border-left: 3px solid var(--accent);
-      border-radius: 8px;
-      color: var(--text-2);
-    }
-    .drawer-body blockquote p:last-child { margin-bottom: 0; }
-    .drawer-body code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.87em;
-      padding: 1.5px 5px;
-      border-radius: 5px;
-      background: var(--surface-2);
-    }
-    .drawer-body pre {
-      overflow-x: auto;
-      padding: 11px;
-      border-radius: 10px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
-      line-height: 1.5;
-    }
+    .drawer-body blockquote { margin: 0 0 1em; padding: 10px 13px; background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 8px; color: var(--text-2); }
+    .drawer-body code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.87em; padding: 1.5px 5px; border-radius: 5px; background: var(--surface-2); }
     .drawer-body hr { border: none; border-top: 1px solid var(--border); margin: 1.3em 0; }
-    .drawer-body a { color: var(--accent); text-decoration: none; font-weight: 600; }
     .table-wrap { overflow-x: auto; margin: 0 0 1em; border: 1px solid var(--border); border-radius: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 400px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 420px; }
     th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { background: var(--surface-2); font-weight: 700; }
     tr:last-child td { border-bottom: none; }
 
-    /* Highlighted memo special callout blocks */
-    .memo-section-card {
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin: 12px 0;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-    }
-    .memo-section-card.bear { background: var(--danger-soft); border-color: var(--danger); }
-    .memo-section-card.strat { background: var(--accent-soft); border-color: var(--accent); }
-
-    /* Toast */
     .toast {
       position: fixed;
       left: 50%;
@@ -915,18 +894,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       transition: all 0.2s ease;
       z-index: 90;
       white-space: nowrap;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    footer {
-      max-width: 980px;
-      margin: 18px auto 0;
-      padding: 0 14px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
+    footer { max-width: 980px; margin: 18px auto 0; padding: 0 14px; text-align: center; font-size: 12px; color: var(--muted); }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -934,9 +906,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-mark">IR</div>
+        <div class="brand-mark">PM</div>
         <div style="min-width:0">
-          <div class="brand-title">投資交易研究檢視台</div>
+          <div class="brand-title">投資交易決策座艙</div>
           <div class="brand-sub" id="updated-text">資料更新中…</div>
         </div>
       </div>
@@ -945,21 +917,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   </header>
 
   <main class="container">
-    <section class="kpi-grid" aria-label="研究總覽">
+    <section class="kpi-grid" aria-label="決策總覽">
       <div class="kpi">
-        <div class="kpi-label">研究筆記總數</div>
-        <div class="kpi-value" id="kpi-total">0</div>
-        <div class="kpi-sub" id="kpi-fw-sub">含 0 份框架</div>
+        <div class="kpi-label">活躍投資主線</div>
+        <div class="kpi-value" id="kpi-themes">0</div>
+        <div class="kpi-sub" id="kpi-themes-sub">—</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">焦點研究／結論</div>
-        <div class="kpi-value" id="kpi-focus">0</div>
-        <div class="kpi-sub">點子·假設·事件·結論</div>
+        <div class="kpi-label">最新焦點證據</div>
+        <div class="kpi-value" id="kpi-evidence">0</div>
+        <div class="kpi-sub" id="kpi-evidence-sub">已排除歷史快照與框架</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">策略報告</div>
+        <div class="kpi-label">單題策略報告</div>
         <div class="kpi-value" id="kpi-outputs">0</div>
-        <div class="kpi-sub">含空方壓力測試</div>
+        <div class="kpi-sub">步驟 C 深度備忘錄</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">白板追蹤</div>
@@ -969,30 +941,54 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </section>
 
     <nav class="tabs" role="tablist" aria-label="功能分頁">
-      <button type="button" class="tab-btn active" data-tab="notes" role="tab" aria-selected="true">研究筆記<span class="tab-count" id="tab-cnt-notes"></span></button>
+      <button type="button" class="tab-btn active" data-tab="cockpit" role="tab" aria-selected="true">決策座艙<span class="tab-count" id="tab-cnt-themes"></span></button>
       <button type="button" class="tab-btn" data-tab="outputs" role="tab" aria-selected="false">策略報告<span class="tab-count" id="tab-cnt-outputs"></span></button>
       <button type="button" class="tab-btn" data-tab="whiteboards" role="tab" aria-selected="false">白板追蹤<span class="tab-count" id="tab-cnt-wb"></span></button>
+      <button type="button" class="tab-btn" data-tab="notes" role="tab" aria-selected="false">證據框架<span class="tab-count" id="tab-cnt-notes"></span></button>
     </nav>
 
-    <!-- Tab 1: 研究筆記 -->
-    <section id="pane-notes" role="tabpanel">
+    <!-- Tab 1: 決策座艙 -->
+    <section id="pane-cockpit" role="tabpanel">
+      <div id="cockpit-list"></div>
+    </section>
+
+    <!-- Tab 2: 單題策略報告 -->
+    <section id="pane-outputs" role="tabpanel" class="hidden">
+      <div class="card-grid" id="outputs-list"></div>
+      <div class="empty hidden" id="outputs-empty">目前尚未有單題策略報告（已清理先前的 [範例] CPO 測試檔）。<br>可在「白板追蹤」複製範本丟入 `00_Inbox_輸入區`，或點選「決策座艙」中的下一步研究選項展開深度報告。</div>
+    </section>
+
+    <!-- Tab 3: 白板追蹤 -->
+    <section id="pane-whiteboards" role="tabpanel" class="hidden">
+      <div class="wb-banner">
+        <div class="wb-banner-head">
+          <div>
+            <div style="font-size:15.5px;font-weight:800;">手機快速新增 `[白板]` 骨架</div>
+            <div style="font-size:12.5px;color:var(--muted);">貼進 Google Docs 或捷徑丟入 `00_Inbox_輸入區`，每日 07:30 排程會自動歸入白板區並評估對主線的影響。</div>
+          </div>
+          <button type="button" class="primary-btn" id="copy-wb-btn">📋 複製 [白板] 範本</button>
+        </div>
+        <pre class="wb-pre" id="wb-template-pre"></pre>
+      </div>
+      <div class="card-grid" id="wb-list"></div>
+      <div class="empty hidden" id="wb-empty">目前尚無待擴寫白板骨架。</div>
+    </section>
+
+    <!-- Tab 4: 證據與框架庫 -->
+    <section id="pane-notes" role="tabpanel" class="hidden">
       <div class="panel">
         <div class="search-row">
-          <input type="search" id="search-input" class="search-input" placeholder="搜尋標題、Ticker、傳導鏈、標籤或內文…">
+          <input type="search" id="search-input" class="search-input" placeholder="搜尋證據、Ticker、傳導鏈、標籤或內文…">
           <button type="button" id="reset-filters" class="clear-btn">清除</button>
         </div>
 
         <div class="scope-row" id="scope-row">
-          <button type="button" class="scope-pill active" data-scope="focus">焦點研究（不含框架）</button>
-          <button type="button" class="scope-pill" data-scope="all">全部（含框架）</button>
-          <button type="button" class="scope-pill" data-scope="framework">僅背景框架</button>
+          <button type="button" class="scope-pill active" data-scope="latest">最新證據與結論</button>
+          <button type="button" class="scope-pill" data-scope="all">全部（含歷史快照）</button>
+          <button type="button" class="scope-pill" data-scope="framework">核心分析框架</button>
         </div>
 
         <div id="advanced-filters">
-          <div class="filter-group">
-            <div class="filter-label">筆記類型</div>
-            <div class="chip-strip" id="type-chips"></div>
-          </div>
           <div class="filter-group">
             <div class="filter-label">受影響資產（跨資產篩選）</div>
             <div class="chip-strip" id="asset-chips"></div>
@@ -1000,6 +996,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="filter-group">
             <div class="filter-label">驅動主題標籤</div>
             <div class="chip-strip" id="tag-chips"></div>
+          </div>
+          <div class="filter-group">
+            <div class="filter-label">資料類型</div>
+            <div class="chip-strip" id="type-chips"></div>
           </div>
         </div>
 
@@ -1010,33 +1010,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </div>
 
       <div class="card-grid" id="notes-list"></div>
-      <div class="empty hidden" id="notes-empty">沒有符合篩選條件的研究筆記，請試著清除部分條件或改為「全部（含框架）」。</div>
-    </section>
-
-    <!-- Tab 2: 策略報告 -->
-    <section id="pane-outputs" role="tabpanel" class="hidden">
-      <div class="card-grid" id="outputs-list"></div>
-      <div class="empty hidden" id="outputs-empty">目前尚未產生正式策略報告。</div>
-    </section>
-
-    <!-- Tab 3: 白板追蹤 -->
-    <section id="pane-whiteboards" role="tabpanel" class="hidden">
-      <div class="wb-banner">
-        <div class="wb-banner-head">
-          <div>
-            <div style="font-size:15.5px;font-weight:800;">手機快速新增 `[白板]` 骨架</div>
-            <div style="font-size:12.5px;color:var(--muted);">複製以下範本貼到文字或 Google Docs 丟進 `00_Inbox_輸入區`，排程會自動歸入白板區。</div>
-          </div>
-          <button type="button" class="primary-btn" id="copy-wb-btn">📋 複製 [白板] 範本</button>
-        </div>
-        <pre class="wb-pre" id="wb-template-pre"></pre>
-      </div>
-      <div class="card-grid" id="wb-list"></div>
-      <div class="empty hidden" id="wb-empty">目前尚無白板骨架。</div>
+      <div class="empty hidden" id="notes-empty">沒有符合篩選條件的底層證據或框架。</div>
     </section>
   </main>
 
-  <!-- Reading Drawer -->
   <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="drawer" id="drawer">
       <div class="drawer-head">
@@ -1053,20 +1030,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="toast" id="toast">已複製</div>
 
   <footer>
-    本檢視台已啟用 noindex 且零外部依賴，原始檔案保存於私密 Google Drive。<br>
-    內容僅供個人研究歸納使用，不含個人部位與金額資訊，亦不構成投資建議。
+    三層決策座艙：活躍主線 → 策略報告／白板 → 底層證據與框架。<br>
+    已啟用 noindex 且零外部依賴，原始檔案保存於私密 Google Drive，不含個人部位金額亦不構成投資建議。
   </footer>
 
   <script id="dashboard-data" type="application/json">__DASHBOARD_JSON__</script>
   <script>
     (function () {
       "use strict";
-      var rawText = document.getElementById("dashboard-data").textContent;
-      var DATA = JSON.parse(rawText);
+      var DATA = JSON.parse(document.getElementById("dashboard-data").textContent);
 
       var state = {
-        tab: "notes",
-        scope: "focus",
+        tab: "cockpit",
+        scope: "latest",
         query: "",
         types: new Set(),
         assets: new Set(),
@@ -1083,35 +1059,41 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           .replace(/"/g, "&quot;");
       }
 
-      function typeBadgeClass(t) {
-        if (t === "明確交易點子") return "b-idea";
-        if (t === "待驗證假設") return "b-hypo";
-        if (t === "催化劑事件") return "b-event";
-        if (t === "市場結論") return "b-concl";
-        return "b-fw";
-      }
-
       function toast(msg) {
         var el = document.getElementById("toast");
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toast._timer);
-        toast._timer = setTimeout(function () { el.classList.remove("show"); }, 2100);
+        toast._timer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { toast(successMsg); })
+            .catch(function () { fallbackCopy(text, successMsg); });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); toast(successMsg); }
+        catch (err) { toast("複製失敗，請長按手動複製"); }
+        document.body.removeChild(ta);
       }
 
       function applyTheme() {
         var root = document.documentElement;
         var btn = document.getElementById("theme-toggle");
-        if (state.theme === "dark") {
-          root.setAttribute("data-theme", "dark");
-          btn.textContent = "🌙 深色";
-        } else if (state.theme === "light") {
-          root.setAttribute("data-theme", "light");
-          btn.textContent = "☀️ 淺色";
-        } else {
-          root.removeAttribute("data-theme");
-          btn.textContent = "🌓 自動";
-        }
+        if (state.theme === "dark") { root.setAttribute("data-theme", "dark"); btn.textContent = "🌙 深色"; }
+        else if (state.theme === "light") { root.setAttribute("data-theme", "light"); btn.textContent = "☀️ 淺色"; }
+        else { root.removeAttribute("data-theme"); btn.textContent = "🌓 自動"; }
       }
 
       document.getElementById("theme-toggle").addEventListener("click", function () {
@@ -1121,29 +1103,166 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         applyTheme();
       });
 
+      function switchTab(tabName) {
+        state.tab = tabName;
+        document.querySelectorAll(".tab-btn").forEach(function (b) {
+          var active = b.getAttribute("data-tab") === tabName;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        document.getElementById("pane-cockpit").classList.toggle("hidden", tabName !== "cockpit");
+        document.getElementById("pane-outputs").classList.toggle("hidden", tabName !== "outputs");
+        document.getElementById("pane-whiteboards").classList.toggle("hidden", tabName !== "whiteboards");
+        document.getElementById("pane-notes").classList.toggle("hidden", tabName !== "notes");
+      }
+
+      function typeBadgeClass(t) {
+        if (t === "明確交易點子") return "b-idea";
+        if (t === "待驗證假設") return "b-hypo";
+        if (t === "催化劑事件") return "b-event";
+        if (t === "市場結論") return "b-concl";
+        return "b-fw";
+      }
+
+      function lightIcon(light) {
+        if (light === "green") return "🟢";
+        if (light === "red") return "🔴";
+        return "🟡";
+      }
+
       function initMeta() {
-        var focusCount = DATA.notes.filter(function (n) { return n.type !== "背景框架"; }).length;
-        var fwCount = DATA.notes.length - focusCount;
+        var latestEv = DATA.notes.filter(function (n) { return n.type !== "背景框架" && !n.isHistorical; }).length;
+        var histCount = DATA.notes.filter(function (n) { return n.isHistorical; }).length;
+        var fwCount = DATA.notes.filter(function (n) { return n.type === "背景框架"; }).length;
         var pendingWb = DATA.whiteboards.filter(function (w) { return w.status !== "completed"; }).length;
 
+        var yellowCnt = DATA.themes.filter(function (t) { return t.riskLight === "yellow"; }).length;
+        var redCnt = DATA.themes.filter(function (t) { return t.riskLight === "red"; }).length;
+        var lightSub = redCnt ? (redCnt + " 紅燈防禦") : (yellowCnt ? (yellowCnt + " 黃燈警戒") : "綠燈順風");
+
         document.getElementById("updated-text").textContent = "更新於 " + DATA.generatedAt;
-        document.getElementById("kpi-total").textContent = DATA.notes.length;
-        document.getElementById("kpi-fw-sub").textContent = "含 " + fwCount + " 份背景框架";
-        document.getElementById("kpi-focus").textContent = focusCount;
+        document.getElementById("kpi-themes").textContent = DATA.themes.length;
+        document.getElementById("kpi-themes-sub").textContent = lightSub;
+        document.getElementById("kpi-evidence").textContent = latestEv;
+        document.getElementById("kpi-evidence-sub").textContent = "另含 " + histCount + " 快照 / " + fwCount + " 框架";
         document.getElementById("kpi-outputs").textContent = DATA.outputs.length;
         document.getElementById("kpi-wb").textContent = DATA.whiteboards.length;
         document.getElementById("kpi-wb-sub").textContent = pendingWb + " 份待擴寫";
-        document.getElementById("tab-cnt-notes").textContent = " (" + DATA.notes.length + ")";
+
+        document.getElementById("tab-cnt-themes").textContent = " (" + DATA.themes.length + ")";
         document.getElementById("tab-cnt-outputs").textContent = " (" + DATA.outputs.length + ")";
         document.getElementById("tab-cnt-wb").textContent = " (" + DATA.whiteboards.length + ")";
+        document.getElementById("tab-cnt-notes").textContent = " (" + DATA.notes.length + ")";
         document.getElementById("wb-template-pre").textContent = DATA.whiteboardTemplate;
 
-        var scopes = document.querySelectorAll(".scope-pill");
-        scopes.forEach(function (btn) {
+        document.querySelectorAll(".scope-pill").forEach(function (btn) {
           var s = btn.getAttribute("data-scope");
-          if (s === "focus") btn.textContent = "焦點研究（" + focusCount + "）";
+          if (s === "latest") btn.textContent = "最新證據與結論（" + latestEv + "）";
           if (s === "all") btn.textContent = "全部（" + DATA.notes.length + "）";
-          if (s === "framework") btn.textContent = "僅背景框架（" + fwCount + "）";
+          if (s === "framework") btn.textContent = "核心分析框架（" + fwCount + "）";
+        });
+      }
+
+      function renderCockpit() {
+        var el = document.getElementById("cockpit-list");
+        if (!DATA.themes.length) {
+          el.innerHTML = '<div class="empty">目前尚未建立活躍投資主線。</div>';
+          return;
+        }
+        el.innerHTML = DATA.themes.map(function (t) {
+          var lbClass = t.riskLight === "green" ? "lb-green" : (t.riskLight === "red" ? "lb-red" : "lb-yellow");
+          var longPills = (t.tickersLong || []).map(function (x) { return '<span class="tk-pill tk-long">' + esc(x) + '</span>'; }).join("");
+          var watchPills = (t.tickersWatch || []).map(function (x) { return '<span class="tk-pill tk-watch">' + esc(x) + '</span>'; }).join("");
+          var avoidPills = (t.tickersAvoid || []).map(function (x) { return '<span class="tk-pill tk-avoid">' + esc(x) + '</span>'; }).join("");
+
+          var entryLis = (t.entryTriggers || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+          var exitLis = (t.exitTriggers || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+          var riskLis = (t.downsideRisks || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+          var deltaLis = (t.deltaLog || []).slice(0, 3).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+
+          var optsHtml = (t.nextOptions || []).map(function (opt, idx) {
+            return '<div class="option-item"><span>' + esc(opt) + '</span>'
+              + '<button type="button" class="copy-opt-btn" data-theme-title="' + esc(t.title) + '" data-opt="' + esc(opt) + '">複製指令</button></div>';
+          }).join("");
+
+          var driveBtn = t.driveUrl
+            ? '<a class="ghost-link" href="' + esc(t.driveUrl) + '" target="_blank" rel="noopener noreferrer">Drive 備份 ↗</a>'
+            : "";
+
+          return '<article class="cockpit-card light-' + esc(t.riskLight) + '">'
+            + '<div class="cockpit-head">'
+            + '<div class="card-top"><div class="badges"><span class="light-badge ' + lbClass + '">' + lightIcon(t.riskLight) + ' ' + esc(t.riskLightLabel) + '</span><span class="badge b-fw">' + esc(t.version) + '</span></div><span class="date-text">更新 ' + esc(t.updated) + '</span></div>'
+            + '<h2 class="cockpit-title">' + esc(t.title) + '</h2>'
+            + '<div class="stance-strip">當前立場：' + esc(t.stance) + '</div>'
+            + '<p class="card-summary">' + esc(t.summary) + '</p>'
+            + '</div>'
+            + '<div class="cockpit-block"><div class="block-title">🎯 投資機會與標的篩選</div><div class="bucket-row">'
+            + (longPills ? '<div class="bucket"><span class="bucket-label">優先關注</span>' + longPills + '</div>' : "")
+            + (watchPills ? '<div class="bucket"><span class="bucket-label">關鍵驗證</span>' + watchPills + '</div>' : "")
+            + (avoidPills ? '<div class="bucket"><span class="bucket-label">風險避開</span>' + avoidPills + '</div>' : "")
+            + '</div></div>'
+            + '<div class="timing-grid">'
+            + '<div class="timing-box entry"><div class="block-title">🟢 進場／加碼觸發</div><ul>' + entryLis + '</ul></div>'
+            + '<div class="timing-box exit"><div class="block-title">🔴 減碼／失效停損</div><ul>' + exitLis + '</ul></div>'
+            + '</div>'
+            + '<div class="cockpit-block"><div class="block-title">🛡️ 下檔風險雷達與傳導鏈</div>'
+            + '<div class="chain-bar" style="margin-bottom:9px"><strong>跨資產傳導：</strong>' + esc(t.transmission) + '</div>'
+            + '<ul class="risk-list">' + riskLis + '</ul></div>'
+            + (deltaLis ? '<div class="cockpit-block"><div class="block-title">🔄 增量更新日誌（Delta）</div><ul class="delta-list">' + deltaLis + '</ul></div>' : "")
+            + '<div class="cockpit-block"><div class="block-title">💡 下一步深入研究（複製貼回對話啟動）</div><div class="option-list">' + optsHtml + '</div></div>'
+            + '<div class="cockpit-cta-row">'
+            + '<button type="button" class="primary-btn open-theme-btn" data-theme-id="' + esc(t.id) + '">閱讀完整主線分析與關聯證據 →</button>'
+            + driveBtn
+            + '</div>'
+            + '</article>';
+        }).join("");
+
+        el.querySelectorAll(".open-theme-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () { openTheme(btn.getAttribute("data-theme-id")); });
+        });
+        el.querySelectorAll(".copy-opt-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var prompt = "針對【" + btn.getAttribute("data-theme-title") + "】請幫我深入研究：" + btn.getAttribute("data-opt");
+            copyText(prompt, "已複製研究指令，貼回對話即可開始");
+          });
+        });
+      }
+
+      function showDrawer(badgesHtml, title, bodyHtml) {
+        document.getElementById("drawer-badges").innerHTML = badgesHtml;
+        document.getElementById("drawer-title").textContent = title;
+        var body = document.getElementById("drawer-body");
+        body.innerHTML = bodyHtml;
+        body.scrollTop = 0;
+        document.getElementById("modal-backdrop").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeDrawer() {
+        document.getElementById("modal-backdrop").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function openTheme(id) {
+        var t = DATA.themes.find(function (x) { return x.id === id; });
+        if (!t) return;
+        var lbClass = t.riskLight === "green" ? "lb-green" : (t.riskLight === "red" ? "lb-red" : "lb-yellow");
+        var badges = '<span class="light-badge ' + lbClass + '">' + lightIcon(t.riskLight) + ' ' + esc(t.riskLightLabel) + '</span>'
+          + '<span class="badge b-fw">' + esc(t.version) + '</span>';
+        var actions = [];
+        if (t.driveUrl) actions.push('<a class="action-link" href="' + esc(t.driveUrl) + '" target="_blank" rel="noopener noreferrer">開啟 Drive 主線檔 ↗</a>');
+        (t.evidenceFiles || []).forEach(function (evId) {
+          var found = DATA.notes.find(function (n) { return n.id === evId; });
+          if (found) {
+            actions.push('<button type="button" class="action-link jump-note-btn" data-note-id="' + esc(evId) + '">證據：' + esc(found.title.replace(/｜.*$/, "")) + '</button>');
+          }
+        });
+        var actionsHtml = actions.length ? '<div class="drawer-actions">' + actions.join("") + '</div>' : "";
+        var metaStrip = '<div class="chain-bar" style="margin-bottom:8px"><strong>傳導鏈：</strong>' + esc(t.transmission) + '</div>'
+          + '<div class="falsify-bar" style="margin-bottom:12px"><strong>失效條件：</strong>' + esc(t.falsification) + '</div>';
+        showDrawer(badges, t.title, actionsHtml + metaStrip + "<hr>" + t.bodyHtml);
+        document.querySelectorAll("#drawer-body .jump-note-btn").forEach(function (b) {
+          b.addEventListener("click", function () { openNote(b.getAttribute("data-note-id")); });
         });
       }
 
@@ -1166,22 +1285,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       function renderFilterChips() {
         var facets = collectFacetCounts();
-        function fill(containerId, items, counts, selectedSet, key) {
-          var el = document.getElementById(containerId);
-          el.innerHTML = items.map(function (item) {
-            var active = selectedSet.has(item) ? " selected" : "";
+        function fill(id, items, counts, selSet, key) {
+          document.getElementById(id).innerHTML = items.map(function (item) {
+            var active = selSet.has(item) ? " selected" : "";
             return '<button type="button" class="chip' + active + '" data-kind="' + key + '" data-val="' + esc(item) + '">' + esc(item) + ' <span style="opacity:.65">' + counts[item] + '</span></button>';
           }).join("");
         }
-        fill("type-chips", facets.types, facets.typeCounts, state.types, "types");
         fill("asset-chips", facets.assets, facets.assetCounts, state.assets, "assets");
         fill("tag-chips", facets.tags, facets.tagCounts, state.tags, "tags");
+        fill("type-chips", facets.types, facets.typeCounts, state.types, "types");
 
         document.querySelectorAll("#advanced-filters .chip").forEach(function (btn) {
           btn.addEventListener("click", function () {
-            var kind = btn.getAttribute("data-kind");
+            var setObj = state[btn.getAttribute("data-kind")];
             var val = btn.getAttribute("data-val");
-            var setObj = state[kind];
             if (setObj.has(val)) setObj.delete(val);
             else setObj.add(val);
             renderFilterChips();
@@ -1193,17 +1310,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       function matchNotes() {
         var q = state.query.trim().toLowerCase();
         return DATA.notes.filter(function (n) {
-          if (state.scope === "focus" && n.type === "背景框架") return false;
+          if (state.scope === "latest" && (n.type === "背景框架" || n.isHistorical)) return false;
           if (state.scope === "framework" && n.type !== "背景框架") return false;
           if (state.types.size > 0 && !state.types.has(n.type)) return false;
-          if (state.assets.size > 0) {
-            var hitA = n.assets.some(function (a) { return state.assets.has(a); });
-            if (!hitA) return false;
-          }
-          if (state.tags.size > 0) {
-            var hitT = n.tags.some(function (t) { return state.tags.has(t); });
-            if (!hitT) return false;
-          }
+          if (state.assets.size > 0 && !n.assets.some(function (a) { return state.assets.has(a); })) return false;
+          if (state.tags.size > 0 && !n.tags.some(function (t) { return state.tags.has(t); })) return false;
           if (q && n.searchText.indexOf(q) === -1) return false;
           return true;
         });
@@ -1214,102 +1325,111 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         document.getElementById("result-count").textContent = "顯示 " + list.length + " 筆";
         var container = document.getElementById("notes-list");
         var empty = document.getElementById("notes-empty");
-        if (list.length === 0) {
-          container.innerHTML = "";
-          empty.classList.remove("hidden");
-          return;
-        }
+        if (!list.length) { container.innerHTML = ""; empty.classList.remove("hidden"); return; }
         empty.classList.add("hidden");
+
         container.innerHTML = list.map(function (n) {
-          var sampleHtml = n.isSample ? '<span class="badge b-sample">[範例]</span>' : "";
+          var histBadge = n.isHistorical ? '<span class="badge b-hist">歷史快照</span>' : "";
+          var linkedBadge = n.linkedTheme ? '<span class="badge b-linked jump-cockpit-badge" data-theme-ref="' + esc(n.linkedTheme) + '">已納入主線</span>' : "";
+          var supersededNote = n.supersededBy ? '<div class="m-chip" style="background:var(--surface-3)">已被較新研判整合取代：' + esc(n.supersededBy) + '</div>' : "";
           var chainHtml = n.transmission ? '<div class="chain-bar"><strong>傳導鏈：</strong>' + esc(n.transmission) + '</div>' : "";
           var falsifyHtml = n.falsification ? '<div class="falsify-bar"><strong>推翻條件：</strong>' + esc(n.falsification) + '</div>' : "";
           var tickersHtml = (n.tickers || []).slice(0, 5).map(function (tk) { return '<span class="m-chip ticker">' + esc(tk) + '</span>'; }).join("");
           var assetsHtml = (n.assets || []).slice(0, 4).map(function (a) { return '<span class="m-chip asset">' + esc(a) + '</span>'; }).join("");
-          var tagsHtml = (n.tags || []).slice(0, 4).map(function (t) { return '<span class="m-chip">' + esc(t) + '</span>'; }).join("");
-          return '<article class="card" data-note-id="' + esc(n.id) + '" tabindex="0" role="button">'
-            + '<div class="card-top"><div class="badges"><span class="badge ' + typeBadgeClass(n.type) + '">' + esc(n.type) + '</span>' + sampleHtml + '</div><span class="date-text">' + esc(n.date) + '</span></div>'
+          return '<article class="card' + (n.isHistorical ? " historical" : "") + '" data-note-id="' + esc(n.id) + '" tabindex="0" role="button">'
+            + '<div class="card-top"><div class="badges"><span class="badge ' + typeBadgeClass(n.type) + '">' + esc(n.type) + '</span>' + histBadge + linkedBadge + '</div><span class="date-text">' + esc(n.date) + '</span></div>'
             + '<h3 class="card-title">' + esc(n.title) + '</h3>'
             + '<p class="card-summary">' + esc(n.summary) + '</p>'
-            + chainHtml
-            + falsifyHtml
-            + '<div class="meta-tags">' + tickersHtml + assetsHtml + tagsHtml + '</div>'
-            + '<div class="card-foot"><span>' + esc(n.status) + '</span><span class="card-cta">展開全文 →</span></div>'
+            + supersededNote + chainHtml + falsifyHtml
+            + '<div class="meta-tags">' + tickersHtml + assetsHtml + '</div>'
+            + '<div class="card-foot"><span>' + esc(n.status) + '</span><span class="card-cta">展開證據全文 →</span></div>'
             + '</article>';
         }).join("");
 
+        container.querySelectorAll(".jump-cockpit-badge").forEach(function (b) {
+          b.addEventListener("click", function (e) {
+            e.stopPropagation();
+            switchTab("cockpit");
+          });
+        });
         container.querySelectorAll(".card").forEach(function (card) {
           card.addEventListener("click", function () { openNote(card.getAttribute("data-note-id")); });
-          card.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openNote(card.getAttribute("data-note-id")); }
-          });
+        });
+      }
+
+      function openNote(id) {
+        var n = DATA.notes.find(function (x) { return x.id === id; });
+        if (!n) return;
+        var badges = '<span class="badge ' + typeBadgeClass(n.type) + '">' + esc(n.type) + '</span>'
+          + (n.isHistorical ? '<span class="badge b-hist">歷史快照</span>' : "")
+          + (n.linkedTheme ? '<span class="badge b-linked">已納入主線</span>' : "")
+          + '<span class="badge b-fw">' + esc(n.date) + '</span>';
+        var actions = [];
+        if (n.driveUrl) actions.push('<a class="action-link" href="' + esc(n.driveUrl) + '" target="_blank" rel="noopener noreferrer">開啟 Google Drive 原檔 ↗</a>');
+        if (n.sourceUrl) actions.push('<a class="action-link" href="' + esc(n.sourceUrl) + '" target="_blank" rel="noopener noreferrer">外部來源連結 ↗</a>');
+        if (n.linkedTheme) {
+          var th = DATA.themes.find(function (t) { return t.themeId === n.linkedTheme; });
+          if (th) actions.push('<button type="button" class="action-link back-theme-btn" data-theme-id="' + esc(th.id) + '">← 回到主線：' + esc(th.title.replace(/｜.*$/, "")) + '</button>');
+        }
+        var metaCards = (n.transmission ? '<div class="chain-bar" style="margin-bottom:8px"><strong>跨資產傳導鏈：</strong>' + esc(n.transmission) + '</div>' : "")
+          + (n.falsification ? '<div class="falsify-bar" style="margin-bottom:12px"><strong>最值得記住與推翻條件：</strong>' + esc(n.falsification) + '</div>' : "");
+        showDrawer(badges, n.title, (actions.length ? '<div class="drawer-actions">' + actions.join("") + '</div>' : "") + metaCards + "<hr>" + n.bodyHtml);
+        document.querySelectorAll("#drawer-body .back-theme-btn").forEach(function (b) {
+          b.addEventListener("click", function () { openTheme(b.getAttribute("data-theme-id")); });
         });
       }
 
       function renderOutputs() {
         var container = document.getElementById("outputs-list");
         var empty = document.getElementById("outputs-empty");
-        if (DATA.outputs.length === 0) {
-          container.innerHTML = "";
-          empty.classList.remove("hidden");
-          return;
-        }
+        if (!DATA.outputs.length) { container.innerHTML = ""; empty.classList.remove("hidden"); return; }
         empty.classList.add("hidden");
         container.innerHTML = DATA.outputs.map(function (o) {
-          var sampleHtml = o.isSample ? '<span class="badge b-sample">[範例]</span>' : "";
           var checks = [
             o.hasChecklist ? '<span class="m-chip">✓ 驗證清單</span>' : "",
             o.hasBearTest ? '<span class="m-chip">✓ 空方壓測</span>' : "",
             o.hasOptions ? '<span class="m-chip">✓ 策略選項</span>' : ""
           ].join("");
-          var chainHtml = o.transmission ? '<div class="chain-bar"><strong>傳導鏈：</strong>' + esc(o.transmission) + '</div>' : "";
-          var falsifyHtml = o.falsification ? '<div class="falsify-bar"><strong>失效警示：</strong>' + esc(o.falsification) + '</div>' : "";
-          var tickersHtml = (o.tickers || []).slice(0, 6).map(function (tk) { return '<span class="m-chip ticker">' + esc(tk) + '</span>'; }).join("");
-          var assetsHtml = (o.assets || []).slice(0, 4).map(function (a) { return '<span class="m-chip asset">' + esc(a) + '</span>'; }).join("");
           return '<article class="card" data-out-id="' + esc(o.id) + '" tabindex="0" role="button">'
-            + '<div class="card-top"><div class="badges"><span class="badge b-done">策略報告</span><span class="badge b-fw">' + esc(o.version) + '</span>' + sampleHtml + '</div><span class="date-text">' + esc(o.date) + '</span></div>'
+            + '<div class="card-top"><div class="badges"><span class="badge b-done">策略報告</span><span class="badge b-fw">' + esc(o.version) + '</span></div><span class="date-text">' + esc(o.date) + '</span></div>'
             + '<h3 class="card-title">' + esc(o.title) + '</h3>'
             + '<p class="card-summary">' + esc(o.summary) + '</p>'
-            + chainHtml + falsifyHtml
-            + '<div class="meta-tags">' + tickersHtml + assetsHtml + checks + '</div>'
+            + (o.transmission ? '<div class="chain-bar"><strong>傳導鏈：</strong>' + esc(o.transmission) + '</div>' : "")
+            + (o.falsification ? '<div class="falsify-bar"><strong>失效警示：</strong>' + esc(o.falsification) + '</div>' : "")
+            + '<div class="meta-tags">' + checks + '</div>'
             + '<div class="card-foot"><span>' + esc(o.status) + '</span><span class="card-cta">離線閱讀全文 →</span></div>'
             + '</article>';
         }).join("");
-
         container.querySelectorAll(".card").forEach(function (card) {
           card.addEventListener("click", function () { openOutput(card.getAttribute("data-out-id")); });
-          card.addEventListener("keydown", function (e) {
-            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openOutput(card.getAttribute("data-out-id")); }
-          });
         });
+      }
+
+      function openOutput(id) {
+        var o = DATA.outputs.find(function (x) { return x.id === id; });
+        if (!o) return;
+        var actions = o.driveUrl ? '<div class="drawer-actions"><a class="action-link" href="' + esc(o.driveUrl) + '" target="_blank" rel="noopener noreferrer">開啟 Drive 完整備份 ↗</a></div>' : "";
+        var meta = (o.transmission ? '<div class="chain-bar" style="margin-bottom:8px"><strong>傳導鏈：</strong>' + esc(o.transmission) + '</div>' : "")
+          + (o.falsification ? '<div class="falsify-bar" style="margin-bottom:12px"><strong>失效警示：</strong>' + esc(o.falsification) + '</div>' : "");
+        showDrawer('<span class="badge b-done">策略報告</span><span class="badge b-fw">' + esc(o.version) + '</span>', o.title, actions + meta + "<hr>" + o.bodyHtml);
       }
 
       function renderWhiteboards() {
         var container = document.getElementById("wb-list");
         var empty = document.getElementById("wb-empty");
-        if (DATA.whiteboards.length === 0) {
-          container.innerHTML = "";
-          empty.classList.remove("hidden");
-          return;
-        }
+        if (!DATA.whiteboards.length) { container.innerHTML = ""; empty.classList.remove("hidden"); return; }
         empty.classList.add("hidden");
         container.innerHTML = DATA.whiteboards.map(function (w) {
           var isDone = w.status === "completed";
           var stBadge = isDone ? '<span class="badge b-done">已完成 ' + esc(w.version) + '</span>' : '<span class="badge b-pending">待擴寫 ' + esc(w.version) + '</span>';
-          var sampleHtml = w.isSample ? '<span class="badge b-sample">[範例]</span>' : "";
-          var assetsHtml = (w.assets || []).map(function (a) { return '<span class="m-chip asset">' + esc(a) + '</span>'; }).join("");
-          var tickersHtml = (w.tickers || []).map(function (t) { return '<span class="m-chip ticker">' + esc(t) + '</span>'; }).join("");
           var preview = w.bodyText.length > 180 ? w.bodyText.slice(0, 180) + "…" : w.bodyText;
-          var cta = isDone && w.lastOutputId ? '跳轉策略報告 →' : '檢視骨架 →';
           return '<article class="card" data-wb-id="' + esc(w.id) + '" tabindex="0" role="button">'
-            + '<div class="card-top"><div class="badges">' + stBadge + sampleHtml + '</div><span class="date-text">更新 ' + esc(w.updated) + '</span></div>'
+            + '<div class="card-top"><div class="badges">' + stBadge + '</div><span class="date-text">更新 ' + esc(w.updated) + '</span></div>'
             + '<h3 class="card-title">' + esc(w.title) + '</h3>'
             + '<p class="card-summary" style="white-space:pre-line">' + esc(preview) + '</p>'
-            + '<div class="meta-tags">' + tickersHtml + assetsHtml + '</div>'
-            + '<div class="card-foot"><span>' + esc(w.filename) + '</span><span class="card-cta">' + cta + '</span></div>'
+            + '<div class="card-foot"><span>' + esc(w.filename) + '</span><span class="card-cta">檢視骨架 →</span></div>'
             + '</article>';
         }).join("");
-
         container.querySelectorAll(".card").forEach(function (card) {
           card.addEventListener("click", function () {
             var wb = DATA.whiteboards.find(function (x) { return x.id === card.getAttribute("data-wb-id"); });
@@ -1317,90 +1437,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             if (wb.status === "completed" && wb.lastOutputId && DATA.outputs.some(function (o) { return o.id === wb.lastOutputId; })) {
               openOutput(wb.lastOutputId);
             } else {
-              openWhiteboard(wb);
+              var act = wb.driveUrl ? '<div class="drawer-actions"><a class="action-link" href="' + esc(wb.driveUrl) + '" target="_blank" rel="noopener noreferrer">開啟 Drive 白板檔 ↗</a></div>' : "";
+              showDrawer('<span class="badge b-pending">' + esc(wb.version) + '</span>', wb.title, act + wb.bodyHtml);
             }
           });
         });
       }
 
-      function showDrawer(badgesHtml, title, bodyHtml) {
-        document.getElementById("drawer-badges").innerHTML = badgesHtml;
-        document.getElementById("drawer-title").textContent = title;
-        var body = document.getElementById("drawer-body");
-        body.innerHTML = bodyHtml;
-        body.scrollTop = 0;
-        document.getElementById("modal-backdrop").classList.add("open");
-        document.body.style.overflow = "hidden";
-      }
-
-      function closeDrawer() {
-        document.getElementById("modal-backdrop").classList.remove("open");
-        document.body.style.overflow = "";
-      }
-
-      function openNote(id) {
-        var n = DATA.notes.find(function (x) { return x.id === id; });
-        if (!n) return;
-        var badges = '<span class="badge ' + typeBadgeClass(n.type) + '">' + esc(n.type) + '</span>'
-          + (n.isSample ? '<span class="badge b-sample">[範例]</span>' : "")
-          + '<span class="badge b-fw">' + esc(n.date) + '</span>';
-        var actions = [];
-        if (n.driveUrl) actions.push('<a class="action-link" href="' + esc(n.driveUrl) + '" target="_blank" rel="noopener noreferrer">開啟 Google Drive 原檔 ↗</a>');
-        if (n.sourceUrl) actions.push('<a class="action-link" href="' + esc(n.sourceUrl) + '" target="_blank" rel="noopener noreferrer">外部來源連結 ↗</a>');
-        var actionsHtml = actions.length ? '<div class="drawer-actions">' + actions.join("") + '</div>' : "";
-        var metaCards = (n.transmission ? '<div class="chain-bar" style="margin-bottom:8px"><strong>跨資產傳導鏈：</strong>' + esc(n.transmission) + '</div>' : "")
-          + (n.falsification ? '<div class="falsify-bar" style="margin-bottom:12px"><strong>最值得記住與推翻條件：</strong>' + esc(n.falsification) + '</div>' : "");
-        var tagsStrip = '<div class="meta-tags" style="margin-bottom:14px">'
-          + (n.tickers || []).map(function (tk) { return '<span class="m-chip ticker">' + esc(tk) + '</span>'; }).join("")
-          + (n.assets || []).map(function (a) { return '<span class="m-chip asset">' + esc(a) + '</span>'; }).join("")
-          + (n.tags || []).map(function (t) { return '<span class="m-chip">' + esc(t) + '</span>'; }).join("")
-          + '</div>';
-        showDrawer(badges, n.title, actionsHtml + metaCards + tagsStrip + "<hr>" + n.bodyHtml);
-      }
-
-      function openOutput(id) {
-        var o = DATA.outputs.find(function (x) { return x.id === id; });
-        if (!o) return;
-        var badges = '<span class="badge b-done">策略報告</span>'
-          + '<span class="badge b-fw">' + esc(o.version) + '</span>'
-          + (o.isSample ? '<span class="badge b-sample">[範例]</span>' : "")
-          + '<span class="badge b-fw">' + esc(o.date) + '</span>';
-        var actions = [];
-        if (o.driveUrl) actions.push('<a class="action-link" href="' + esc(o.driveUrl) + '" target="_blank" rel="noopener noreferrer">開啟 Drive 完整備份 ↗</a>');
-        var actionsHtml = actions.length ? '<div class="drawer-actions">' + actions.join("") + '</div>' : "";
-        var metaCards = (o.transmission ? '<div class="chain-bar" style="margin-bottom:8px"><strong>跨資產傳導鏈：</strong>' + esc(o.transmission) + '</div>' : "")
-          + (o.falsification ? '<div class="falsify-bar" style="margin-bottom:12px"><strong>核心失效／停損警示：</strong>' + esc(o.falsification) + '</div>' : "");
-        var tagsStrip = '<div class="meta-tags" style="margin-bottom:12px">'
-          + (o.tickers || []).map(function (tk) { return '<span class="m-chip ticker">' + esc(tk) + '</span>'; }).join("")
-          + (o.assets || []).map(function (a) { return '<span class="m-chip asset">' + esc(a) + '</span>'; }).join("")
-          + (o.tags || []).map(function (t) { return '<span class="m-chip">' + esc(t) + '</span>'; }).join("")
-          + '</div>';
-        showDrawer(badges, o.title, actionsHtml + metaCards + tagsStrip + "<hr>" + o.bodyHtml);
-      }
-
-      function openWhiteboard(w) {
-        var isDone = w.status === "completed";
-        var badges = (isDone ? '<span class="badge b-done">已完成 ' + esc(w.version) + '</span>' : '<span class="badge b-pending">待擴寫 ' + esc(w.version) + '</span>')
-          + (w.isSample ? '<span class="badge b-sample">[範例]</span>' : "");
-        var actions = w.driveUrl ? '<div class="drawer-actions"><a class="action-link" href="' + esc(w.driveUrl) + '" target="_blank" rel="noopener noreferrer">開啟 Drive 白板檔 ↗</a></div>' : "";
-        showDrawer(badges, w.title, actions + w.bodyHtml);
-      }
-
-      // Event bindings
       document.querySelectorAll(".tab-btn").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          state.tab = btn.getAttribute("data-tab");
-          document.querySelectorAll(".tab-btn").forEach(function (b) {
-            var active = b === btn;
-            b.classList.toggle("active", active);
-            b.setAttribute("aria-selected", active ? "true" : "false");
-          });
-          document.getElementById("pane-notes").classList.toggle("hidden", state.tab !== "notes");
-          document.getElementById("pane-outputs").classList.toggle("hidden", state.tab !== "outputs");
-          document.getElementById("pane-whiteboards").classList.toggle("hidden", state.tab !== "whiteboards");
-        });
+        btn.addEventListener("click", function () { switchTab(btn.getAttribute("data-tab")); });
       });
-
       document.querySelectorAll(".scope-pill").forEach(function (btn) {
         btn.addEventListener("click", function () {
           state.scope = btn.getAttribute("data-scope");
@@ -1408,66 +1454,31 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           renderNotes();
         });
       });
-
-      document.getElementById("search-input").addEventListener("input", function (e) {
-        state.query = e.target.value;
-        renderNotes();
-      });
-
+      document.getElementById("search-input").addEventListener("input", function (e) { state.query = e.target.value; renderNotes(); });
       document.getElementById("reset-filters").addEventListener("click", function () {
-        state.query = "";
-        state.types.clear();
-        state.assets.clear();
-        state.tags.clear();
+        state.query = ""; state.types.clear(); state.assets.clear(); state.tags.clear();
         document.getElementById("search-input").value = "";
-        renderFilterChips();
-        renderNotes();
-        toast("已清除所有篩選條件");
+        renderFilterChips(); renderNotes(); toast("已清除所有篩選條件");
       });
-
       document.getElementById("toggle-filters-btn").addEventListener("click", function (e) {
         state.filtersOpen = !state.filtersOpen;
         document.getElementById("advanced-filters").classList.toggle("hidden", !state.filtersOpen);
         e.target.textContent = state.filtersOpen ? "收合篩選條件" : "展開篩選條件";
       });
-
       document.getElementById("copy-wb-btn").addEventListener("click", function () {
-        var text = DATA.whiteboardTemplate;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
-            toast("已複製 [白板] 範本");
-          }).catch(function () { fallbackCopy(text); });
-        } else {
-          fallbackCopy(text);
-        }
+        copyText(DATA.whiteboardTemplate, "已複製 [白板] 範本");
       });
-
-      function fallbackCopy(text) {
-        var ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand("copy"); toast("已複製 [白板] 範本"); }
-        catch (err) { toast("複製失敗，請長按手動複製"); }
-        document.body.removeChild(ta);
-      }
-
       document.getElementById("drawer-close").addEventListener("click", closeDrawer);
-      document.getElementById("modal-backdrop").addEventListener("click", function (e) {
-        if (e.target === e.currentTarget) closeDrawer();
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") closeDrawer();
-      });
+      document.getElementById("modal-backdrop").addEventListener("click", function (e) { if (e.target === e.currentTarget) closeDrawer(); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
 
       applyTheme();
       initMeta();
-      renderFilterChips();
-      renderNotes();
+      renderCockpit();
       renderOutputs();
       renderWhiteboards();
+      renderFilterChips();
+      renderNotes();
     })();
   </script>
 </body>
@@ -1476,7 +1487,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="建置投資交易研究檢視台 index.html 與 index.md")
+    parser = argparse.ArgumentParser(description="建置三層投資交易決策座艙 index.html 與 index.md")
     parser.add_argument("--processed-dir", required=True, help="02_Processed_整理資料 本地目錄")
     parser.add_argument("--whiteboard-dir", required=True, help="04_Whiteboard_白板組織 本地目錄")
     parser.add_argument("--outputs-dir", required=True, help="05_Outputs_結論與策略 本地目錄")
@@ -1487,12 +1498,13 @@ def main() -> None:
 
     now_tpe = datetime.now(ZoneInfo("Asia/Taipei")).strftime("%Y-%m-%d %H:%M 台灣時間")
     notes = _load_notes(Path(args.processed_dir))
-    outputs = _load_outputs(Path(args.outputs_dir))
+    themes, outputs = _load_outputs_and_themes(Path(args.outputs_dir))
     whiteboards = _load_whiteboards(Path(args.whiteboard_dir))
     wb_template = _load_whiteboard_template(Path(args.template_whiteboard) if args.template_whiteboard else None)
 
     payload = {
         "generatedAt": now_tpe,
+        "themes": themes,
         "notes": notes,
         "outputs": outputs,
         "whiteboards": whiteboards,
@@ -1504,14 +1516,15 @@ def main() -> None:
     out_html.parent.mkdir(parents=True, exist_ok=True)
     out_html.write_text(html_out, encoding="utf-8")
 
-    index_md = _build_index_md(now_tpe, notes, outputs, whiteboards)
+    index_md = _build_index_md(now_tpe, themes, notes, outputs, whiteboards)
     out_md = Path(args.out_index_md)
     out_md.parent.mkdir(parents=True, exist_ok=True)
     out_md.write_text(index_md, encoding="utf-8")
 
     print(
         f"建置完成：{out_html} ({out_html.stat().st_size/1024:.1f} KB)｜"
-        f"筆記 {len(notes)} 筆｜報告 {len(outputs)} 篇｜白板 {len(whiteboards)} 份"
+        f"活主線 {len(themes)} 條｜證據／框架 {len(notes)} 筆｜"
+        f"策略報告 {len(outputs)} 篇｜白板 {len(whiteboards)} 份"
     )
 
 

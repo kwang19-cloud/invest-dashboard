@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""發布前強制驗證腳本：檢查 UTF-8、noindex、零外部依賴、JSON 結構、JS 語法與隱私脫敏。"""
+"""發布前強制驗證腳本：檢查 UTF-8、noindex、零外部依賴、主線與筆記結構、JS 語法與隱私脫敏。"""
 
 from __future__ import annotations
 
@@ -11,7 +11,18 @@ import tempfile
 from pathlib import Path
 
 REQUIRED_NOTE_FIELDS = ("title", "date", "type", "assets", "tags", "falsification")
+REQUIRED_THEME_FIELDS = (
+    "themeId",
+    "title",
+    "stance",
+    "riskLight",
+    "entryTriggers",
+    "exitTriggers",
+    "downsideRisks",
+    "nextOptions",
+)
 VALID_TYPES = {"明確交易點子", "待驗證假設", "催化劑事件", "市場結論", "背景框架", "背景知識"}
+VALID_LIGHTS = {"green", "yellow", "red"}
 SENSITIVE_PATTERNS = [
     r"Bearer\s+[A-Za-z0-9._\-]{20,}",
     r"ya29\.[A-Za-z0-9._\-]{20,}",
@@ -69,9 +80,22 @@ def main() -> None:
     except json.JSONDecodeError as exc:
         fail(f"#dashboard-data JSON 解析失敗：{exc}")
 
-    for key in ("generatedAt", "notes", "outputs", "whiteboards", "whiteboardTemplate"):
+    for key in ("generatedAt", "themes", "notes", "outputs", "whiteboards", "whiteboardTemplate"):
         if key not in data:
             fail(f"#dashboard-data 缺少必要欄位：{key}")
+
+    if not isinstance(data["themes"], list) or len(data["themes"]) == 0:
+        fail("themes 必須為非空陣列（至少包含 1 條活躍跨資產主線）")
+    for idx, th in enumerate(data["themes"]):
+        for field in REQUIRED_THEME_FIELDS:
+            if field not in th or th[field] in (None, "", []):
+                fail(f"第 {idx+1} 條 theme ({th.get('title', '?')}) 缺少或空欄位：{field}")
+        if th["riskLight"] not in VALID_LIGHTS:
+            fail(f"第 {idx+1} 條 theme riskLight 不合法：{th['riskLight']}")
+        for list_field in ("entryTriggers", "exitTriggers", "downsideRisks", "nextOptions"):
+            if not isinstance(th[list_field], list):
+                fail(f"第 {idx+1} 條 theme 的 {list_field} 必須為陣列")
+
     if not isinstance(data["notes"], list) or len(data["notes"]) == 0:
         fail("notes 必須為非空陣列")
 
@@ -106,8 +130,9 @@ def main() -> None:
 
     print(
         f"[驗證通過] {target.name}｜大小：{size_bytes/1024:.1f} KB｜"
-        f"筆記：{len(data['notes'])} 筆｜策略報告：{len(data['outputs'])} 篇｜"
-        f"白板：{len(data['whiteboards'])} 份｜JS 語法與零依賴檢查 OK"
+        f"活主線：{len(data['themes'])} 條｜證據／框架：{len(data['notes'])} 筆｜"
+        f"策略報告：{len(data['outputs'])} 篇｜白板：{len(data['whiteboards'])} 份｜"
+        f"JS 語法與零依賴檢查 OK"
     )
 
 
