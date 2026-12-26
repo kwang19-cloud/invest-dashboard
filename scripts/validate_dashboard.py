@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""發布前強制驗證腳本：檢查 UTF-8、noindex、零外部依賴、JSON 結構、JS 語法與隱私脫敏。"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+REQUIRED_NOTE_FIELDS = ("title", "date", "type", "assets", "tags", "falsification")
+VALID_TYPES = {"明確交易點子", "待驗證假設", "催化劑事件", "市場結論", "背景框架", "背景知識"}
+SENSITIVE_PATTERNS = [
+    r"Bearer\s+[A-Za-z0-9._\-]{20,}",
+    r"ya29\.[A-Za-z0-9._\-]{20,}",
+    r"ghp_[A-Za-z0-9]{20,}",
+    r"AIza[0-9A-Za-z_\-]{30,}",
+    r"券商帳號\s*[:：]\s*\d{5,}",
+    r"銀行帳號\s*[:：]\s*\d{6,}",
+]
+
+
+def fail(msg: str) -> None:
+    print(f"[驗證失敗] {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+def main() -> None:
+    if len(sys.argv) < 2:
+        fail("用法：python3 scripts/validate_dashboard.py <index.html 路徑>")
+    target = Path(sys.argv[1])
+    if not target.exists():
+        fail(f"找不到檔案：{target}")
+
+    try:
+        content = target.read_text(encoding="utf-8")
+    except UnicodeDecodeError as exc:
+        fail(f"檔案非合法 UTF-8：{exc}")
+
+    size_bytes = target.stat().st_size
+    if size_bytes < 5000:
+        fail(f"檔案過小（{size_bytes} bytes），可能建置不完整")
+    if size_bytes > 10 * 1024 * 1024:
+        fail(f"檔案超過 10 MB（{size_bytes} bytes），不利手機載入")
+
+    # 1. 檢查 noindex
+    if not re.search(r'<meta\s+name=["\']robots["\']\s+content=["\']noindex,\s*nofollow["\']', content, re.I):
+        fail("缺少 <meta name=\"robots\" content=\"noindex, nofollow\">")
+
+    # 2. 檢查零外部依賴
+    if re.search(r'<script[^>]+src=["\']https?://', content, re.I):
+        fail("偵測到外部 <script src=\"http...\"> 依賴")
+    if re.search(r'<link[^>]+rel=["\']stylesheet["\'][^>]+href=["\']https?://', content, re.I):
+        fail("偵測到外部 stylesheet 依賴")
+    if re.search(r'<link[^>]+href=["\']https?://[^>]+rel=["\']stylesheet["\']', content, re.I):
+        fail("偵測到外部 stylesheet 依賴")
+    if re.search(r"@import\s+url\(\s*['\"]?https?://", content, re.I):
+        fail("偵測到 CSS @import 外部依賴")
+
+    # 3. 檢查 dashboard-data JSON
+    m = re.search(r'<script\s+id=["\']dashboard-data["\']\s+type=["\']application/json["\']\s*>(.*?)</script>', content, re.S)
+    if not m:
+        fail("缺少 <script id=\"dashboard-data\" type=\"application/json\">")
+    try:
+        raw_json = m.group(1).replace("<\\/", "</")
+        data = json.loads(raw_json)
+    except json.JSONDecodeError as exc:
+        fail(f"#dashboard-data JSON 解析失敗：{exc}")
+
+    for key in ("generatedAt", "notes", "outputs", "whiteboards", "whiteboardTemplate"):
+        if key not in data:
+            fail(f"#dashboard-data 缺少必要欄位：{key}")
+    if not isinstance(data["notes"], list) or len(data["notes"]) == 0:
+        fail("notes 必須為非空陣列")
+
+    for idx, note in enumerate(data["notes"]):
+        for field in REQUIRED_NOTE_FIELDS:
+            if field not in note or note[field] in (None, ""):
+                fail(f"第 {idx+1} 筆 note ({note.get('title', '?')}) 缺少或空欄位：{field}")
+        if note["type"] not in VALID_TYPES:
+            fail(f"第 {idx+1} 筆 note type 不合法：{note['type']}")
+        if not isinstance(note["assets"], list) or not isinstance(note["tags"], list):
+            fail(f"第 {idx+1} 筆 note 的 assets/tags 必須為陣列")
+
+    # 4. 抽出所有非 JSON <script> 區塊執行 node --check
+    script_blocks = re.findall(r"<script(?![^>]*type=[\"']application/json[\"'])[^>]*>(.*?)</script>", content, re.S | re.I)
+    if not script_blocks:
+        fail("找不到任何前端互動 <script> 區塊")
+    for s_idx, js_code in enumerate(script_blocks, 1):
+        with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as tf:
+            tf.write(js_code)
+            tf_path = Path(tf.name)
+        try:
+            proc = subprocess.run(["node", "--check", str(tf_path)], capture_output=True, text=True)
+            if proc.returncode != 0:
+                fail(f"第 {s_idx} 個 script 區塊 JS 語法錯誤：\n{proc.stderr}")
+        finally:
+            tf_path.unlink(missing_ok=True)
+
+    # 5. 隱私與機敏資訊掃描
+    for pat in SENSITIVE_PATTERNS:
+        if re.search(pat, content):
+            fail(f"偵測到疑似機敏資訊或金鑰格式：{pat}")
+
+    print(
+        f"[驗證通過] {target.name}｜大小：{size_bytes/1024:.1f} KB｜"
+        f"筆記：{len(data['notes'])} 筆｜策略報告：{len(data['outputs'])} 篇｜"
+        f"白板：{len(data['whiteboards'])} 份｜JS 語法與零依賴檢查 OK"
+    )
+
+
+if __name__ == "__main__":
+    main()
