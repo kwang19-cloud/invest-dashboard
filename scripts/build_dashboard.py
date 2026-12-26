@@ -964,7 +964,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="wb-banner-head">
           <div>
             <div style="font-size:15.5px;font-weight:800;">手機快速新增 `[白板]` 骨架</div>
-            <div style="font-size:12.5px;color:var(--muted);">貼進 Google Docs 或捷徑丟入 `00_Inbox_輸入區`，每日 07:30 排程會自動歸入白板區並評估對主線的影響。</div>
+            <div style="font-size:12.5px;color:var(--muted);">貼進 Google Docs 或捷徑丟入 `00_Inbox_輸入區`，每週日 07:30 排程（或手動觸發時）會自動歸入白板區並評估對主線的影響。</div>
           </div>
           <button type="button" class="primary-btn" id="copy-wb-btn">📋 複製 [白板] 範本</button>
         </div>
