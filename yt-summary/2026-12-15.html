@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YT 摘要 2026-12-15">
+  <title>2026-12-15 週二｜YT-Summary 每日摘要</title>
+  <script>(function(){
+  try {
+    var t = localStorage.getItem('yt_reader_theme') || 'auto';
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var fs = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+    if (fs >= 14 && fs <= 22) document.documentElement.style.setProperty('--reader-size', fs + 'px');
+  } catch (e) {}
+})();</script>
+  <style>
+
+    :root {
+      color-scheme: light dark;
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DD;
+      --text: #29231E;
+      --text-2: #4A4037;
+      --muted: #7A6E63;
+      --border: #E3D9C8;
+      --accent: #9A4D2A;
+      --accent-soft: #F4E6DC;
+      --quote-bg: #F4EFE5;
+      --topbar-bg: rgba(247, 243, 235, 0.92);
+      --shadow: 0 2px 12px rgba(41, 35, 30, 0.06);
+      --radius: 16px;
+      --reader-size: 16.5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181512;
+        --surface: #221E1A;
+        --surface-2: #2D2722;
+        --text: #ECE4D8;
+        --text-2: #CFC4B4;
+        --muted: #9E9182;
+        --border: #3A322B;
+        --accent: #E08B5E;
+        --accent-soft: #35261D;
+        --quote-bg: #26211D;
+        --topbar-bg: rgba(24, 21, 18, 0.92);
+        --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181512;
+      --surface: #221E1A;
+      --surface-2: #2D2722;
+      --text: #ECE4D8;
+      --text-2: #CFC4B4;
+      --muted: #9E9182;
+      --border: #3A322B;
+      --accent: #E08B5E;
+      --accent-soft: #35261D;
+      --quote-bg: #26211D;
+      --topbar-bg: rgba(24, 21, 18, 0.92);
+      --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn, .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover, .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .nav-btn, .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-inner { padding: 9px 10px; gap: 6px; }
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 14px 14px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+
+    .hero {
+      margin: 4px 0 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero-cockpit {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 6px; }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc-item:hover { border-color: var(--accent); text-decoration: none; }
+    .toc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toc-title { font-size: 14px; font-weight: 700; line-height: 1.38; color: var(--text); }
+    .toc-meta { font-size: 12px; color: var(--muted); }
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .overview-card h1 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+    .overview-card ul { margin: 0; padding-left: 20px; }
+    .overview-card li { margin-bottom: 4px; }
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      font-size: var(--reader-size);
+    }
+    @media (max-width: 520px) {
+      .episode-card { padding: 16px 14px; }
+    }
+    .ep-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ep-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .ep-pill.ch { background: var(--accent-soft); color: var(--accent); }
+    .ep-pill.watch { border: 1px solid var(--border); }
+    .ep-yt-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ep-yt-link:hover { background: var(--accent-soft); text-decoration: none; }
+    .ep-heading {
+      font-size: 1.32em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", -apple-system, serif;
+    }
+    .ep-content h2 {
+      font-size: 1.12em;
+      margin: 1.35em 0 0.55em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ep-content h3 {
+      font-size: 1.02em;
+      margin: 1.15em 0 0.45em;
+      color: var(--text);
+    }
+    .ep-content h4 {
+      font-size: 0.96em;
+      margin: 0.95em 0 0.35em;
+      color: var(--text-2);
+    }
+    .ep-content p {
+      margin: 0 0 0.85em;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .ep-content ul, .ep-content ol {
+      margin: 0 0 0.9em;
+      padding-left: 22px;
+      color: var(--text-2);
+    }
+    .ep-content li { margin-bottom: 0.4em; overflow-wrap: break-word; }
+    .ep-content li.indent-1 { margin-left: 18px; list-style-type: circle; }
+    .ep-content li.indent-2 { margin-left: 34px; list-style-type: square; }
+    .ep-content hr {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.25em 0;
+    }
+    .ep-content blockquote {
+      margin: 0.55em 0 0.95em;
+      padding: 12px 14px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--text-2);
+    }
+    .ep-content blockquote p:last-child { margin-bottom: 0; }
+    .ep-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+    }
+    .ep-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      line-height: 1.55;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 1em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; min-width: 380px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .transcript-box {
+      margin: 0.55em 0 1.1em;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .transcript-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .transcript-summary::-webkit-details-marker { display: none; }
+    .ts-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .transcript-body {
+      padding: 12px 14px;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .transcript-body blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 8px;
+    }
+    .transcript-body > *:last-child { margin-bottom: 0; }
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .day-nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .day-nav-card.right { text-align: right; }
+    .day-nav-card.disabled { opacity: 0.5; pointer-events: none; }
+    .dn-dir { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dn-date { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .top-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 35;
+    }
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-btn" href="./">← 列表</a>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="font-dec" aria-label="縮小字級">A-</button>
+        <button type="button" class="tool-btn" id="font-inc" aria-label="放大字級">A+</button>
+        <button type="button" class="tool-btn" id="ts-toggle-all">收合逐字稿</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="切換深淺色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">📺 1 集頻道摘要</span>
+        <a class="hero-cockpit" href="../">← 投資決策座艙</a>
+      </div>
+      <h1>2026-12-15（週二）</h1>
+      <div class="hero-sub">涵蓋頻道：The Master Investor Podcast with Wilfred Frost</div>
+    </section>
+
+    <div class="toc-card"><div class="toc-label">本日集數快跳（共 1 集）</div><div class="toc-list"><a class="toc-item" href="#ep-1"><span class="toc-num">01</span><span class="toc-main"><span class="toc-title">Bill Ackman: The Biggest Risk Facing Investors Has Changed</span><span class="toc-meta">The Master Investor Podcast with Wilfred Frost · 1:01:39 · 🟡 挑重點</span></span></a></div></div>
+    
+    <section class="episode-card" id="ep-1"><div class="ep-meta-bar"><span class="ep-pill ch">The Master Investor Podcast with Wilfred Frost</span><span class="ep-pill">1:01:39</span><span class="ep-pill watch">🟡 挑重點</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=DDNt5vKpK9Y" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Bill Ackman: The Biggest Risk Facing Investors Has Changed</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：The Master Investor Podcast with Wilfred Frost  </li><li><strong>講者／來賓</strong>：主持人 Wilfred Frost；來賓 Bill Ackman（Pershing Square Capital Management 創辦人暨執行長，管理總資產 330 億美元，其中收費管理資產 230 億美元）  </li><li><strong>影片長度 ｜ 發布日期</strong>：1:01:39 ｜ 2026-12-14（美東時間 2026-12-11 錄製於紐約）  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=DDNt5vKpK9Y" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=DDNt5vKpK9Y</a>  </li><li><strong>電腦觀看建議</strong>：🟡 建議挑重點片段看（若想深入理解 Bill Ackman 對 AI 時代「智慧商品化」的重新定價、為何重押 Microsoft 卻避開 Nvidia，以及重新買回 Netflix 的邏輯，建議直接跳至對應時間戳觀看）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：AI 正讓「智慧（intelligence）」從稀缺護城河淪為低價商品，長線投資人面臨的最大風險已轉變為被 AI 原生對手顛覆；在指數化與短線多策略基金（pod shops）加劇市場劇烈波動的當下，正是自 2020 年 3 月以來買進具備高可預測性「類債券成長股」的最佳錯殺時機。  </li><li><strong>關鍵觀點</strong>：  </li><li class="indent-1"><strong>市場結構與總經風險</strong>：指數化投資縮減流通股數，加上 Millennium、Citadel 等高槓桿短線多策略基金對波動零容忍，放大了短期股價震盪；Ackman 警告，聯準會（Fed）在升息一碼後仍暗示繼續升息，在股債融資成本明顯收緊的背景下，恐將美國經濟推入衰退。  </li><li class="indent-1"><strong>AI 投資框架與個股取捨</strong>：Pershing Square 內部現在「滿腦子都在談 AI 顛覆」，並已建立小額「資安風險避險（cyber hedge）」。在 AI 陣營中，他認為 <strong>SpaceX</strong> 護城河最獨特（低成本發射 + Starlink 顛覆固網 + 自研基礎模型），重倉 <strong>Microsoft</strong> 看重其雲端算力與協助企業防範「token-maxing（過度消耗高階模型）」的軟體護欄，同時力挺巨頭高資本支出；反之避開 <strong>Nvidia</strong>，因其未來五年毛利率、新進者競爭與政治監管風險讓結果離散度過大，不符合「可預測現金流」標準。  </li><li class="indent-1"><strong>逆勢布局與集中持股</strong>：Ackman 認為標普 500 中僅約 15% 算得上真正偉大的企業，其 14 檔集中投資組合鎖定年化報酬與獲利成長皆達 20% 以上。他點名 <strong>Uber</strong>（本益比跌至 16 倍以下、明年獲利估增 30–35%）、從高點回檔 60% 後重新買回的 <strong>Netflix</strong>，以及具備抗通膨權利金與 AI 賦能得來速的 <strong>Restaurant Brands（QSR）</strong>；未來十年首選則看好自家 <strong>Pershing Square（PS）</strong> 與轉型「現代版波克夏」的 <strong>Howard Hughes</strong>。  </li><li><strong>最值得看的時間點</strong>：  </li><li class="indent-1"><strong><code>[23:13]</code>–<code>[28:45]</code></strong>：首度透露正在佈局資安避險，並精闢剖析 AI 時代「智慧商品化 vs. 人類創造力」對企業護城河的衝擊。  </li><li class="indent-1"><strong><code>[33:33]</code>–<code>[42:35]</code></strong>：深度拆解重押 Microsoft 的邏輯（反駁自由現金流轉負的疑慮、企業級 AI 路由器定位），以及為何拒絕逢低買進 Nvidia。  </li><li class="indent-1"><strong><code>[43:31]</code>–<code>[47:25]</code></strong>：回顧當年停損 Netflix 轉進 Alphabet 賺 3.5–4 倍，以及如今大跌 60% 後為何認定它是最便宜的持股之一。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 開場精華與市場結構劇變：指數化、短線基金與 AI 基建回檔（<code>[00:00]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>介紹 Pershing Square 長期績效：PSH 過去十年年化報酬率達 17%（累積報酬 364%），自 2018 年轉型永久資本後表現更佳，但今年相對大盤落後。  </li><li>指出當代市場兩大結構性變化：被動指數化縮減有效流通股數，加上 Millennium、Citadel 等多策略避險基金（pod shops）採高槓桿、極度短視且無法容忍波動，導致股價短期劇烈震盪，卻為能持有超過數月的長線投資人創造巨大機會。  </li><li>分析那斯達克自 10 月高點回檔 15–16% 的三大導火線：AI 基礎設施與 Neocloud 融資成本飆升、政治面對資料中心建設的阻力（如民主黨勝選潮與德州態度轉趨保守），以及 Nvidia 董事會處理黃仁勳（Jensen）人事風波不當與中國晶片出口審查帶來的不確定性。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:00] Bill：長線投資人面臨的最大風險，就是你持有的公司遭到競爭對手顛覆，你必須非常警惕與 AI 相關的顛覆風險。這幾乎是我們現在唯一在討論的事。過去我們活在一個「智慧（intelligence）」是巨大競爭優勢的世界，但今天智慧正逐漸不再是競爭優勢，它在某種意義上已經變成一種大宗商品（commodity）。 [00:34] Wilfred：你認為標普 500 指數裡有多少家公司稱得上是真正偉大的企業？ [00:40] Bill：真正偉大的大概只有 15%，其中有些太貴了。但有趣的是，除了 2020 年 3 月那個股票便宜到荒謬的極短瞬間之外，現在是我想得起來最難得的時刻——我們手中一些最優秀的企業，股價正明顯低於我們認定的內在價值。 [01:02] Bill：金融海嘯前我們擔心信用風險，疫情前我們擔心 COVID，後來擔心利率，而今天我們擔心的是資安風險（cyber risk），只是這更難避險，我們正在進行相關佈局。 [01:15] Wilfred：Nvidia 這家擁有強大護城河的好公司股價回檔了，你有動心想買嗎？ [01:21] Bill：團隊研究過，但它不符合我們對「可預測性」的標準。黃仁勳把公司經營得非常出色，但要預測 Nvidia 未來五年的毛利率，以及新進競爭者的威脅，實在太難了。現在低得多的本益比究竟是警訊還是機會？確實有可能是警訊。 [01:55] Wilfred：歡迎來到《The Master Investor Podcast》，我是 Wilfred Frost。今天非常榮幸來到 Bill Ackman 在紐約的辦公室。他管理 Pershing Square 旗下基金與 Howard Hughes 共 330 億美元資產（其中 230 億美元為收費管理資產），以大膽集中持股著稱。PSH 過去十年年化報酬率達 17%、總報酬 364%，自 2018 年進入永久資本時代後表現更亮眼。我們先從你對目前市場的看法聊起吧。 [03:57] Bill：市場正在發生非常深刻的結構性轉變。第一是指數化投資（indexation）數十年來持續壯大，大幅縮減了企業的有效公開流通股數；第二是短線交易者的影響力達到前所未有的高度，像是 Millennium、Citadel 這類擁有龐大資金的多策略平台，旗下各個獨立交易團隊（pods）領取高薪、按短期績效計酬、採用高槓桿策略，且對任何波動幾乎零容忍。這兩股力量疊加，讓股價波動變得異常劇烈，各種短線題材主導市場，但也為願意持股超過幾個月的投資人帶來了非常可觀的機會。 [04:58] Wilfred：那斯達克目前從 10 月高點回檔了 15% 到 16%，你認為這波修正的導火線是什麼？ [05:10] Bill：資金總是快速進出熱門交易。先前最熱門的是 AI 基礎設施交易，現在市場開始擔心 AI 的宏大願景可能無法如期實現，或規模不如預期。你看到部分資料中心遭遇政治面的停工阻力，資本成本大幅攀升——特別是對新興雲端服務商（Neocloud）而言。此外，Nvidia 與黃仁勳近期的風波，也讓原本看似一路向右上角直線成長的清晰前景出現了動搖，泡沫消退自然引發大幅回檔。 [06:00] Wilfred：你先前公開歡迎黃仁勳重返 Nvidia，但現在股價又跌回他回歸前的水準。你覺得他未來 12 個月一定還會是執行長嗎？市場究竟在重新定價什麼？ [06:22] Bill：其實我當時的重點是批評董事會處理不當。我認為他們在未掌握完整事實前就倉促做出決定；考量到他對公司的重要性，在尚未確認他是否真的有實質過錯前就解雇他或讓他辭職，絕對是錯誤的決定，他是一位史詩級的領導者，理應受到更好的對待。至於市場在反應什麼，Nvidia 周遭仍有許多不確定性，包括到底有多少比例的 GPU 直接或間接流向中國、美國政府是否會祭出更嚴厲的全面管制。而且沒有人喜歡受制於近乎壟斷的供應商，Amazon、Google 以及許多資金充裕的新創都在設計自家晶片，這塊市場長期勢必更競爭；再加上民主黨勝選潮（blue wave）或德州對資料中心建設變得沒那麼友善，都讓市場擔心建置速度放緩。</p></blockquote></div></details>
+<hr>
+<h3>2. AI 生產力 vs. 聯準會升息風險、從眾心理與 2020 總經避險復盤（<code>[07:45]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>堅信 AI 將帶來龐大生產力紅利，但公開警告聯準會在升息一碼（25 bps）後持續釋出進一步升息訊號恐怕是錯誤決策；金融條件已明顯緊縮，若聯準會照表操課，美國恐陷入衰退。  </li><li>指出目前標普 500 預估本益比（forward P/E）其實落在 17 倍或更低（而非市場常說的 20 倍）；市場充斥看空敘事，以 <strong>Uber</strong> 為例，它已成為典型的「多空激戰股（battleground stock）」。  </li><li>用達爾文演化論解釋投資人為何容易從眾（遠古時代跟著全村逃跑才能活命），但在金融市場中，逆勢而為才是超額報酬的來源。  </li><li>完整復盤 2020 年「史上最精彩 10 個月總經操作」：透過長期關注健康與 Twitter 流行病學家，在武漢封城時搶先全球預判全球封鎖，買進投資級信用違約保護大賺一筆，隨後上 CNBC 呼籲全美封城一個月同時大舉逢低買進打折 30–50% 的股票；9–10 個月後預見 7 兆美元財政刺激、零利率與疫苗解封將引爆「供給受限的需求衝擊」，向哈佛經濟系主任求證後果斷建立利率避險。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[07:45] Wilfred：你對未來一到三年美國 GDP 的看法如何？若 AI 資本支出略為放緩，AI 的生產力紅利足以抵銷嗎？ [07:59] Bill：我相信 AI 會帶來巨大的生產力效應，但一到三年的總體經濟很難預測。我先前也公開說過，聯準會先前升息一碼（25 個基點）有道理，但現在還繼續預告更多升息，我認為可能是個錯誤。無論是股權或債務的融資成本都已顯著上升，金融條件明確正在收緊，市場本身已經在讓經濟降溫；如果聯準會真的照他們說的繼續升息，美國經濟有被推入衰退的風險。 [08:36] Wilfred：如果標普 500 本益比大概在 20 倍左右，比前幾年低，衰退會讓估值再下修嗎？ [08:45] Bill：我覺得現在沒有 20 倍，以預估獲利（forward earnings）來看，大概在 17 倍或更低。有趣的是，除了 2020 年 3 月那個短暫瞬間，現在我們看到手中許多最棒的公司，股價遠低於內在價值，背後往往只是市場某種悲觀敘事，或是空頭聲音暫時壓過多頭。像 Uber 就是 Jim Cramer 口中的「多空激戰股（battleground stock）」，目前看空的人數正壓過看好的人。 [09:50] Wilfred：你曾談過人類心理與市場的從眾行為，能分享你的想法嗎？ [10:10] Bill：我相信達爾文的演化論。回到遠古時代，當全村的人都朝某個方向狂奔時，代表危險逼近，你最好趕快跟上才能活命。所以「逆勢而行」在生物本能上幾乎是反直覺的。但在金融市場恰好相反，當所有人都瘋狂買進某項資產，價格只會被推高，最好的機會往往在反方向。這也是巴菲特所說的「心性（temperament）」為何如此關鍵——當市場劇烈波動或交易暫時對你不利時，你的心理素質決定了成敗。 [11:11] Wilfred：你在 2020 年做了最經典的雙向總經大交易，既抓到疫情崩盤，又抓到後續通膨反彈，當時怎麼看到的？ [11:36] Bill：那是我們最精彩的 10 個月總經操作。我平時就很關注健康與長壽議題，也常把 Twitter 當作資訊來源。當中國剛出現病毒時，我開始深入追蹤一群流行病學家與病毒學家，意識到這可能演變成全球大流行。等到武漢封城——我先想到家父有共病症很脆弱，接著決定關閉辦公室，再推演到經濟衝擊。武漢封城是因為醫院即將崩潰，我就判斷「全球都得這麼做，全球經濟將陷入停擺」。當你比金融市場早幾週看清事實，就能賺進巨額財富。 [12:46] Bill：我們當時買進投資級企業債的信用保護（credit protection），押注信用利差擴大，結果完全命中。之後我上 CNBC，因為我很擔心政府毫無作為，我公開呼籲美國應該進行一個月的全國停擺，並坦言「我們今天正在買股票」，只要像武漢那樣果斷封城、戴口罩並謹慎重啟，當時打折 30% 到 50% 的股票極具吸引力。我們平倉疫情避險大賺一筆，馬上把資金投入低估的股票。 [13:58] Bill：大約九到十個月後，我們開始擔心通膨：聯準會維持 0% 利率、政府狂撒 7 兆美元救市，再加上疫苗問世、全球即將解封，每個人都想重新消費與生活，這會在供應鏈依然受阻的情況下引發龐大的「供給受限型需求衝擊」。為了再次確認，我打給我那位擔任哈佛大學經濟系主任的朋友，把整套推論講了一遍，問他：「這怎麼可能不引發劇烈通膨？」他回我：「你完全正確。」於是我們就建立了利率避險部位。</p></blockquote></div></details>
+<hr>
+<h3>3. 好公司的定義、DCF 估值與 14 檔集中持股（<code>[15:25]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>定義「真正偉大的企業」：即使股市休市十年以上仍安心持有，不會被兩名史丹佛大一輟學生在車庫顛覆，不依賴持續外部融資，能抵禦利率、疫情與原物料波動且持續複利成長；標普 500 中僅約 15% 符合。  </li><li>揭露 2026 年績效落後的主因：旗下企業基本面獲利其實高速複利成長，但 <strong>Fannie Mae 與 Freddie Mac</strong> 這個大型特殊情況部位對今年報酬造成約 <strong>9 個百分點</strong>的拖累。  </li><li>以 <strong>Uber</strong> 為例說明估值壓縮帶來的反彈張力：一年多前以 24 倍本益比買進，如今本益比跌到 16 倍以下，而明年獲利預估再成長 30–35%，股價若不漲，本益比就得跌到極不可能的 12 倍。  </li><li>堅持以現金流折現法（DCF）估值、維持約 14 檔（一打到 15 檔）集中持股，鎖定至少 20% 年化報酬與 20% 獲利成長；即便非常敬佩 <strong>Hilton</strong> 執行長 Chris Nassetta，估值過高時仍果斷出清，展現純粹的經濟理性。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[15:25] Wilfred：除了總經交易，你的核心本業是精選少數偉大企業。你眼中「偉大的企業」長什麼樣子？ [15:45] Bill：偉大的企業能經得起時間考驗——就算股市關門十年以上，你依然安心持有，確信它在 5、10、15、20 年後只會更有價值。你必須有高度信心，不會有兩個史丹佛大一輟學生在車庫創業就把你顛覆掉；公司不需要持續仰賴資本市場融資；面對疫情、利率變動或原物料價格波動都不會傷及長期根基，而且能持續成長並擴大獲利能力。標普 500 裡大概只有 15%（頂多 15–20%）符合這個標準。 [17:04] Bill：現在連超大型企業都出現劇烈波動，偶爾會讓這類好公司跌到毫無道理的價位——不是看三個月，而是看三到五年。採取集中且長線的策略，難免會有明顯落後大盤的時期，例如今年就是如此；但按我們的經驗，落後之後往往會迎來一段強勁的超越表現，所以我對 Pershing Square 的 2027 年相當樂觀，因為我們持股的獲利正以極快的速度複利成長。 [17:52] Bill：舉 Uber 為例，我們一年多前以 24 倍本益比買進，現在本益比不到 16 倍，但股價其實沒比我們買進時跌多少，而且我們預估一年後獲利將再成長 30% 到 35%。換句話說，要嘛股價上漲，要嘛本益比從 16 倍壓縮到 12 倍——我們認為後者機率微乎其微。今年我們所有持股的底層營運表現其實非常好，帳面績效之所以較差，最大拖累是我們重倉的 Fannie Mae 與 Freddie Mac，光這兩檔就吃掉今年約 9 個百分點的報酬。 [18:52] Wilfred：你最終還是用現金流折現法（DCF）來評估公司，這在今天的市場越來越罕見了吧？ [19:01] Bill：確實，每天在市場進出的多數交易者，都是在賭下個季度的短期事件、消息面或財測微調，根本不管 DCF 算出來的內在價值。我們完全不這麼做。我們花時間徹底研究基本面、估算長期現金流，當股價與價值出現巨大落差時就買進，相信這個缺口終究會收斂，只是我們無法預測確切是哪一天。 [19:58] Wilfred：你們目前有 14 檔持股，為什麼鎖定在這個數字？ [20:20] Bill：大概就是一打到 15 檔左右。能通過我們極高品管與成長門檻的公司本來就找不到 50 家。持股精簡的好處在於：你不需要每季追 40 份財報，能對公司瞭若指掌、對新資訊反應更快、與經營團隊更緊密，而且通常會成為前幾大股東而擁有影響力。何必把最好的投資點子稀釋到次等標的上呢？ [21:20] Wilfred：與公司走這麼近，會不會讓你更難停損或賣出？ [21:28] Bill：不會，我們力求保持純粹的經濟理性。像我們之前賣掉了 Hilton，我非常敬佩它的執行長 Chris Nassetta，公司表現也一如預期非常優秀，但股價漲到我們認為未來預期報酬低於其他替代標的時，我們就賣了。這完全沒影響我和 Chris 的關係，如果未來股價回到合理報酬水準，我會毫不猶豫再買回來。 [22:20] Wilfred：我讀了你過去幾年的股東信，你每筆投資目標都是年化報酬至少 20%、企業獲利年增 20%。相比獲利複利，買進價格算是次要因素嗎？ [22:54] Bill：從長遠來看，只要你對企業的長期成長判斷正確，就算買進時稍微貴了一點，還是能賺大錢。當然最理想的狀況，還是用極具吸引力的價格買進高成長的優質企業。</p></blockquote></div></details>
+<hr>
+<h3>4. 資安避險新佈局與 AI 顛覆一切：智慧商品化 vs. 人類創造力（<code>[23:13]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>透露發動總經避險的觸發點總是「團隊真正擔憂的系統性風險」，目前最擔憂的是<strong>資安風險（cyber risk）</strong>，已建立小額相關避險部位，細節將在下一封股東信揭露。  </li><li>強調 AI 顛覆已佔據團隊絕大部分的心智頻寬：Anthropic 在極短時間內成為全球最具價值企業之一，且未來不需要成為另一個 Anthropic，AI 原生小公司就足以顛覆百億美元市值的傳統企業。  </li><li>分享個人經驗：追蹤女兒健康狀況時，除了聽醫生意見，也會用「AI 醫生」交叉比對（醫生自己也這麼做）；但指出 LLM 畢竟是基於過去的資料訓練，還未展現真正的「人類創造力」（如愛因斯坦提出 \$E=mc^2\$）。  </li><li>核心洞見：過去「智慧」是強大的護城河，但隨著極低成本的中國模型與各類前沿模型普及，智慧正變成商品，企業不能再靠歷史客群吃老本，必須重新思考真正的差異化優勢。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[23:13] Wilfred：你什麼時候會決定在核心持股之外，額外加上大型總經避險部位？ [23:25] Bill：觸發點就是我們真正擔心的事。金融海嘯前我們擔心信用、疫情前擔心 COVID、後來擔心利率；今天我們最擔心的是資安風險（cyber risk），只是這件事更難找到合適的避險工具。我們其實已經建立了一個小額的資安相關避險部位，但具體怎麼佈局現在還不能說，要等到下一封股東信才會公開。 [24:19] Wilfred：AI 對於你評估現有持股與未來標的有多大改變？ [24:34] Bill：影響非常巨大。長線投資人最大的風險就是被競爭對手顛覆。你看 Anthropic，一家這麼年輕的公司，在極短時間內就變成全球最有價值的企業之一，而且後面還有更多類似的公司正在路上。你甚至不需要做到 Anthropic 那麼大，就能顛覆一家百億美元市值的老牌企業，因為 AI 原生公司可以從零打造出更具競爭力的架構。所以 AI 顛覆現在幾乎是我們整天都在談論的首要課題。 [25:32] Wilfred：你怎麼區分「智慧（intelligence）」與「創造力（creativity）」？ [25:40] Bill：就「智慧」而言，AI 已經證明自己了。我在追蹤女兒的復原進度、尋找治療方案時，我們會先聽醫生的建議，然後再去問「AI 醫生」做全面交叉驗證，而且現在連醫生自己都在這麼做，AI 是極其驚人的知識庫。但模型本質上是基於「過去」所有資料訓練出來的，就我目前所見，它們還沒有真正想出原創的創意點子。像愛因斯坦提出 \$E=mc^2\$ 與相對論，那是全新的思想，如果當時有 LLM，它訓練資料裡根本沒有這些東西，我不認為它能想出來。模型未來會不會變得真正有創造力（而非產生幻覺），那是人類目前僅存的領地。 [27:00] Wilfred：這代表很多依賴「智慧」作為護城河的企業都面臨威脅嗎？ [27:20] Bill：護城河有很多種，有些公司靠的是長年累積的龐大客戶群，但只要有更好、更便宜的產品出現，客戶還是願意跳槽，所以每家公司都必須保持偏執（paranoid），不能光靠老客戶吃老本。如今每個人都能取得高度智慧——如果你用中國的模型，更是能用極低的成本獲得極高水準的智慧。過去我們活在智慧就是巨大競爭優勢的世界，今天智慧正在變成商品。雖然永遠會有站在最尖端的前沿模型公司，但只要付費就能取得同等智慧，那麼究竟是什麼讓一家企業勝過另一家？這是一個極度重要又複雜的問題。</p></blockquote></div></details>
+<hr>
+<h3>5. 創投 vs. 公開市場，以及 SpaceX、OpenAI 與 Anthropic 誰最強？（<code>[28:45]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>比較未上市創投與大型上市公司的兩大差異：(1) 創投階段<strong>創辦人</strong>具有不可替代的決定性影響，上市公司則可更換經營團隊；(2) 未獲利企業高度依賴資本市場續命，必須精準判斷何時跨過損益兩平點。  </li><li>點評巨型 AI 未上市公司風險：指出 <strong>OpenAI</strong> 必須持續籌資數百億美元來執行商業計畫是一大風險（一旦資本市場降溫或被迫降價融資 down round，將釋出極為負面的訊號）；稱讚 <strong>Anthropic</strong> 搶先上市（IPO）並具備接近現金流自主調節的彈性非常聰明。  </li><li>三強大對決（SpaceX vs. OpenAI vs. Anthropic）：認為 Anthropic 目前在前沿模型領先，但模型領先地位很難永久維持（Google 持續推出新模型、Microsoft 今早也剛發布強大的開源權重模型）；<strong>SpaceX</strong> 才是最具差異化的王者，同時掌握最低成本太空發射、正在顛覆傳統有線寬頻的 Starlink，以及自研基礎模型，且「絕不要跟 Elon Musk 對作」。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[28:45] Wilfred：你也開始涉足一些創投（VC）投資，評估新創公司跟評估成熟上市公司有多大不同？ [29:00] Bill：有兩大核心差異。第一，在大型成熟上市公司，經營團隊當然很重要，但如果不夠好，你可以換掉他們；可在未上市、特別是尚未獲利的新創階段，創辦人（founder）扮演極其巨大的角色，你沒辦法隨便找人取代。第二，新創通常長期燒錢，你必須判斷收支曲線何時交叉、何時轉正，以及他們能不能以合理價格籌到錢——這代表他們對資本市場的依賴度遠高於成熟企業。 [30:30] Wilfred：像 OpenAI 這樣規模龐大卻還沒上市、仍在燒錢的公司，這算是一個警訊嗎？ [30:55] Bill：我認為這是一個風險因子。過去幾年私募市場資金環境極度寬鬆，但像 OpenAI 這樣的公司必須不斷籌資數百億美元才能執行商業計畫，對投資人來說是很大的風險。我認為 Anthropic 非常聰明，選擇搶先上市，而且把業務調整到接近能靠自身現金流維持的狀態——就算資本市場降溫，他們也能收斂開支而不必持續增資。未上市公司一旦必須進行下一輪巨額募資，就會受制於投資人，如果領先企業被迫降價融資（down round），對市場信心打擊會非常大。 [32:12] Wilfred：SpaceX、OpenAI、Anthropic，哪一家是最好的企業？ [32:18] Bill：Anthropic 顯然是前沿模型的領先者；但 SpaceX 非常迷人，它擁有全球最低成本的太空運輸能力，並藉此打造出 Starlink 衛星通訊業務——如果你在飛機上用過 Starlink，簡直不可思議，現在很多人都在退掉有線寬頻，改裝一組 SpaceX 天線，這對 Comcast 等傳統電信商構成實質威脅。而且他們也在建構自己的基礎模型，我絕不會在任何領域跟 Elon 對賭。三者之中，我認為 SpaceX 最具差異化。反觀模型公司，Google 剛出新模型，Microsoft 今天早上也剛推出一個開源權重模型（open-weight model），Anthropic 這類公司能否永久保持明顯領先，其實很難說。</p></blockquote></div></details>
+<hr>
+<h3>6. 重倉解析 Microsoft：企業級 AI 護欄、資本支出爭議與 Neocloud 洗牌（<code>[33:33]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>揭露買進經過：長期追蹤 300 多家候選好公司，今年初趁回檔以約 <strong>19 倍本益比</strong>迅速出手買進 Microsoft；雖然一度反彈至 25 倍，目前約 <strong>24 倍</strong>仍屬合理（若漲到 32 倍才會明顯減碼）。  </li><li>兩大核心護城河：(1) <strong>Azure 雲端</strong>（長線看多算力需求，且不只是賣 GPU，更疊加軟體與資安服務層）；(2) <strong>Microsoft 365</strong>（全球企業必備、定價克制且內建資安）。  </li><li>點出當今企業導入 AI 的最大痛點——<strong>「Token-maxing（高階模型過度消耗）」</strong>：例如 Claude 預設會導向如 Fable 5 等昂貴高階模型，連訂晚餐都燒大錢；Microsoft 扮演企業級「安全護欄（harness）」與智慧路由器角色，協助企業控管成本並串接各式開源權重與前沿模型。引用 Anthropic 公開說明書指出，其接近一半營收來自 Microsoft 等超大規模雲端平台。  </li><li>強烈反駁「資本支出導致自由現金流轉負是利空」的市場論點：直言如果巴菲特有機會用高投報率投入數千億美元，就算波克夏未來三年自由現金流轉負，他也會「蹦蹦跳跳去上班」。當高槓桿的 Neocloud 面臨融資與反資料中心阻力而陷入困境時，AAA 評等、近乎無負債的 Microsoft 與 Amazon 反而成為長期最大贏家，甚至可能逢低收購陷入困境的 Neocloud 算力。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[33:33] Wilfred：我們來聊聊你的核心持股，先從 Microsoft 開始。你觀察它很久，今年趁市場回檔買進，核心投資邏輯是什麼？ [34:00] Bill：我們長期追蹤超過 300 家符合標準的公司，一旦股價大幅回檔到具吸引力的估值，就會立刻投入幾週更新模型、檢視市場看空的敘事：這些利空真的讓公司失去三分之一價值了嗎？還是錯殺的機會？ [34:39] Bill：Microsoft 有兩大支柱。第一是雲端業務，我們堅信「做多算力（long compute）」，未來算力需求只會越來越大；而且 Azure 不只是租借 GPU，而是在上面疊加了多層軟體與服務。第二是 Microsoft 365 套件，這幾乎是全球所有企業的基本配備，每個席位收費非常克制，組合價比拼湊各家軟體更便宜又內建資安，企業非常信任 Microsoft。 [35:45] Bill：今天企業面臨的最大問題之一是「token-maxing」。像你用 Claude 時，它預設常常把你導向最高階的模型，你可能只是想問今晚去哪吃飯，結果背後動用了 Fable 5 這種最強模型來回答，模型公司當然賺翻了。Microsoft 可以幫企業確保員工以最高效率使用 AI，同時提供廣泛的開源權重（open-weight）與前沿模型選擇。我讓團隊摘要了 Anthropic 的公開說明書，他們將近一半的營收都來自 Microsoft 這類雲端巨頭——透過 Microsoft 的企業護欄（harness）保護客戶不超支、智慧分配 AI 用量。我們認為這個生態位極度關鍵，而且 Microsoft 今早似乎也剛推出一款非常強大的開源權重模型。 [37:05] Wilfred：除了 Neocloud 處在風暴中心，超大規模雲端業者（hyperscalers）也因為資本支出大增、自由現金流大幅縮水甚至轉負而遭市場懲罰，你怎麼看這個短期取捨？ [37:29] Bill：我不認為自由現金流減少就是壞事。想像一下，如果你去跟巴菲特說：「Warren，我有個機會讓你把幾千億美元以極高報酬率投入旗下公司，代價是波克夏未來三年自由現金流會轉負。」他一定會像他自己說的那樣「蹦蹦跳跳去上班（skipping to work）」。Microsoft 和 Amazon 每天都跟全球各大企業客戶直接對話，他們最清楚真實的算力需求。像 Microsoft 這樣擁有 AAA 信用評等、幾乎無負債的企業，能把資金投入建置數吉瓦（GW）的資料中心來滿足客戶龐大需求，是天大的好事，未來將轉化為更快的營收與獲利成長。 [39:01] Wilfred：如果 AI 交易短期進一步降溫、Neocloud 陷入困境，Microsoft 反而是長期受惠者嗎？ [39:12] Bill：是的。今天企業要買算力，一定會選 Microsoft 或 Amazon，而不是找靠高槓桿、業務高度集中的創業型 Neocloud。在融資收緊和反資料中心抗爭的環境下，你很難依賴 Neocloud——萬一他們資金斷鏈怎麼辦？如果 Neocloud 真的陷入財務危機，很可能會被需要算力的大公司直接收購。 [40:00] Wilfred：你以大約 19 倍本益比買進 Microsoft，很快漲到 25 倍，為何不像買進時那麼果斷獲利了結？ [40:25] Bill：以我們預估的獲利增速來看，Microsoft 在 24 倍左右本益比依然是非常合理的價格。如果它漲到 32 倍本益比，我們大概就會大幅減碼了。</p></blockquote></div></details>
+<hr>
+<h3>7. 為何不買 Nvidia？低本益比是警訊還是機會？（<code>[40:45]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>團隊研究過 Nvidia，但因無法高把握度預測未來五年的毛利率、新進者（雲端巨頭自研晶片與新創）競爭格局，以及政治／監管風險，結果分布過寬，不符合 Pershing Square 追求的\<em>\</em>「類債券可預測現金流，但息票（獲利）持續成長」\<em>\</em>標準。  </li><li>面對目前大幅下修的本益比，坦言這「有可能」是警訊而非撿便宜機會，反映市場開始對其未來營收增速、利潤率與地緣政治風險產生疑慮。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[40:45] Wilfred：那 Nvidia 呢？它也有強大護城河，如今股價大跌，你有心動想買嗎？ [41:03] Bill：團隊有研究過，但它真的不符合我們對「可預測性」的標準。黃仁勳的成就無庸置疑，但要預測 Nvidia 未來五年的毛利率、理解新進競爭者會搶走多少市佔，挑戰實在太大。相比之下，Amazon、Microsoft、Netflix 這些公司，我們對它們未來營收、營業利益率與現金流的預測把握度高得多。我們找的投資標的，某種程度上就像「類債券的現金流」——高度可預測，但差別在於它的息票不是固定的，而是會隨時間穩健成長。 [42:05] Wilfred：所以你覺得 Nvidia 現在低得多的本益比，可能是警訊而非機會？ [42:15] Bill：確實有這個可能。市場正在傳達的訊息是：大家對公司未來的營收成長率、獲利能力、毛利率，以及潛在的政治與監管風險，已經開始產生不確定感。</p></blockquote></div></details>
+<hr>
+<h3>8. 重新買回 Netflix：從停損轉進 Alphabet 到暴跌 60% 後的低估契機（<code>[43:31]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>還原當年快速認賠出場的經過：初次買進時曾做了一份 100 頁簡報給管理層，但數週後財報突傳訂戶下滑且大轉彎推出廣告方案，導致「未來結果離散度（dispersion of outcomes）」過寬；果斷停損不僅有節稅效益，更將資金轉進當時極便宜的 <strong>Alphabet</strong>，大賺 3.5 到 4 倍。  </li><li>解釋為何在 Netflix 從高點<strong>暴跌約 60%</strong> 後重新進場：市場擔憂用戶觀看時數（engagement）下滑，但 Ackman 認為這是兩大結構變化所致——(1) 平台導入更多體育賽事（如世界盃），看球賽的用戶不像追劇用戶動輒狂看十小時，但黏著度極高；(2) 國際市場擴張改變了平均觀看習慣。  </li><li>關鍵指標是<strong>續訂率（renewal rate）依然極高</strong>；每月約 20 美元的無廣告方案比看一場電影還便宜，是家庭在經濟不景氣時「最後一個才會退訂」的消費，堪稱目前手中估值最便宜的股票之一。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[43:31] Wilfred：聊聊 Netflix 吧。你當年快買快賣，過了幾年最近又重新買回來，除了拿下世界盃轉播權之外，為什麼現在是絕佳買點？ [43:51] Bill：我們當初第一次買 Netflix 時做了大概 100 頁的簡報，甚至拿去向管理層報告，他們都很認同。沒想到幾週後財報震撼彈來了——訂戶下滑，管理層還解釋不清楚，並突然宣布要改採他們過去極力反對的廣告模式。我們認為「結果的離散度」瞬間變得太寬了。我們希望投資標的的下檔保護要夠硬，而剛好當時 Google（Alphabet）便宜得要命，賣出認賠還能抵稅，把資金轉進 Google 後我們賺了將近 3.5 到 4 倍。 [45:17] Bill：後來 Netflix 股價一路大漲，多少有點 FOMO（錯失恐懼），但接著它幾乎腰斬再腰斬，從高點暴跌了約 60%，市場擔心的是用戶在平台上的觀看時間下滑。我們認為原因有二：第一，平台現在有更多體育賽事，專程來看比賽的用戶本來就不會像過去追劇族那樣狂刷好幾集，這改變了用戶結構，但他們會為了下一場比賽不斷回來，非常具黏著度；第二，隨著國際化擴張，各國用戶的觀看習慣不同。真正最重要的指標是續訂率，而 Netflix 的續訂率依然非常高。我們認為它是目前我們持股中最便宜的標的之一。 [46:30] Wilfred：如果經濟真的陷入長期衰退，Netflix 會不會表現得很具景氣循環性？ [46:40] Bill：它依然是極度便宜的娛樂。無廣告方案每月大概 20 美元，比現在去看一場電影還便宜，卻能看海量的優質新舊影集。我想大家大概是連電燈都關掉之後，最後才會退訂 Netflix——就算不幸睡在車上，你可能都還是會留著手機上的 Netflix 訂閱。</p></blockquote></div></details>
+<hr>
+<h3>9. 餐飲股對決：Restaurant Brands（QSR）權利金模式 vs. Chipotle 與 Starbucks（<code>[47:25]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>介紹自 2012 年 5 月透過 SPAC 將漢堡王（Burger King）推上市以來長期持有的 <strong>Restaurant Brands（QSR）</strong>：採用純加盟權利金模式（抽取營收約 5%），如同抗通膨的永續現金流，由加盟主承擔資本支出。  </li><li>指出股價過去受壓是因為旗下多品牌總有一兩個表現落後，讓華爾街緊盯缺點；但在餐飲業傳奇人物 Patrick Doyle 加入後已大幅改善。目前本益比僅約 <strong>16 倍</strong>、股息殖利率近 <strong>4%</strong>、獲利維持雙位數成長，且完全不怕被 AI 顛覆，AI 反而能加快得來速（drive-thru）點餐速度並壓低管理費用，景氣走弱時低客單價更具防禦力。  </li><li>解釋為何沒有跟著前 Chipotle 執行長 Brian Niccol 買進 <strong>Starbucks</strong>：Brian 宣布跳槽隔天股價立刻大漲已不便宜，加上一杯 5–6 美元的咖啡漲價空間有限、手機點餐削弱了咖啡師與顧客的情感連結，整頓難度太高，直接歸類進「太難清單（too hard pile）」。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[47:25] Wilfred：談談 Restaurant Brands（QSR）吧。你之前在 Chipotle 賺了大錢，為什麼沒跟著 Brian Niccol 去買 Starbucks，反而看好 QSR？ [47:44] Bill：我們早在 2012 年 5 月就透過自家 SPAC 讓 Burger King 上市。我們非常喜歡 3G Capital 團隊採取的「純加盟商」模式——收取約 5% 的營收權利金，無論賣漢堡、可樂還是薯條都能抽成，這是一種自帶抗通膨特性的權利金收入，只要同店銷售成長或展新店就會自動放大。後來公司陸續收購其他品牌，股價之所以受到壓抑，是因為多個品牌裡總有一個表現較差，華爾街又專挑壞的看。但自從他們找來餐飲業戰績輝煌的 Patrick Doyle 後，營運明顯大幅改善。 [49:29] Bill：現在 QSR 本益比大概只有 16 倍，等待期間還能領接近 4% 的股息，獲利卻穩健維持雙位數成長。而且這門生意完全不會被 AI 顛覆，AI 只會成為加分項——提高得來速的出餐速度、降低總部管銷費用。加上客單價親民，經濟走弱時反而表現不俗。 [50:15] Bill：至於 Starbucks，Brian Niccol 離開 Chipotle 讓我們很驚訝也很失望，我們事後確實跟他聊過也研究了 Starbucks。但問題是，他宣布上任隔天股價立刻暴漲，已經不便宜了；而且 Starbucks 過去漲價太多，一杯五六美元的咖啡實在沒什麼再漲價的空間；加上行動點餐普及後，門市失去了過去咖啡師與顧客之間的連結。雖然我們非常敬重 Brian，他看起來也做得很好，但我們最後還是把它放進「太難清單（too hard pile）」。</p></blockquote></div></details>
+<hr>
+<h3>10. 巴菲特、永久資本、情緒管理、未來十年首選與人生建議（<code>[51:23]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>緬懷近期辭世的巴菲特（Warren Buffett）：指出「永久資本」是投資界最大的奢侈品，回顧巴菲特 1969 年毅然放棄年抽 25% 績效費的私募合夥事業，轉而接手一家 4,000 萬美元市值的爛紡織廠波克夏，換取的就是永久資本；唯有投資人賦予耐心，經理人才能真正做長線投資。  </li><li>談情緒控管與宿敵 Carl Icahn：強調自己很早就學會不對投資動氣，回顧當年 CNBC 上與 Icahn 針對 Herbalife 的經典交鋒，自認始終保持冷靜；談到 Icahn 財富從 Herbalife 時期高點暴跌約 95%，淡然表示「不會幸災樂禍，但也不會替一個言而無信、專佔人便宜的人感到難過」。  </li><li>投資哲學演變：早年沒那麼重視成長與企業品質，並後悔曾短暫讓放空策略進入投資組合；如今辦公室後方擺著刻有核心投資原則的「小石碑（tombstone）」，時刻提醒團隊嚴守紀律。  </li><li>未來十年單一首選：<strong>Pershing Square（代碼 PS）</strong>（剛被納入 Russell 指數，將受惠被動指數買盤，且目前估值從一個半月前大幅回落而顯得便宜），並特別推薦 <strong>Howard Hughes</strong>——正透過併購保險公司與延攬「喬丹與皮朋」級夢幻團隊，打造成「現代版波克夏」。  </li><li>給聽眾的人生建議：第一是<strong>照顧好健康</strong>（首度分享今年女兒因先天性問題歷經瀕死危機，深刻體會生命脆弱）；第二是隨著邁入 60 歲、近期探望病危的恩師兼首位投資人 Marty Peretz，呼籲大家珍惜有限時間，把每一天都花在真正想做的事上。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[51:23] Wilfred：你一直非常敬仰最近辭世的巴菲特。耐心與「永久資本」對你來說有多重要？ [52:10] Bill：永久資本是莫大的奢侈品。巴菲特大概是全世界我研究最透徹的人。他年輕時也是開私募合夥基金、做多也做空、高度集中且帶點維權色彩。但 15 年後，他在 1969 年毅然收掉收取 25% 績效費的 1 億美元基金，跑去接手一家市值只有 4,000 萬美元、處在夕陽產業的波克夏，他承受了所有劣勢，唯一換來的就是「永久性（permanency）」。唯有你的投資人允許你當長線投資人，你才能真正做長線；一般機構投資人總要定期開會檢視短期績效，那會不斷打斷真正的研究節奏。 [54:04] Wilfred：巴菲特的另一大強項是不帶情緒、從不 FOMO。你覺得你也能做到嗎？當年放空 Herbalife 跟 Carl Icahn 槓上時呢？ [54:50] Bill：心性是可以隨時間修煉的，但我很早就學會不對投資動情緒。即使回到當年 CNBC 那段著名的 Herbalife 辯論，你看回放會發現 Carl 情緒非常激動、滿口人身攻擊，我其實相當冷靜。至於他現在身家從高點縮水了 95%——他最後一筆有意義的大賺可能就是當年 Herbalife 那一役——你不會去祝別人倒楣，但他名聲不好、言而無信、總是設法佔人便宜，所以我雖然不會幸災樂禍地笑，但也完全不介意因果報應發生在他身上。 [56:20] Wilfred：最後三個快問快答。第一，有沒有什麼十幾二十年前深信不疑的投資觀念，今天不再相信了？ [56:44] Bill：與其說推翻，不如說是更加強化。早年我沒那麼重視成長性與企業品質，現在越看越重；另外我從來就不喜歡放空，當初讓放空短暫混進投資組合是我的錯誤。我們辦公室後面擺了一塊刻著核心投資原則的小石碑，其實都是多年前定下的原則，最重要的是徹底落實。 [57:32] Wilfred：如果今天只能買一項資產持有十年，你會選什麼？ [57:40] Bill：我會買 Pershing Square，特別是母公司代碼 PS。它一個半月前估值還算合理，現在股價跌得非常便宜，而且今天收盤剛好正式納入 Russell 指數，正如我一開始講的，指數化買盤將為股價帶來長期支撐。另外我也想提一下 Howard Hughes，我們正全力把它打造成「現代版波克夏」，這幾個月進展神速，收購了保險公司並延攬了堪稱「喬丹與皮朋」的夢幻管理團隊，前景非常驚人。 [59:08] Wilfred：最後，給聽眾一個最重要的人生或投資建議？ [59:22] Bill：第一，照顧好你的健康，沒有健康就什麼都沒有。今年我有一個孩子因為先天性問題歷經了瀕死危機，她明明過著完全健康的生活，這件事深深提醒我生命的脆弱。第二，確保你每天都在做自己真正想做的事，盡量減少浪費在不想做的事上的時間。我快 60 歲了，剛去探望一位我很敬愛的恩師 Marty Peretz——他是我大學教授、第一檔基金的首位投資人，也是介紹我認識太太的媒人，可惜他已接近人生終點。我們擁有的時間終究有限，請盡情把每一分每一秒活到極致。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>關注 Pershing Square 下一封股東信</strong>：追蹤 Bill Ackman 預告揭露的「資安風險避險（cyber hedge）」具體交易結構，以及對 2027 年核心持股獲利複利的最新估值更新。  </li><li><strong>追蹤超大規模雲端 vs. Neocloud 資本開支分水嶺</strong>：持續觀察 Microsoft、Amazon 等 AAA 級巨頭的 AI 資本支出回報率，以及高槓桿 Neocloud 在融資收緊與地方政治阻力下是否出現整併潮。  </li><li><strong>驗證 Microsoft 企業級 AI 路由與 Netflix 續訂率</strong>：留意 Microsoft 新發布開源權重模型與企業防 token-maxing 方案的採用速度，以及 Netflix 在體育賽事與國際擴張下的用戶留存表現。</li></ul></div></section>
+    <!-- DAY_NAV_START --><nav class="day-nav" aria-label="相鄰日期導覽"><a class="day-nav-card" href="./2026-12-13.html"><span class="dn-dir">← 上一天</span><span class="dn-date">2026-12-13 週日</span></a><a class="day-nav-card right" href="./2026-12-16.html"><span class="dn-dir">下一天 →</span><span class="dn-date">2026-12-16 週三</span></a></nav><!-- DAY_NAV_END -->
+  </main>
+
+  <button type="button" class="top-fab" id="top-fab" aria-label="回到頂端">↑</button>
+  <footer>本頁已設為 noindex, nofollow，僅供個人閱讀參考。</footer>
+
+  <script>
+  (function() {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeOrder = ['auto', 'light', 'dark'];
+    var themeIcons = { auto: '🌓', light: '☀️', dark: '🌙' };
+    function getTheme() {
+      try { return localStorage.getItem('yt_reader_theme') || 'auto'; } catch (e) { return 'auto'; }
+    }
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = themeIcons[mode] || '🌓';
+      themeBtn.title = '主題：' + (mode === 'auto' ? '自動' : (mode === 'light' ? '暖紙淺色' : '暖炭深色'));
+      try { localStorage.setItem('yt_reader_theme', mode); } catch (e) {}
+    }
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', function() {
+      var cur = getTheme();
+      var next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+      applyTheme(next);
+    });
+
+    var sizes = [15, 16.5, 18, 20];
+    function getSize() {
+      try {
+        var v = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+        return isNaN(v) ? 16.5 : v;
+      } catch (e) { return 16.5; }
+    }
+    function nearestIdx(v) {
+      var best = 0;
+      for (var i = 1; i < sizes.length; i++) {
+        if (Math.abs(sizes[i] - v) < Math.abs(sizes[best] - v)) best = i;
+      }
+      return best;
+    }
+    function setSize(v) {
+      document.documentElement.style.setProperty('--reader-size', v + 'px');
+      try { localStorage.setItem('yt_reader_font', String(v)); } catch (e) {}
+    }
+    document.getElementById('font-dec').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.max(0, idx - 1)]);
+    });
+    document.getElementById('font-inc').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.min(sizes.length - 1, idx + 1)]);
+    });
+
+    var tsBtn = document.getElementById('ts-toggle-all');
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('details.transcript-box'));
+    function syncTsLabel() {
+      if (!boxes.length) { tsBtn.classList.add('hidden'); return; }
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      tsBtn.textContent = anyOpen ? '收合逐字稿' : '展開逐字稿';
+    }
+    syncTsLabel();
+    boxes.forEach(function(b) { b.addEventListener('toggle', syncTsLabel); });
+    tsBtn.addEventListener('click', function() {
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      boxes.forEach(function(b) { b.open = !anyOpen; });
+      syncTsLabel();
+    });
+
+    var fab = document.getElementById('top-fab');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    fab.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+  </script>
+</body>
+</html>

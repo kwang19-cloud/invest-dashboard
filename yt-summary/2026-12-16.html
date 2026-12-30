@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YT 摘要 2026-12-16">
+  <title>2026-12-16 週三｜YT-Summary 每日摘要</title>
+  <script>(function(){
+  try {
+    var t = localStorage.getItem('yt_reader_theme') || 'auto';
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var fs = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+    if (fs >= 14 && fs <= 22) document.documentElement.style.setProperty('--reader-size', fs + 'px');
+  } catch (e) {}
+})();</script>
+  <style>
+
+    :root {
+      color-scheme: light dark;
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DD;
+      --text: #29231E;
+      --text-2: #4A4037;
+      --muted: #7A6E63;
+      --border: #E3D9C8;
+      --accent: #9A4D2A;
+      --accent-soft: #F4E6DC;
+      --quote-bg: #F4EFE5;
+      --topbar-bg: rgba(247, 243, 235, 0.92);
+      --shadow: 0 2px 12px rgba(41, 35, 30, 0.06);
+      --radius: 16px;
+      --reader-size: 16.5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181512;
+        --surface: #221E1A;
+        --surface-2: #2D2722;
+        --text: #ECE4D8;
+        --text-2: #CFC4B4;
+        --muted: #9E9182;
+        --border: #3A322B;
+        --accent: #E08B5E;
+        --accent-soft: #35261D;
+        --quote-bg: #26211D;
+        --topbar-bg: rgba(24, 21, 18, 0.92);
+        --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181512;
+      --surface: #221E1A;
+      --surface-2: #2D2722;
+      --text: #ECE4D8;
+      --text-2: #CFC4B4;
+      --muted: #9E9182;
+      --border: #3A322B;
+      --accent: #E08B5E;
+      --accent-soft: #35261D;
+      --quote-bg: #26211D;
+      --topbar-bg: rgba(24, 21, 18, 0.92);
+      --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn, .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover, .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .nav-btn, .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-inner { padding: 9px 10px; gap: 6px; }
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 14px 14px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+
+    .hero {
+      margin: 4px 0 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero-cockpit {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 6px; }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc-item:hover { border-color: var(--accent); text-decoration: none; }
+    .toc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toc-title { font-size: 14px; font-weight: 700; line-height: 1.38; color: var(--text); }
+    .toc-meta { font-size: 12px; color: var(--muted); }
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .overview-card h1 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+    .overview-card ul { margin: 0; padding-left: 20px; }
+    .overview-card li { margin-bottom: 4px; }
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      font-size: var(--reader-size);
+    }
+    @media (max-width: 520px) {
+      .episode-card { padding: 16px 14px; }
+    }
+    .ep-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ep-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .ep-pill.ch { background: var(--accent-soft); color: var(--accent); }
+    .ep-pill.watch { border: 1px solid var(--border); }
+    .ep-yt-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ep-yt-link:hover { background: var(--accent-soft); text-decoration: none; }
+    .ep-heading {
+      font-size: 1.32em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", -apple-system, serif;
+    }
+    .ep-content h2 {
+      font-size: 1.12em;
+      margin: 1.35em 0 0.55em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ep-content h3 {
+      font-size: 1.02em;
+      margin: 1.15em 0 0.45em;
+      color: var(--text);
+    }
+    .ep-content h4 {
+      font-size: 0.96em;
+      margin: 0.95em 0 0.35em;
+      color: var(--text-2);
+    }
+    .ep-content p {
+      margin: 0 0 0.85em;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .ep-content ul, .ep-content ol {
+      margin: 0 0 0.9em;
+      padding-left: 22px;
+      color: var(--text-2);
+    }
+    .ep-content li { margin-bottom: 0.4em; overflow-wrap: break-word; }
+    .ep-content li.indent-1 { margin-left: 18px; list-style-type: circle; }
+    .ep-content li.indent-2 { margin-left: 34px; list-style-type: square; }
+    .ep-content hr {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.25em 0;
+    }
+    .ep-content blockquote {
+      margin: 0.55em 0 0.95em;
+      padding: 12px 14px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--text-2);
+    }
+    .ep-content blockquote p:last-child { margin-bottom: 0; }
+    .ep-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+    }
+    .ep-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      line-height: 1.55;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 1em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; min-width: 380px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .transcript-box {
+      margin: 0.55em 0 1.1em;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .transcript-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .transcript-summary::-webkit-details-marker { display: none; }
+    .ts-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .transcript-body {
+      padding: 12px 14px;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .transcript-body blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 8px;
+    }
+    .transcript-body > *:last-child { margin-bottom: 0; }
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .day-nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .day-nav-card.right { text-align: right; }
+    .day-nav-card.disabled { opacity: 0.5; pointer-events: none; }
+    .dn-dir { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dn-date { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .top-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 35;
+    }
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-btn" href="./">← 列表</a>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="font-dec" aria-label="縮小字級">A-</button>
+        <button type="button" class="tool-btn" id="font-inc" aria-label="放大字級">A+</button>
+        <button type="button" class="tool-btn" id="ts-toggle-all">收合逐字稿</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="切換深淺色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">📺 3 集頻道摘要</span>
+        <a class="hero-cockpit" href="../">← 投資決策座艙</a>
+      </div>
+      <h1>2026-12-16（週三）</h1>
+      <div class="hero-sub">涵蓋頻道：a16z、The Compound、The Verge</div>
+    </section>
+
+    <div class="toc-card"><div class="toc-label">本日集數快跳（共 3 集）</div><div class="toc-list"><a class="toc-item" href="#ep-1"><span class="toc-num">01</span><span class="toc-main"><span class="toc-title">Alan Waxman on Power, Chips, and the Capital Behind the AI Boom</span><span class="toc-meta">a16z · 52:38 · 🟢 看畫面</span></span></a><a class="toc-item" href="#ep-2"><span class="toc-num">02</span><span class="toc-main"><span class="toc-title">Carl Icahn’s Fall-Off Must Be Studied | WAYT?</span><span class="toc-meta">The Compound · 1:05:17 · 🟡 挑重點</span></span></a><a class="toc-item" href="#ep-3"><span class="toc-num">03</span><span class="toc-main"><span class="toc-title">The ultimate 2026 smartphone | The Vergecast</span><span class="toc-meta">The Verge · 51:03 · ⚪ 看摘要即可（屬輕…</span></span></a></div></div>
+    
+    <section class="episode-card" id="ep-1"><div class="ep-meta-bar"><span class="ep-pill ch">a16z</span><span class="ep-pill">52:38</span><span class="ep-pill watch">🟢 看畫面</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=1VSE7szTivg" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Alan Waxman on Power, Chips, and the Capital Behind the AI Boom</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：a16z  </li><li><strong>講者／來賓</strong>：主持人 David Haber（a16z 普通合夥人）；來賓 Alan Waxman（Sixth Street 共同創辦人暨執行長，前高盛特殊情況團隊 SSG 負責人）  </li><li><strong>影片長度 ｜ 發布日期</strong>：52:38 ｜ 2026-12-15  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=1VSE7szTivg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=1VSE7szTivg</a>  </li><li><strong>電腦觀看建議</strong>：🟢 建議看完整影片（若時間有限，至少必看 <code>[20:40]</code>–<code>[34:40]</code> 關於 AI 資料中心與晶片信貸「消化不良」及 2,000 億美元晶片積壓倉庫的獨家第一手分析）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：AI 是美國史上資本最密集的基建浪潮，徹底改寫過去 25 年矽谷「零邊際成本、先衝市佔再變現」的劇本；目前資料中心與晶片信貸已出現嚴重的「消化不良（indigestion）」，估計約 2,000 億美元晶片因電力延宕積壓在倉庫裡，Sixth Street 因此避開基建債權，轉而押注龍頭資料中心股權與 AI 應用層。  </li><li><strong>關鍵觀點</strong>：  </li><li class="indent-1"><strong>AI 基建信貸瓶頸與 2,000 億美元晶片積壓</strong>：銀行承作資料中心建築融資（通常出資 80%，利率約 6%）時，合約往往規定若電力延宕 6 個月，雲端巨頭租戶有權解約；銀行驚覺未做好電力盡職調查，導致投資級債市接手（takeout）停滯。更嚴重的是，晶片須提前三年採購，如今大量晶片到貨卻沒有建好的資料中心可裝，估計約 <strong>2,000 億美元</strong>的晶片正躺在倉庫裡快速折舊。  </li><li class="indent-1"><strong>信用擔保過度集中與投資取捨</strong>：無論資料中心或晶片融資，保險公司與債權人盯著的都是同一批 5–6 家雲端巨頭（而其中多家自由現金流已轉負），授信額度已滿。Sixth Street 認為賺 6% 債權利息風險報酬極差，選擇佈局具備無限上檔的龍頭資料中心股權（如 EdgeConneX）與 AI 應用層（如 Databricks、Stripe），並預言中階開發商將陷入嚴重困境。  </li><li class="indent-1"><strong>「建立公司而非基金」與科技業急需風控長</strong>：分享從高盛 SSG 脫胎打造 Sixth Street 與 430 億美元全天候平台 TAO 的核心原則——打破部門穀倉、跨資產類別統一衡量風險回報、用「文化即基礎設施」打造單一團隊；最後忠告矽谷創辦人與雲端巨頭，面對動輒提前 2–3 年押注的算力決策，必須在決策室裡放一位每天思考下檔風險的「風險長（CRO）」。  </li><li><strong>最值得看的時間點</strong>：  </li><li class="indent-1"><strong><code>[20:40]</code>–<code>[25:43]</code></strong>：為什麼過去 25 年矽谷零邊際成本劇本在 AI 時代已經失靈。  </li><li class="indent-1"><strong><code>[25:43]</code>–<code>[34:40]</code></strong>：全片最高含金量——拆解資料中心建築融資、電力延宕條款、2,000 億美元晶片積壓倉庫與 Sixth Street 的實戰押注方向。  </li><li class="indent-1"><strong><code>[48:30]</code>–<code>[52:15]</code></strong>：對矽谷與雲端巨頭的忠告——為何買錯算力（買太少丟市佔、買太多壓垮資產負債表）足以毀掉一家好公司。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 高盛 SSG 時期的啟蒙與打造 Sixth Street、TAO 平台（<code>[00:00]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>介紹高盛特殊情況團隊（SSG）的獨特基因：當年管理 250 億美元高盛自有資產負債表（只有單一 LP，且母公司已高槓桿，迫使團隊以「無槓桿」思維看投資），並由 David Viniar 整合原本互不往來的 10 個投資穀倉，奠定「無資訊孤島、跨生態系衡量風險回報」的理念。  </li><li>回顧 2009 年離職與 TPG 結盟創立 Sixth Street，並於 2018 年後因雙方業務重疊且 TPG 計畫上市而和平分家。  </li><li>詳解旗艦平台 <strong>TAO（430 億美元）</strong>：直接複製高盛資產負債表模式，橫跨 10 大資產類別、16 大主題，投資週期 3–10 年，避免單一策略基金因「募太多錢或授權太窄」而被迫在爛時機硬投。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:00] Alan（開場精華）：過去 25 年矽谷的劇本都是壓低價格、快速搶佔市佔，未來再變現。但現在完全不同，這是美國史上最大規模的資本支出浪潮。資料中心信貸與晶片信貸都卡在電力上，晶片到貨了但機房還沒好，目前估計約有 2,000 億美元的晶片正躺在倉庫裡。你就算有最棒的公司與點子，只要做錯一次算力採購決策，就可能丟掉整家公司。 [00:57] David：我們都是高盛校友，你當年領導 SSG 學到最關鍵的兩件事是什麼？ [01:22] Alan：第一，1990 年代末到 2000 年代初，「私募資本（private capital）」甚至還不是一個專有名詞，你必須同時當投資人、事業建造者與創業者。第二，也是 Sixth Street 最核心的理念——「絕不搞穀倉式投資（no siloed investing）」。2001–2002 年網路泡沫時，高盛有 10 個各自為政的自營投資部門，資訊完全封閉。後來 David Viniar 把大家整合在同一屋簷下，消除資訊孤島，讓我們能在跨資產、跨產業間統一衡量風險單位與報酬單位。 [04:00] Alan：當時我們掌管 250 億美元高盛自有資金，沒有外部 LP 的條框限制，不是純 PE 也不是純私募債，就只是「投資人」。加上金融海嘯前母公司槓桿高達 30 倍，我們不能加槓桿，這強迫我們學會用「無槓桿」的真實視角看資產，不被財務工程蒙蔽。 [06:31] Alan：2009 年離開高盛是因為面臨升任管理層或繼續當純投資人的岔路，加上我骨子裡是個創業者。我們先與 TPG 結盟以「公司中的公司」模式起步，直到 2018 年雙方在房地產與成長股業務開始撞車，且他們想上市而我們不想，最後就促成了一場雙贏的和平分家。 [10:15] Alan：TAO 目前規模 430 億美元，涵蓋 10 大資產類別、16 個主題，最初我們向 LP 介紹時就直接說「這就是高盛資產負債表」。世界一直在變，今天的好題材三年後可能不是，投資人會出事通常是因為基金募太大或授權太窄，被迫硬投。2012 年剛推 TAO 時，習慣按類別切塊的機構 LP 看我們像看三頭怪，多數拒絕了我們；但這正是我們能在 AI 生態系中，從上游天然氣、管線、土地房地產、電力、基礎設施、投資級債到應用層成長股全盤透視的秘密武器。</p></blockquote></div></details>
+<hr>
+<h3>2. 建立「跨世代公司」而非短期基金（<code>[18:00]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>David 與 Alan 共識：多數對沖基金只是「基金（funds）」——目標是用最少的人在最短時間內賺最多績效費（carry），創辦人一走就消散；真正頂尖的機構是「公司（firms）」，追求複利累積的競爭優勢。  </li><li>Sixth Street 從第一天就刻意淡化個人光環（不圍繞創辦人建立品牌），確保文化、薪酬與組織架構能延續好幾個世代。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[18:00] David：我常說最棒的私募資本機構是「公司（firms）」而不是「基金（funds）」。基金只想用最少的人最快賺取分潤；公司則思考如何打造可複利的護城河。 [19:30] Alan：完全同意。我們在創立第一天就決定這家機構絕不能以個人創辦人為核心，而要以 Sixth Street 為核心，從招募、流程、薪酬設計到文化架構全都要跟這個長期願景一致，這樣才能打造跨世代的百年機構。</p></blockquote></div></details>
+<hr>
+<h3>3. 為何 AI 需要新劇本？拆解 AI 基建信貸「消化不良」與 2,000 億美元晶片積壓（<code>[20:40]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li><strong>矽谷舊劇本失靈</strong>：過去 25 年（社群媒體、SaaS、雙邊市場）新增用戶的邊際成本趨近於零，可以燒錢搶市佔再漲價；但 AI 是資本極度密集的產業，推論（inference）有實質邊際成本，且背負龐大債務與電力實體限制。  </li><li><strong>資料中心信貸危機</strong>：銀行提供 80% 建築融資（3+1+1 年期、利率約 6%），原計畫蓋好後由投資級債市接手（takeout）並讓銀行資金循環；但合約常規定電力延宕 6 個月，雲端巨頭租戶即可解約。銀行如今驚覺對電力盡職調查不足，許多貸款組合急著求售，100–200 億美元等級的大型融資案目前已幾乎停擺。  </li><li><strong>晶片融資與 2,000 億美元倉庫積壓</strong>：晶片須提前 3 年訂購，如今晶片大量交貨但資料中心還沒蓋好，估計約 <strong>2,000 億美元</strong>晶片閒置倉庫中——偏偏晶片折舊週期只有 2–4 年，而非 20 年。這條高速運轉的公路正在塞車，將在 2027–2029 年引發連鎖效應。  </li><li><strong>Sixth Street 的押注選擇</strong>：避開僅賺 6% 且單位經濟效益不明的資料中心債權與晶片信貸；重壓龍頭資料中心<strong>股權</strong>（如 EdgeConneX，受惠供給受限與無限上檔），並聚焦 <strong>AI 應用層</strong>（與 a16z 共同投資 Databricks、Stripe 等），同時警告中階開發商恐陷危機。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[21:50] Alan：過去 25 年矽谷從 WhatsApp 到各類 SaaS，新增一名用戶的邊際成本近乎為零，所以劇本就是「壓低價格、狂衝市佔、以後再變現」。但 AI 的資本密集度、電力採購的物理限制與資金供給現實，徹底打破這套劇本——當你背負龐大債務義務，就不能再無止盡等著以後再漲價；可太早漲價又怕市佔被對手搶走，這就是當前的核心矛盾。 [26:10] Alan：讓我們拆解 AI 債市。首先是資料中心建築融資：銀行通常出資 80%（三年期加兩次一年展延），開發商出 20%，等蓋好、雲端巨頭進駐後，再轉由較低成本的投資級債市接手（takeout），銀行把錢抽回來繼續貸下一案。但現在這個市場出現嚴重的「消化不良（indigestion）」，100 億、200 億美元的大型案子今天根本做不起來。 [27:45] Alan：殘酷的真相是，許多合約寫著「若電力延宕 6 個月，雲端租戶有權走人」。想想看，銀行只賺約 6% 利息卻扛這種風險！現在銀行終於發現當初對電力盡職調查做得不夠，風險長開始打電話關切，這就是為何市面上突然出現一堆銀行想拋售資料中心貸款組合。這塊基石現在很不健康，而且我猜還會更不健康。 [29:40] Alan：再看晶片融資，大家盯的其實是同一批 5–6 家雲端巨頭（Microsoft、Google 等）做信用擔保，保險公司額度都已經塞滿了。更糟的是，晶片必須提前約 3 年下單，現在晶片陸續送達，但因為缺電、資料中心還沒蓋好——按我們估算，目前大約有 <strong>2,000 億美元</strong>的晶片正躺在倉庫裡。如果晶片壽命有 20 年就算了，偏偏它的折舊年限只有 2 到 4 年！如果聽眾整集只記住一個指標，請盯緊「倉庫裡的晶片（chips in warehouses）」。這是 2027 到 2029 年的大問題，市場終會解決，但在多家擔保巨頭自由現金流轉負的當下，對估值的下游衝擊不可小覷。 [32:00] Alan：我們怎麼佈局？資料中心債權與晶片債權對我們毫無吸引力——這是史上最大資本支出潮，卻沒人說得清整條價值鏈的單位經濟效益，為了賺 6% 去扛這種風險不值得。反觀資料中心「股權」我們重壓了龍頭 EdgeConneX（具備無上限上檔，且供給受限反而推升龍頭價值，中階開發商則會很慘）；另外我們把重心放在應用層，像是我們和你們共同投資的 Databricks 與 Stripe。</p></blockquote></div></details>
+<hr>
+<h3>4. 文化即基礎設施、「第二度創業」與矽谷給華爾街的一課（<code>[34:40]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>借鏡 NBA 傳奇教練 Phil Jackson（三角戰術與共享詞彙）與 Gregg Popovich（「放下自我 get over yourself」），打造 25 個內部專屬文化術語，例如 <strong>Face the tiger</strong>（直面壞消息）、<strong>Don't box in the shadows</strong>（別在背後議論）、<strong>CTL（Close the loop）</strong>、<strong>Playing tennis</strong>（高強度理性辯論）、<strong>MSH（Make s</strong>\<em> happen）<strong>，並透過薪酬制度</strong>超額獎勵跨部門協作\</em>\*。  </li><li>2015–2016 年讀完《人類大命運（Homo Deus）》後萌生危機感，2020 年起大舉招募工程團隊（從原本僅 2 名工程師成長為公司最大團隊之一），將科技與 AI 轉型定位為 Sixth Street 的「第二度創業（second founding）」。  </li><li>談總部設在舊金山的收穫：華爾街習慣根據「現在看到的世界」做假設，矽谷創業者則對「未來將成為什麼樣的世界」擁有驚人信念；現在 Sixth Street 評估任何標的時，第一通電話就是打給矽谷朋友問「你會怎麼顛覆這家公司？」  </li><li>壓軸忠告：AI 算力決策必須提前 2–3 年押注，買太少丟市佔、買太多壓垮公司；無論是後期 AI 新創還是雲端巨頭，都應該盡快在決策桌放一位每天醒來專門思考下檔風險的<strong>風險長（CRO）</strong>。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[35:12] Alan：我小時候的偶像是公牛與湖人名帥 Phil Jackson，他讓 Dennis Rodman 做自己，同時建立「共享語言」與三角戰術。Sixth Street 有大約 25 個內部詞彙，像遇上壞消息要「Face the tiger」、有意見別在茶水間議論要「Don't box in the shadows」、跨部門轉介案子要「CTL（Close the loop）」，兩個聰明人激烈辯論叫「Playing tennis」。這不是口號，而是跨策略協作的基礎設施。我們更在薪酬上刻意「超額獎勵跨平台合作」，並對只愛打英雄球（hero ball）的人說不。 [43:45] Alan：2015–2016 年我讀了哈拉瑞的《人類大命運》，連讀五遍大受震撼，之後跟高盛老戰友 Marty Chavez、Adam Korn 討論，2020 年起把工程團隊從 2 個人擴建成公司最大部門之一，我們稱之為 Sixth Street 的「第二度創業」。 [45:20] Alan：住在舊金山讓我多了一條投資 DNA——矽谷創業者對「未來世界」的信念，徹底打開了我大腦的新維度。現在我們評估任何投資案，第一通電話就是打給矽谷朋友問：「告訴我你會怎麼顛覆這家公司？」 [49:35] Alan：最後給矽谷與雲端巨頭的忠告：在零邊際成本時代，預設樂觀（default optimism）很管用；但在今天提前兩三年押注巨額算力的資本密集時代，買不夠會丟市佔、買太多會壓垮資產負債表。你必須在決策室裡放一位每天醒來都在想「下檔風險」的風險長（CRO），撐過接下來這三年的過渡期。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>追蹤「倉庫裡的晶片」與資料中心貸款折價</strong>：持續觀察銀行拋售 AI 資料中心建築貸款（如近期 Oracle 相關專案貸款傳出折價求售）的動向，驗證 2027–2029 年電力瓶頸對 GPU 折舊與雲端巨頭自由現金流的實質衝擊。  </li><li><strong>對照 Bill Ackman 與 Alan Waxman 的共識與分歧</strong>：兩人皆認為中階 Neocloud／中階資料中心開發商將面臨財務壓力，且皆看好長期算力與軟體應用層；但 Waxman 特別點出雲端巨頭作為債市共同擔保人的信用集中度風險，值得交叉追蹤。</li></ul></div></section>
+<section class="episode-card" id="ep-2"><div class="ep-meta-bar"><span class="ep-pill ch">The Compound</span><span class="ep-pill">1:05:17</span><span class="ep-pill watch">🟡 挑重點</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=UooDNcbBXhw" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Carl Icahn’s Fall-Off Must Be Studied | WAYT?</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：The Compound  </li><li><strong>講者／來賓</strong>：主持人 Josh Brown、Michael Batnick；來賓 Willie Delwiche（Hi Mount Research 創辦人暨技術分析師）  </li><li><strong>影片長度 ｜ 發布日期</strong>：1:05:17 ｜ 2026-12-15  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=UooDNcbBXhw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=UooDNcbBXhw</a>  </li><li><strong>電腦觀看建議</strong>：🟡 建議挑重點片段看（節目含大量市場寬度與個股線圖，若對技術面圖表有興趣可開電腦看 <code>[03:14]</code>–<code>[33:30]</code>；若偏好基本面與人物故事，直接聽 <code>[38:31]</code> 雲端巨頭討論與 <code>[50:23]</code> Carl Icahn 興衰史即可）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：美股正邁向 2011 年以來首度「連跌四個月」，創新低家數已連續 76 天大於創新高家數（創 2000 年以來最長紀錄），且金融股爆發罕見重挫；但隨著大型雲端巨頭估值大幅修正、Oracle 展現近 40% 營收增速，以及分析師預估 2027 年將迎來自由現金流虧損觸底，長線買點正逐步浮現。  </li><li><strong>關鍵觀點</strong>：  </li><li class="indent-1"><strong>市場內部嚴重惡化與金融股警訊</strong>：Willie Delwiche 指出美股已連續 <strong>76 個交易日</strong>「52 週新低多於新高」，創 2000 年以來最長疲弱期，必須等到市場寬度翻正或出現「寬度衝刺（breadth thrust）」才算重返多頭。Michael Batnick 更警示防禦板塊已失守、資金轉向現金，且金融股全面崩跌（Bank of America 回檔 31%、Goldman Sachs 與 Blackstone 跌掉三分之一、19% 金融股創 52 週新低），反映市場預期聯準會主席 Kevin Warsh 明年 1 月再升息機率高達 <strong>85%</strong>。  </li><li class="indent-1"><strong>雲端巨頭與 AI 應用層 2027 年轉折點</strong>：Oracle 單季自由現金流雖狂燒 -244 億美元，但營收達 220 億美元（年增近 40%）且預告下半年現金燃燒縮減至 50 億美元，激勵股價自低點反彈 10%。Evercore ISI 分析師 Mark Mahaney 喊出四年來最看多網路股的報告，預測 2027 年為雲端巨頭自由現金流虧損高峰，首選 <strong>Amazon（目標價 355）、Meta（870）、Netflix（90）</strong>，並看好 AI 獲利轉向應用層。  </li><li class="indent-1"><strong>一代梟雄 Carl Icahn 墜落啟示錄 &amp; 交易所股避風港</strong>：回顧 90 歲維權大鱷 Carl Icahn 的戲劇性殞落——旗下 IEP 股價較 2013 年高點暴跌 <strong>98%</strong>、市值從 1,500 億美元縮水至 30 億美元，主因長期死空大盤虧損數十億、以股票質押借錢發放難以為繼的高股息遭 Hindenburg 狙擊，堪稱「反巴菲特（Anti-Buffett）」；節目末段 Josh 推薦逆景氣受惠於高波動與交易量的交易所類股（<strong>CME Group、ICE、Nasdaq、Tradeweb</strong>）。  </li><li><strong>最值得看的時間點</strong>：  </li><li class="indent-1"><strong><code>[05:00]</code>–<code>[18:30]</code></strong>：Willie Delwiche 精準解析「連 76 天新低大於新高」與「寬度衝刺（breadth thrust）」的多空轉折訊號。  </li><li class="indent-1"><strong><code>[28:40]</code>–<code>[33:30]</code></strong>：Michael Batnick 深度拆解金融股暴跌背後的聯準會鷹派定價與強勢美元衝擊。  </li><li class="indent-1"><strong><code>[38:31]</code>–<code>[49:50]</code></strong>：Oracle 財報解讀、雲端巨頭估值重估（Alphabet 16x、Meta 17.8x、Microsoft 19x）、Mark Mahaney 2027 展望，以及散戶 11 月大舉拋售個股的恐慌數據。  </li><li class="indent-1"><strong><code>[50:23]</code>–<code>[1:00:20]</code></strong>：Carl Icahn 從 Herbalife、Apple 巔峰到市值蒸發 98% 的華爾街警世故事。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 市場寬度深度體檢：連 76 天新低大於新高與寬度衝刺（<code>[03:14]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>Willie Delwiche 指出美股已連續 <strong>76 個交易日</strong>出現「52 週新低個股數 \&gt; 52 週新高個股數」，打破 2000 年以來最長紀錄；歷史上股市所有淨漲幅都發生在「新高 \&gt; 新低」的環境中。  </li><li>早在 10 月標普 500 創高時，內部寬度即已背離（僅靠 Apple、Nvidia、Eli Lilly、Walmart 等少數巨頭撐盤），如今驗證為精準警訊。  </li><li>重返多頭需觀察兩大訊號：(1) 52 週新高數重新超越新低數；(2) 經歷籌碼清洗後出現 <strong>Breadth Thrust（20 日新高家數暴衝）</strong>——上一次寬度衝刺保護期已於今年 5 月結束。  </li><li>打破「樂觀就是反指標」迷思：數據顯示過去十年淨漲幅全發生在多空情緒差超過 20% 時（「牛市需要多頭」），真正危險的是多頭開始奪門而出。同時分析師獲利上修動能降溫（主要因半導體族群暴跌 40%，沒人敢上調財測），與疲弱股價互相確認。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[03:14] Josh：今天很榮幸邀請到技術分析大師 Willie Delwiche 來到現場。市場每天尾盤越走越重，感覺已經跟六週前完全是不同世界。你週末的文章點出新高與新低家數的數據，為什麼你這麼重視這項指標？ [05:22] Willie：第一，它能每天即時呈現大盤表面之下的真實狀況；第二，回顧過去 25 到 30 年，美股所有的淨漲幅都發生在「創新高個股多於創新低個股」的時候。當新低持續多於新高，就代表這不是有利多頭的環境。 [08:50] Willie：這次最驚人的是弱勢的持久度——截至上週五已連續 74 個交易日新低大於新高，加上週一週二就是 <strong>76 天</strong>，創下 2000 年以來最長紀錄。10 月大盤還在創高時我們就發出警訊，當時只有 Apple、Nvidia 等少數權值股在撐，底下早已轉弱。 [12:08] Willie：要重回多頭需要看到兩個訊號之一：要嘛 52 週新高重新超越新低，要嘛在籌碼出清後出現「寬度衝刺（breadth thrust，即 20 日新高家數激增）」。過去近 30 年所有淨漲幅都發生在寬度衝刺後的一年內，而前一波衝刺保護期已在今年 5 月結束。 [19:10] Willie：往好處想，表面下已承受創紀錄的賣壓，但標普 500 距離高點只回檔約 10%（主要靠權值股撐住）。我常開玩笑說「牛市需要多頭（it takes bulls to have a bull market）」——過去十年所有淨漲幅都出現在投資人樂觀情緒高漲時，真正的危機不是大家太樂觀，而是持股滿手的人開始集體逃命。 [22:45] Willie：從基本面看，分析師雖然還沒大規模下修獲利，但「上修動能」明顯冷卻（特別是晶片股普遍回檔 40%，沒人敢再上調數字），基本面與技術面正互相印證。現在是保持耐心、靜待市場自行修復的時期，而非急著進場抄底。</p></blockquote></div></details>
+<hr>
+<h3>2. 連跌四個月、防禦股失守與金融股崩跌警訊（<code>[26:21]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>Michael Batnick 揭露驚人數據：標普 500 正邁向 <strong>2011 年以來首度連續四個月收黑</strong>；幾週前市場還能健康輪動至能源、民生消費、醫療與金融，如今已變成全面「輪動至現金」，連防禦性的民生消費與醫療股都在跌。  </li><li>金融股出現非危機時期罕見的直線下殺：Bank of America 回檔 31%、Capital One 暴跌、區域銀行跌 22%、Goldman Sachs、Morgan Stanley 與 Blackstone 等另類資產管理巨頭皆跌掉三分之一，American Express 跌 24%；19% 金融股創 52 週新低（1991 年以來第 98 百分位）。  </li><li>歸納兩大總經兇手：(1) 市場定價聯準會主席 <strong>Kevin Warsh</strong> 明年 1 月繼續升息的機率飆升至 <strong>85%</strong>，重演類似「縮減恐慌（Taper Tantrum）」的對峙；(2) \<em>\</em>美元指數（DXY）\<em>\</em>如拆屋鐵球般天天飆升，重創風險資產。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[26:25] Michael：你知道標普 500 正準備寫下 2011 年以來首次「連跌四個月」嗎？幾週前雖然 Nvidia 拖累大盤，但能源、民生消費、醫療、金融都還很強；現在輪動完全消失了，變成「全面輪動到現金」，連傳統避風港都在跌。 [28:48] Michael：我最擔心的是金融股爛透了！Bank of America 直線回檔 31%，Capital One 崩盤——市場顯然不相信美國消費者還很健康。區域銀行跌 22%，Goldman Sachs、Morgan Stanley 與 Blackstone 跌掉三分之一，連鎖定富裕客群的 American Express 都跌了 24%。有 19% 的金融股創下 52 週新低，處在 1991 年以來的第 98 百分位。 [31:45] Michael：金融股在定價什麼？投行股定價明年不會再有 Anthropic 或 SpaceX 這種超級 IPO；消費金融股定價消費者轉弱。關鍵是市場極度認真看待聯準會主席 Kevin Warsh——今天市場定價 1 月再升息的機率衝上 85%。這很像當年的縮減恐慌（Taper Tantrum），市場正在逼宮看聯準會會不會眨眼。此外，美元指數每天像拆屋鐵球一樣往上衝，風險資產要止跌，美元也必須先冷靜下來。</p></blockquote></div></details>
+<hr>
+<h3>3. 雲端巨頭見底了嗎？Oracle 財報、Mark Mahaney 2027 展望與散戶恐慌（<code>[33:40]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>簡短回顧百老匯現場活動三大偏多觀點：DataTrek 指出半導體相對大盤從極端強勢瞬間翻轉為極端弱勢，歷史上是絕佳逆勢買點；Tom Lee 指出記憶體漲價（隨中國產能加入）與油價回落將讓 CPI 逆風轉為順風，且企業花在辦公室零食的錢都比花在 AI 上多。  </li><li>估值大幅消化：Alphabet 預估本益比降至 <strong>16 倍</strong>、Meta <strong>17.8 倍</strong>、Microsoft <strong>19 倍</strong>、Amazon <strong>21 倍</strong>。Michael 坦言短線技術面仍差（Microsoft 恐回補 400 美元缺口、Google 恐回補 215 美元缺口），那斯達克已跌 17%、標普跌 12%，雖可能測 20% 但不認為會演變成 35–40% 的大崩盤。  </li><li><strong>Oracle 逆勢大漲 10% 解析</strong>：單季自由現金流雖爆虧 <strong>-244 億美元</strong>（前兩季為 -19 億、-54 億），但季度營收達 <strong>220 億美元（年增近 40%）</strong>，且公司預告本財年下半年現金燃燒將大幅收斂至 -50 億美元，顯示巨額支出確實轉化為高速營收成長。  </li><li><strong>Evercore ISI 分析師 Mark Mahaney 重磅看多報告</strong>：喊出 2023 年以來最看多網路股的看法，直指 2027 年為雲端巨頭自由現金流虧損高峰（2028 年顯著改善），AI 投資將外溢至應用層；首選 <strong>Amazon（目標價 355）、Meta（870，看好 Muse 2030 年達 450 億美元商機）、Netflix（90）</strong>，上檔空間 30–40%。  </li><li><strong>Anthropic 與散戶動向</strong>：Anthropic 股價逆勢收 127 美元（Josh 認為與本週大額閉鎖期解禁前的空單避險回補有關）；Vanda Research 數據顯示，散戶 11 月除了大舉抄底 Nvidia 與買進 Anthropic 外，其餘個股創下 <strong>2017 年以來最大單月淨賣超</strong>，恐慌與年底節稅賣壓已充分釋放。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[37:20] Michael：今年估值其實已經修正非常多：Alphabet 預估本益比 16 倍、Meta 17.8 倍、Amazon 21 倍、Microsoft 19 倍。短線交易者當然不該現在硬接（Microsoft 恐回補 400 缺口、Google 恐回補 215 缺口），但對長線投資人來說，那斯達克已跌 17%、標普跌 12%，我完全不擔心這會變成跌 35% 或 40% 的大股災。 [38:50] Josh：來看從高點跌掉 70% 的 Oracle，今天大漲 10%！他們單季自由現金流燒了驚人的負 244 億美元（前兩季分別是負 19 億、負 54 億），股價竟然漲？因為單季營收衝上 220 億美元、年增近 40%，而且管理層預告下半年現金燃燒會大幅縮小到負 50 億美元。只要營收維持近四成高成長且燒錢收斂，這檔可能真的見底了。另外 Meta 與 Amazon 的線圖都守住今年 3 月以來的一底比一底高（Amazon 在 242 到 265 之間收斂），比 Microsoft 和 Google 好看許多。 [44:00] Josh：我最喜歡的網路股分析師 Mark Mahaney 週末發了重磅報告，說是自 2023 年以來最看多網路股的一刻。他認為 2027 年將是 Amazon、Google、Meta 自由現金流虧損的高峰，2028 年明顯反彈，AI 紅利將正式擴散到應用層。他的前三大首選是 Amazon（目標價 355）、Meta（870）、Netflix（90），潛在漲幅 30% 到 40%。既然 2027 是支出高峰，現在就得提前布局，不能等一切轉好才買。 [49:08] Michael：根據 Vanda Research 數據，散戶 11 月瘋狂抄底 Nvidia（買超金額是 Anthropic 的三倍），但如果扣除這兩檔，11 月其實是散戶自 <strong>2017 年以來單月賣超個股最多的一個月</strong>！恐慌情緒加上年底節稅賣壓（tax-loss selling）確實都在發酵。</p></blockquote></div></details>
+<hr>
+<h3>4. 一代梟雄 Carl Icahn 的墜落啟示錄（<code>[50:23]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>引述《華爾街日報》報導：90 歲的 Carl Icahn 辦公室掛著拿破崙騎白馬畫像以警惕傲慢，如今旗艦上市公司 \<em>\</em>Icahn Enterprises（IEP）\<em>\</em>今年再跌近 60%，較 2013 年高點暴跌 <strong>98%</strong>，市值從 2014 年的 <strong>1,500 億美元</strong>崩塌至僅剩 <strong>30 億美元</strong>，債券跌到面額 50 美分。  </li><li>拆解墜落主因：堪稱「反巴菲特（Anti-Buffett）」——長年執迷於做空美股大盤虧掉數十億美元（連妻子與兒子 Brett 勸退都不聽），加上個人拿 IEP 股票質押借錢、用借來的錢撐起難以為繼的高股息，最終在 2023 年遭做空機構 <strong>Hindenburg Research</strong> 精準狙擊引發瀑布式崩盤。  </li><li>回顧他輝煌的兩度轉身：早年被視為吞併航空業的華爾街反派，2013 年靠 CNBC 直播暴打 Bill Ackman（Herbalife 一役）與逼宮 Tim Cook 實施大規模庫藏股（Apple 一役）華麗轉身為「白衣騎士」登上《時代》雜誌封面，卻在 90 歲仍不肯離開牌桌，成為宛如 Jesse Livermore 般的華爾街悲劇。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[50:45] Michael：《華爾街日報》週末寫了 Carl Icahn 的長篇報導。90 歲的他過去在辦公室掛著拿破崙畫像警惕傲慢，如今他的公開公司 IEP 今年再跌近 60%，從 2013 年高點暴跌 <strong>98%</strong>，投資組合今年又將虧逾 10 億美元。最致命的是他長年堅持做空美股大盤、虧了數十億，連妻子和兒子 Brett 苦勸都遭他飆罵拒絕，簡直是「反巴菲特」。 [52:25] Josh：這真的很令人唏噓。他職涯後期原本完成華麗轉身——先是在 CNBC 上演電視史最經典一幕，痛罵 Bill Ackman 並軋空 Herbalife 大勝；接著殺進當時本益比僅 12 倍（扣現金 8 倍）的 Apple，說服 Tim Cook 啟動史詩級庫藏股，替全美創造無數百萬富翁，登上 2013 年《時代》雜誌「宇宙主宰」封面。 [56:02] Josh：結局卻是做空機構 Hindenburg Research 揭露 IEP 靠借錢發放完全不可持續的高配息，同時 Icahn 拿持股質押借貸又接連押錯投資。IEP 市值從 2014 年的 1,500 億美元、2023 年的 500–600 億美元，一路蒸發到今天的 30 億美元，公司債只剩 5 毛錢。這提醒所有投資人：懂得何時該離開牌桌有多重要。</p></blockquote></div></details>
+<hr>
+<h3>5. 逆勢選股推薦：交易所類股與神秘線圖（<code>[1:00:30]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>Josh 在「Make The Case」單元點名受惠於「萬物金融化」與高市場波動的交易所與交易平台類股：不論市場漲跌，只要波動加劇、期貨／選擇權／債券／大宗商品與避險交易量暴增，這些收過路費的公司就能賺更多錢。  </li><li>點名四檔觀察名單：<strong>Nasdaq</strong>（剛創高但短線受科技 IPO 風險影響）、<strong>CME Group</strong>（Michael 最看好，受惠期貨、黃金、油價與美元避險交易）、<strong>ICE</strong>（紐約證交所母公司，準備突破）、<strong>Tradeweb</strong>（機構級固定收益／債券交易平台）。  </li><li>結尾「神秘線圖」猜謎：在疲弱大盤中逆勢走強的體驗經濟股——<strong>Sphere（SPHR）</strong>。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[1:00:30] Josh：今天快速分享一個逆景氣題材——「交易所與交易平台」。當市場波動加劇，沒有什麼比恐慌更能推升交易量，這些公司賺的是過路費，不需要猜大盤方向，甚至在你虧錢時他們賺更多！ [1:01:00] Josh：四檔值得列入追蹤清單：第一是 <strong>Nasdaq</strong>（上週剛創歷史新高，雖短線有科技股 IPO 放緩風險）；第二是 <strong>CME Group</strong>（期貨、大宗商品、美元、黃金與原油避險交易量暴增，線圖蓄勢突破，Michael 也最愛這檔）；第三是 <strong>ICE</strong>（擁有紐交所與全球多座交易所）；第四是 <strong>Tradeweb</strong>（退休基金、保險與避險基金專用的機構債券交易平台）。 [1:03:08] Michael：最後神秘線圖是一檔近期逆勢走強的體驗經濟股——沒錯，就是 <strong>Sphere</strong>！各位聖誕快樂，明天《Animal Spirits》見。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>關注美股市場寬度何時翻正</strong>：追蹤 52 週新高/新低家數是否結束連續 76 天負值，以及聯準會 1 月利率決策會議（目前定價升息機率 85%）與美元指數走勢。  </li><li><strong>驗證 Mark Mahaney「2027 支出見頂」論點</strong>：留意 2027 年 1 月底大型科技股財報季中，Amazon、Meta、Google、Microsoft 對資本支出增速與 AI 應用層變現（如 Meta Muse）的最新財測。</li></ul></div></section>
+<section class="episode-card" id="ep-3"><div class="ep-meta-bar"><span class="ep-pill ch">The Verge</span><span class="ep-pill">51:03</span><span class="ep-pill watch">⚪ 看摘要即可（屬輕…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=Uot-9PH1gyA" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 The ultimate 2026 smartphone | The Vergecast</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：The Verge  </li><li><strong>講者／來賓</strong>：主持人 David Pierce；來賓 Dominic Preston（The Verge 資深編輯，負責評測全球各品牌智慧型手機）  </li><li><strong>影片長度 ｜ 發布日期</strong>：51:03 ｜ 2026-12-15  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=Uot-9PH1gyA" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Uot-9PH1gyA</a>  </li><li><strong>電腦觀看建議</strong>：⚪ 看摘要即可（屬輕鬆的 2026 年度手機盤點對談，看文字摘要即可掌握各品牌亮點與結尾推薦的書籤整理 App；若想看手機實機外觀圖片，可點開 <code>[21:45]</code> 附近對照）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：2026 年終於打破「20 年一成不變的玻璃磚」框架，出現寬版摺疊機、防窺螢幕、霧面抗反光面板與外掛長焦鏡頭；David 與 Dominic 挑出年度最強零件，拼裝出 2026 終極「百獸王手機（Voltron Phone）」，並在尾聲強烈推薦現代人必備的網頁連結收納工具 <strong>Raindrop 7.0</strong> 與 <strong>Basic Clips</strong>。  </li><li><strong>關鍵觀點</strong>：  </li><li class="indent-1"><strong>2026 終極手機的五大硬體與軟體神組合</strong>：  </li><li class="indent-2"><strong>相機</strong>：<strong>Vivo X300 Ultra</strong>（唯一連超廣角都塞進接近主鏡頭等級大底感光元件，三鏡切換毫無落差）。  </li><li class="indent-2"><strong>螢幕</strong>：<strong>Samsung Galaxy S26 Ultra 內建防窺螢幕</strong>勝出（可針對銀行等單一 App 開啟像素級防窺，搭檔 <strong>iPhone Duo 霧面奈米結晶面板</strong>更完美）。  </li><li class="indent-2"><strong>軟體</strong>：<strong>Google Pixel Rambler AI</strong>（少數真正好用的手機 AI，支援邊走邊碎念、中英／德英雙語混講直接整理成精簡筆記）。  </li><li class="indent-2"><strong>外觀設計</strong>：<strong>Oppo Find X9 Ultra</strong>（攜手 Hasselblad 打造皮革雙拼質感與橫向相機銘牌，把巨大鏡頭模組優雅融入機身）。  </li><li class="indent-2"><strong>配件與外卡</strong>：<strong>Vivo 外掛 200–300mm 增距鏡</strong>（可帶進不准帶單眼的演唱會與球場拍特寫），外加 <strong>Fairphone 6 Plus 的極致可維修性</strong>（附螺絲起子 1 分鐘換電池）與<strong>實體 Moment 專注切換鍵</strong>（一鍵切換只剩 5 個 App 的極簡模式）。  </li><li class="indent-1"><strong>2027 年手機趨勢預告</strong>：Dominic 預期 2026 年已誕生太多創新（寬摺疊機、防窺螢幕、霧面螢幕），2027 年很可能是各大廠互相「抄作業」普及這些功能的平淡年，下一次大膽搞怪恐怕要等到 2028 年；另外 CES 2027 預期可見 Motorola 推出寬摺疊機 Razr Flex 對標 iPhone Duo。  </li><li class="indent-1"><strong>實用數位習慣推薦（<code>[44:49]</code>）</strong>：David 呼籲別再靠開幾十個分頁或重複 Google 找常用資訊（例如家人賽程表），強力推薦跨平台老牌霸主 <strong>Raindrop（剛推出 7.0 Beta，大幅美化介面並加入 AI 搜尋與自動分類）</strong>，以及 Apple 生態系專屬、介面極美且自動歸類電影/文章並內建歸檔本的 <strong>Basic Clips</strong>。  </li><li><strong>最值得看的時間點</strong>：  </li><li class="indent-1"><strong><code>[06:35]</code>–<code>[12:17]</code></strong>：霧面抗反光螢幕（iPhone Duo）vs. 硬體級防窺螢幕（Galaxy S26 Ultra）的實用性激辯。  </li><li class="indent-1"><strong><code>[26:15]</code>–<code>[34:31]</code></strong>：中國手機廠外掛長焦增距鏡實測心得——如何順利通過球場與演唱會安檢拍出直逼微單眼的照片。  </li><li class="indent-1"><strong><code>[44:49]</code>–<code>[50:18]</code></strong>：全集最實用的數位生產力彩蛋——Raindrop 7.0 vs. Basic Clips 書籤收納法。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 2026 手機大年開場與「百獸王手機」：相機與螢幕決選（<code>[00:00]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>2026 年迎來 iPhone Duo、Galaxy Z Fold 8 / 8 Ultra 與眾多中國旗艦機，打破 20 年長方形玻璃磚格局；預告 CES 2027 Motorola 料將發表寬摺疊機 Razr Flex。  </li><li><strong>最佳相機（Vivo X300 Ultra）</strong>：擊敗小米 17 Ultra（Leica 版），關鍵在於不妥協超廣角鏡頭，給了接近其他旗艦主鏡頭大小的大尺寸感光元件，三顆鏡頭在低光下的色彩與白平衡完全一致，且鏡頭凸起尚未跨過「變成帶通話功能的相機」的荒謬紅線。  </li><li><strong>最佳螢幕（Samsung S26 Ultra 防窺螢幕 vs. iPhone Duo 霧面面板）</strong>：iPhone Duo 的奈米結晶（nano crystal）霧面螢幕有效遮掩摺痕且戶外極度抗反光；但兩人最終把冠軍頒給 Samsung S26 Ultra 的硬體防窺螢幕（小米 18 Pro 與華為已火速跟進），能針對銀行 App 單獨開啟防窺而不犧牲平常看片畫質，兩者合一將是夢幻螢幕。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:02] David：歡迎收聽 The Vergecast！2026 是手機非常精彩的一年，我們迎來了 iPhone Duo、Galaxy Z Fold 8 與 8 Ultra，還有 Oppo、Vivo 的驚豔新品，各家終於開始打破 20 年來千篇一律的玻璃磚造型。今天邀請評測過全球最多手機的 Dominic Preston，一起拼裝 2026 終極「百獸王手機（Voltron Phone）」。 [02:34] Dominic：相機系統我選春季旗艦 <strong>Vivo X300 Ultra</strong>（險勝小米 17 Ultra 徠卡版）。一般手機廠總把超廣角當次等公民塞進小感光元件，但 Vivo X300 Ultra 連超廣角都塞進媲美他牌主鏡頭的大底，三顆鏡頭切換起來色彩與夜拍品質毫無斷層，鏡頭雖大但仍守在「手機」而非「能打電話的相機」的平衡點內。 [06:35] Dominic：螢幕我有兩個最愛讓你二選一。第一是 <strong>iPhone Duo 的奈米結晶霧面螢幕</strong>，不僅巧妙遮蓋摺疊機摺痕，在戶外隨時拿出來看手機更是完勝鏡面螢幕；第二是 <strong>Samsung S26 Ultra 的內建防窺螢幕</strong>（小米 18 Pro 與華為已迅速跟進），能透過像素控制只針對特定 App（如銀行 App）開啟防窺。 [10:35] David：我選 <strong>Samsung 防窺螢幕</strong>！上次在飛機上延誤 45 分鐘坐最後一排，每個上廁所的人都盯著我看 TikTok 演算法，更別提搭火車常看到旁人開網銀查餘額。每支手機都應該立刻標配這項功能——如果三星能再加上霧面塗層，我馬上跳槽 Galaxy！</p></blockquote></div></details>
+<hr>
+<h3>2. 最佳軟體（Google Rambler AI）與最佳外觀設計（Oppo Find X9 Ultra）（<code>[12:17]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li><strong>最佳軟體</strong>：先盛讚 Oppo Find N6 摺疊機的多工處理遠勝 iPhone Duo，但因為要打造非摺疊旗艦，最終選出 <strong>Google Pixel 的 Rambler AI</strong>——少數「真的跟發表會 Demo 一樣好用」的 AI 功能，連德英雙語切換都能精準保留原語言並濃縮成條理分明的筆記，Dominic 常用它邊吃三明治邊口述美食筆記。兩人也點出今年 iOS（忙著修 Liquid Glass 介面）與 Android 在非 AI 系統創新上其實相當平淡。  </li><li><strong>最佳外觀設計</strong>：開玩笑提到金光閃閃的「Trump Phone」後，先公認硬體外型上 Z Fold 8 略勝 iPhone Duo，最終選出 <strong>Oppo Find X9 Ultra</strong>——攜手 Hasselblad 打造「Tundra Umber」雙拼皮革與「Canyon Orange」沙漠橘配色，把品牌標誌改為橫向相機排版，是少數不與大鏡頭硬碰硬、反而順勢把相機美學做到極致的中國旗艦。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[13:05] Dominic：軟體方面，雖然 Oppo 摺疊機的多工處理遠勝 iPhone Duo，但非摺疊機我選 <strong>Google Pixel 的 Rambler</strong>。我平常根本不愛用 AI，但 Rambler 真的像展示影片一樣神奇——我前同事在德國用它，德文英文夾雜著講，它照樣精準保留雙語並整理成俐落摘要。我寫美食電子報時，邊吃三明治邊對手機碎念心得，就能直接存成筆記。 [17:10] David：我也選 Rambler。老實說今年 Apple 忙著修正 Liquid Glass 介面，Android 大更新居然主打 3D Emoji，真正每天用得到的 AI 軟體少之又少。 [22:50] Dominic：外觀設計我選 <strong>Oppo Find X9 Ultra</strong>。過去評測中國影像旗艦總覺得「相機超神但手機超醜」，但今年 Oppo 與 Hasselblad 合作，直接把機身當高階相機設計——雙拼皮革、橫向 Logo 排版，還有超美的「Canyon Orange」配色，完美包容了巨大的鏡頭模組。</p></blockquote></div></details>
+<hr>
+<h3>3. 最佳配件（外掛長焦增距鏡）與外卡獎（Fairphone 6 Plus 雙絕技 &amp; Honor 雲台機）（<code>[26:15]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li><strong>最佳配件（外掛長焦增距鏡 Teleconverter）</strong>：今年 Oppo、Vivo、Honor 紛紛推出 200mm、300mm 甚至 500mm 外掛鏡頭（華為在中國還出了要價約 1,000 美元的巨型單眼鏡頭）；Dominic 最推 <strong>Vivo</strong> 的卡口設計（拆掉鏡頭後手機殼不擋其他鏡頭，反觀 Oppo 轉接板會擋住其他鏡頭）。  </li><li><strong>實戰優勢</strong>：數百美元即可取代動輒 1,000–2,000 美元的微單眼入門門檻，最大亮點是能<strong>合法帶進禁止單眼相機的演唱會與足球場</strong>（Dominic 帶去看兵工廠比賽，安檢看到是「手機配件」直接放行），輕鬆拍出歌手臉部特寫。  </li><li><strong>雙外卡大贏家（Fairphone 6 Plus）</strong>：Dominic 選它的<strong>極致可維修性</strong>（今年首度在美上市，盒內附 Torx T5 螺絲起子，1 分鐘換電池，10 分鐘無說明書就能全機拆裝復活）；David 選它的<strong>實體 Moment 專注切換鍵</strong>（一撥就進入只剩 5 個自選 App 的極簡模式，比 iOS/Android 複雜的專注模式好用百倍）。  </li><li><strong>榮譽提名與 2027 展望</strong>：點名 Honor 內建伸縮雲台的機器人手機（適合 YouTuber/TikTok 創作者但過於小眾）；預估 2027 年將是各大廠互相複製 2026 創新功能的「平淡普及年」。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[27:00] Dominic：配件我選今年大爆發的<strong>外掛長焦增距鏡（200mm–300mm）</strong>，其中 Vivo 的拆裝設計最順手（Oppo 的轉接板拆掉鏡頭後還會擋住其他鏡頭）。雖然無法完全取代 2,000 美元的 Fujifilm 微單眼，但它是最棒的過渡方案——而且演唱會跟球場都不准帶大相機，我帶去兵工廠主場看球，安檢攔下來一看是「手機配件」就立刻放行，直接拍出歌手臉部特寫！ [35:00] Dominic：我的外卡給 <strong>Fairphone 6 Plus 的可維修性</strong>（今年首度進軍美國）。盒裝直接送你 T5 螺絲起子，轉開 6 顆螺絲一分鐘就能自己換電池，我甚至沒看說明書就花了 10 分鐘全機拆解再裝回去，開機完全正常。 [37:58] David：巧了，我的外卡也來自 Fairphone——側邊的實體 <strong>Moment Switch</strong>！一撥就從完整 Android 變成只剩 5 個自選 App 的極簡手機，比系統內建的專注模式直覺太多，我們根本不小心設計出「Fairphone 7 Ultra」了。 [41:50] Dominic：展望 2027 年，我猜可能會是相對無聊的一年——因為今年寬摺疊機、防窺螢幕、霧面螢幕創新太多，明年大概會是全產業互相抄襲普及的一年。</p></blockquote></div></details>
+<hr>
+<h3>4. 數位生產力彩蛋：Raindrop 7.0 vs. Basic Clips 書籤收納術（<code>[44:49]</code>）</h3>
+<p><strong>本段重點</strong>：</p>
+<ul><li>David 分享現代人最該養成的上網習慣：遇到未來可能再查的網頁（例如姪子的排球賽程表、文章重點），別讓它死在瀏覽器分頁或每次重頭 Google，直接存進專屬「網頁收納庫」。  </li><li><strong>Raindrop（7.0 Beta）</strong>：老牌跨平台霸主，支援網頁永久存檔（原網頁消失也能看）、強大搜尋與筆記軟體同步；過去最大缺點是介面太醜且需手動分類，但剛推出的 <strong>7.0 Beta</strong> 介面大改版並加入 <strong>AI 搜尋與 AI 自動整理</strong>，成為 David 首推。  </li><li><strong>Basic Clips</strong>：由知名桌布創作者 Basic Apple Guy 耗時數百小時打造，Apple 裝置專屬（Mac/iOS/iPad）；介面極美、支援自動分類（貼 IMDb 連結自動歸入 Movies）與類似 Gmail 封存機制的 <strong>Logbook</strong> 功能。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[44:49] David：結束前推薦兩款解決同一個痛點的 App：<strong>Raindrop</strong> 與 <strong>Basic Clips</strong>。我們上網常遇到以後還會用到、卻不想塞滿書籤列的連結（像我姪子的排球賽程表）。Raindrop 是跨平台王者，會幫你備份網頁不怕失效，但以前實在太醜；不過幾天前剛推出 <strong>Raindrop 7.0 Beta</strong>，介面變超美，還加入 AI 搜尋與自動整理，我又愛上它了。 [47:10] David：另一款 <strong>Basic Clips</strong> 是 Basic Apple Guy 打造的 Apple 專屬原生 App，設計極美，能自動辨識連結類型（例如存 IMDb 自動歸到電影分類），還有像 Gmail 封存一樣的「Logbook」功能，眼不見為淨卻隨時搜得到。不管選哪一款，我都強烈建議每個人從 Raindrop 7.0 開始養成「隨手存連結」的習慣！</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>試用 Raindrop 7.0 Beta 或 Basic Clips</strong>：若平時跨 Apple 與 Windows 裝置做研究，可優先測試 Raindrop 7.0 的 AI 搜尋與網頁存檔功能；純 Apple 生態系可體驗 Basic Clips。  </li><li><strong>關注 2027 年 1 月 CES 手機動向</strong>：追蹤 Motorola 寬摺疊機（Razr Flex）實機發表，以及防窺螢幕與霧面面板是否成為 2027 年各家旗艦標配。</li></ul></div></section>
+    <!-- DAY_NAV_START --><nav class="day-nav" aria-label="相鄰日期導覽"><a class="day-nav-card" href="./2026-12-15.html"><span class="dn-dir">← 上一天</span><span class="dn-date">2026-12-15 週二</span></a><a class="day-nav-card right" href="./2026-12-17.html"><span class="dn-dir">下一天 →</span><span class="dn-date">2026-12-17 週四</span></a></nav><!-- DAY_NAV_END -->
+  </main>
+
+  <button type="button" class="top-fab" id="top-fab" aria-label="回到頂端">↑</button>
+  <footer>本頁已設為 noindex, nofollow，僅供個人閱讀參考。</footer>
+
+  <script>
+  (function() {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeOrder = ['auto', 'light', 'dark'];
+    var themeIcons = { auto: '🌓', light: '☀️', dark: '🌙' };
+    function getTheme() {
+      try { return localStorage.getItem('yt_reader_theme') || 'auto'; } catch (e) { return 'auto'; }
+    }
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = themeIcons[mode] || '🌓';
+      themeBtn.title = '主題：' + (mode === 'auto' ? '自動' : (mode === 'light' ? '暖紙淺色' : '暖炭深色'));
+      try { localStorage.setItem('yt_reader_theme', mode); } catch (e) {}
+    }
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', function() {
+      var cur = getTheme();
+      var next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+      applyTheme(next);
+    });
+
+    var sizes = [15, 16.5, 18, 20];
+    function getSize() {
+      try {
+        var v = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+        return isNaN(v) ? 16.5 : v;
+      } catch (e) { return 16.5; }
+    }
+    function nearestIdx(v) {
+      var best = 0;
+      for (var i = 1; i < sizes.length; i++) {
+        if (Math.abs(sizes[i] - v) < Math.abs(sizes[best] - v)) best = i;
+      }
+      return best;
+    }
+    function setSize(v) {
+      document.documentElement.style.setProperty('--reader-size', v + 'px');
+      try { localStorage.setItem('yt_reader_font', String(v)); } catch (e) {}
+    }
+    document.getElementById('font-dec').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.max(0, idx - 1)]);
+    });
+    document.getElementById('font-inc').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.min(sizes.length - 1, idx + 1)]);
+    });
+
+    var tsBtn = document.getElementById('ts-toggle-all');
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('details.transcript-box'));
+    function syncTsLabel() {
+      if (!boxes.length) { tsBtn.classList.add('hidden'); return; }
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      tsBtn.textContent = anyOpen ? '收合逐字稿' : '展開逐字稿';
+    }
+    syncTsLabel();
+    boxes.forEach(function(b) { b.addEventListener('toggle', syncTsLabel); });
+    tsBtn.addEventListener('click', function() {
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      boxes.forEach(function(b) { b.open = !anyOpen; });
+      syncTsLabel();
+    });
+
+    var fab = document.getElementById('top-fab');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    fab.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+  </script>
+</body>
+</html>

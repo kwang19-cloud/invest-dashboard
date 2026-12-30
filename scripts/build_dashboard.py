@@ -511,7 +511,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     .brand-title { font-size: 16px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .theme-btn {
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .yt-link-btn, .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -521,6 +530,18 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-weight: 600;
       cursor: pointer;
       flex-shrink: 0;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .yt-link-btn:hover, .theme-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    @media (max-width: 400px) {
+      .yt-link-btn, .theme-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-actions { gap: 4px; }
     }
 
     .container { max-width: 980px; margin: 0 auto; padding: 14px 14px 20px; }
@@ -912,7 +933,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="brand-sub" id="updated-text">資料更新中…</div>
         </div>
       </div>
-      <button type="button" class="theme-btn" id="theme-toggle" aria-label="切換深淺模式">🌓 自動</button>
+      <div class="topbar-actions">
+        <a class="yt-link-btn" href="./yt-summary/" aria-label="前往 YT 頻道摘要閱讀器">📺 YT 摘要</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="切換深淺模式">🌓 自動</button>
+      </div>
     </div>
   </header>
 

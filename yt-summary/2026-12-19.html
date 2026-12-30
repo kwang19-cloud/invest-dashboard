@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YT 摘要 2026-12-19">
+  <title>2026-12-19 週六｜YT-Summary 每日摘要</title>
+  <script>(function(){
+  try {
+    var t = localStorage.getItem('yt_reader_theme') || 'auto';
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var fs = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+    if (fs >= 14 && fs <= 22) document.documentElement.style.setProperty('--reader-size', fs + 'px');
+  } catch (e) {}
+})();</script>
+  <style>
+
+    :root {
+      color-scheme: light dark;
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DD;
+      --text: #29231E;
+      --text-2: #4A4037;
+      --muted: #7A6E63;
+      --border: #E3D9C8;
+      --accent: #9A4D2A;
+      --accent-soft: #F4E6DC;
+      --quote-bg: #F4EFE5;
+      --topbar-bg: rgba(247, 243, 235, 0.92);
+      --shadow: 0 2px 12px rgba(41, 35, 30, 0.06);
+      --radius: 16px;
+      --reader-size: 16.5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181512;
+        --surface: #221E1A;
+        --surface-2: #2D2722;
+        --text: #ECE4D8;
+        --text-2: #CFC4B4;
+        --muted: #9E9182;
+        --border: #3A322B;
+        --accent: #E08B5E;
+        --accent-soft: #35261D;
+        --quote-bg: #26211D;
+        --topbar-bg: rgba(24, 21, 18, 0.92);
+        --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181512;
+      --surface: #221E1A;
+      --surface-2: #2D2722;
+      --text: #ECE4D8;
+      --text-2: #CFC4B4;
+      --muted: #9E9182;
+      --border: #3A322B;
+      --accent: #E08B5E;
+      --accent-soft: #35261D;
+      --quote-bg: #26211D;
+      --topbar-bg: rgba(24, 21, 18, 0.92);
+      --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn, .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover, .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .nav-btn, .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-inner { padding: 9px 10px; gap: 6px; }
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 14px 14px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+
+    .hero {
+      margin: 4px 0 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero-cockpit {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 6px; }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc-item:hover { border-color: var(--accent); text-decoration: none; }
+    .toc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toc-title { font-size: 14px; font-weight: 700; line-height: 1.38; color: var(--text); }
+    .toc-meta { font-size: 12px; color: var(--muted); }
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .overview-card h1 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+    .overview-card ul { margin: 0; padding-left: 20px; }
+    .overview-card li { margin-bottom: 4px; }
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      font-size: var(--reader-size);
+    }
+    @media (max-width: 520px) {
+      .episode-card { padding: 16px 14px; }
+    }
+    .ep-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ep-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .ep-pill.ch { background: var(--accent-soft); color: var(--accent); }
+    .ep-pill.watch { border: 1px solid var(--border); }
+    .ep-yt-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ep-yt-link:hover { background: var(--accent-soft); text-decoration: none; }
+    .ep-heading {
+      font-size: 1.32em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", -apple-system, serif;
+    }
+    .ep-content h2 {
+      font-size: 1.12em;
+      margin: 1.35em 0 0.55em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ep-content h3 {
+      font-size: 1.02em;
+      margin: 1.15em 0 0.45em;
+      color: var(--text);
+    }
+    .ep-content h4 {
+      font-size: 0.96em;
+      margin: 0.95em 0 0.35em;
+      color: var(--text-2);
+    }
+    .ep-content p {
+      margin: 0 0 0.85em;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .ep-content ul, .ep-content ol {
+      margin: 0 0 0.9em;
+      padding-left: 22px;
+      color: var(--text-2);
+    }
+    .ep-content li { margin-bottom: 0.4em; overflow-wrap: break-word; }
+    .ep-content li.indent-1 { margin-left: 18px; list-style-type: circle; }
+    .ep-content li.indent-2 { margin-left: 34px; list-style-type: square; }
+    .ep-content hr {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.25em 0;
+    }
+    .ep-content blockquote {
+      margin: 0.55em 0 0.95em;
+      padding: 12px 14px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--text-2);
+    }
+    .ep-content blockquote p:last-child { margin-bottom: 0; }
+    .ep-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+    }
+    .ep-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      line-height: 1.55;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 1em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; min-width: 380px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .transcript-box {
+      margin: 0.55em 0 1.1em;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .transcript-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .transcript-summary::-webkit-details-marker { display: none; }
+    .ts-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .transcript-body {
+      padding: 12px 14px;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .transcript-body blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 8px;
+    }
+    .transcript-body > *:last-child { margin-bottom: 0; }
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .day-nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .day-nav-card.right { text-align: right; }
+    .day-nav-card.disabled { opacity: 0.5; pointer-events: none; }
+    .dn-dir { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dn-date { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .top-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 35;
+    }
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-btn" href="./">← 列表</a>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="font-dec" aria-label="縮小字級">A-</button>
+        <button type="button" class="tool-btn" id="font-inc" aria-label="放大字級">A+</button>
+        <button type="button" class="tool-btn" id="ts-toggle-all">收合逐字稿</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="切換深淺色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">📺 4 集頻道摘要</span>
+        <a class="hero-cockpit" href="../">← 投資決策座艙</a>
+      </div>
+      <h1>2026-12-19（週六）</h1>
+      <div class="hero-sub">涵蓋頻道：a16z、The Compound、The Verge、Behind the Balance Sheet</div>
+    </section>
+
+    <div class="toc-card"><div class="toc-label">本日集數快跳（共 4 集）</div><div class="toc-list"><a class="toc-item" href="#ep-1"><span class="toc-num">01</span><span class="toc-main"><span class="toc-title">How Blue Owl Went From Lending Money to Building Data Centers With Meta</span><span class="toc-meta">a16z · 49:44 · 🟢 強烈推薦（深度拆…</span></span></a><a class="toc-item" href="#ep-2"><span class="toc-num">02</span><span class="toc-main"><span class="toc-title">The Biggest Risk for 2027 | TCAF 273</span><span class="toc-meta">The Compound · 1:19:19 · 🟢 強烈推薦（涵蓋 …</span></span></a><a class="toc-item" href="#ep-3"><span class="toc-num">03</span><span class="toc-main"><span class="toc-title">Nvidia’s China problem keeps getting worse | The Vergecast</span><span class="toc-meta">The Verge · 1:30:29 · 🟡 選擇性觀看（前半…</span></span></a><a class="toc-item" href="#ep-4"><span class="toc-num">04</span><span class="toc-main"><span class="toc-title">The biggest misallocation of capital in US asset management history</span><span class="toc-meta">Behind the Balance Sheet · 0:26 · ⚪ 看摘要即可（26…</span></span></a></div></div>
+    <section class="overview-card"><h1>📺 2026-12-19 YouTube 追蹤頻道新片摘要</h1>
+<ul><li><strong>追蹤區間</strong>：2026-12-18 08:29 ～ 2026-12-19 08:29（台北時間）  </li><li><strong>本日新增影片數</strong>：4 支（來自 <code>a16z</code>、<code>The Compound</code>、<code>The Verge</code>、<code>Behind the Balance Sheet</code>）  </li><li><strong>備註</strong>：<code>@Alex.kantrowitz</code> 新片（<em>OpenAI's Stunning New Voice AI, Meta's 2027 Ambitions, Microsoft's Copilot Woes</em>）尚未正式首播，將於明日排程納入追蹤。</li></ul>
+<hr></section>
+    <section class="episode-card" id="ep-1"><div class="ep-meta-bar"><span class="ep-pill ch">a16z</span><span class="ep-pill">49:44</span><span class="ep-pill watch">🟢 強烈推薦（深度拆…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=TBuAG_EuwH4" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 How Blue Owl Went From Lending Money to Building Data Centers With Meta</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：a16z  </li><li><strong>講者／來賓</strong>：主持人 David Haber（a16z 合夥人）；來賓 Marc Lipschultz（Blue Owl Capital 共同執行長，前 KKR 資深合夥人，管理資產規模達 3,300 億美元）  </li><li><strong>影片長度 ｜ 發布日期</strong>：49:44 ｜ 2026-12-18  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=TBuAG_EuwH4" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=TBuAG_EuwH4</a>  </li><li><strong>電腦觀看建議</strong>：🟢 強烈推薦（深度拆解私募信貸與 AI 資料中心長約融資的底層結構，對理解超大規模雲端業者資本支出與信用週期極具參考價值）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：管理 3,300 億美元的另類資產巨頭 Blue Owl 共同執行長 Marc Lipschultz 深入解析公司如何從私募信貸出發，透過 20 年三重淨租賃（Triple-Net Lease）切入實體數位基建，成為 Meta Hyperion 等超大 AI 資料中心背後的資本引擎。  </li><li><strong>關鍵觀點</strong>：  </li></ul>
+<ol><li class="indent-1"><strong>私募信貸與銀行的本質差異</strong>：銀行已從「長期持有（storage）」轉為「聯貸分銷（moving）」，且面臨高槓桿（金融海嘯前達 30 倍）與短存長貸錯配（如矽谷銀行事件）；Blue Owl 僅維持約 1 倍負債股權比，並以長期／永續資本匹配長期放款，靠「可預測性、隱私性、夥伴關係（Three Ps）」勝出。  </li><li class="indent-1"><strong>「SaaS 末日」與私募信貸的壓力測試</strong>：2026 年 3 月因 Claude Code 衝擊軟體股與 First Brands 詐欺案，媒體對私募信貸的負面報導從每週約 600 篇暴增至 3,000 篇；但私募軟體債背後有約 5,000 億美元次順位股權緩衝，實測結果違約率並未上升，浮動利率放款人反而在利差擴大時受惠。  </li><li class="indent-1"><strong>不賭哪家 AI 模型贏，只收 AA 級科技巨頭的 20 年租金</strong>：收購 Oak Street 與 IPI 後，Blue Owl 鎖定美國 15 兆美元投資級企業不動產與設備市場，以 20 年三重淨租賃（租戶負擔所有營運、通膨與電力成本）為 Amazon、Google、Meta、Microsoft、Oracle 興建資料中心，釋放科技巨頭資本去買晶片，自身則賺取高度可預測的現金流。  </li></ol>
+<ul><li><strong>最值得看的時間點</strong>：<code>[19:14]</code>～<code>[38:00]</code>（Oak Street 三重淨租賃商業模式、Meta Hyperion 巨型基建案、以及資料中心水電爭議與資本成本上升的實務回應）。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 從 KKR 到 Owl Rock 與「三個 P」哲學（00:42）</h3>
+<ul><li><strong>本段重點</strong>：回顧 Marc Lipschultz 在 KKR 任職 21 年的經歷，以及 2016 年創立 Owl Rock 時如何定位私募信貸的核心價值。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:42] <strong>Marc Lipschultz</strong>：我 1995 年加入 KKR，當時全世界最大的基金規模也不過 30 億美元。在 KKR 待了 21 年後，我們在 2016 年創立 Owl Rock。我們發現企業在融資時真正看重的是「三個 P」：可預測性（Predictability）、隱私性（Privacy）與夥伴關係（Partnership）。這正是後來 Blue Owl 橫跨私募信貸、GP 策略資本與實體資產三大業務的共同基石。</p></blockquote></div></details>
+<h3>2. 私募信貸如何取代傳統銀行的長期放款（04:30）</h3>
+<ul><li><strong>本段重點</strong>：對比傳統銀行與私募信貸的資產負債表結構，說明為何長期資本更適合承接企業長期融資。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[04:30] <strong>Marc Lipschultz</strong>：銀行早就不做「存放持有（storage）」的生意，而是轉向「聯貸轉手（moving）」。金融海嘯前銀行槓桿高達 30 倍，而且用隨時可能擠兌的短期存款去放長期貸款，矽谷銀行（SVB）就是最典型的期限錯配案例。相對地，Blue Owl 的負債股權比只有 1 倍，我們用長期甚至永續資本去匹配長期貸款，不需要在市場恐慌時被迫拋售。</p></blockquote></div></details>
+<h3>3. 破解「SaaS 末日」恐慌與私募信貸壓力測試（08:20）</h3>
+<ul><li><strong>本段重點</strong>：回應 2026 年初市場對軟體業被 AI 顛覆、進而引爆私募信貸違約潮的疑慮。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[08:20] <strong>Marc Lipschultz</strong>：去年 10 月媒體每週提到私募信貸的報導大概 600 篇，到了今年 3 月，在 Claude Code 震撼軟體業加上 First Brands 詐欺案爆發後，報導量飆到每週 3,000 篇。但外界誤解了資本結構：私募軟體債規模其實只有數千億美元，底下卻墊著高達 5,000 億美元的次順位股權當緩衝。實際壓力測試的結果是，利率與信用利差確實上升，但 Blue Owl 投資組合的違約率並沒有增加。對浮動利率放款人來說，只要不違約，利率和利差走高反而是利多。</p></blockquote></div></details>
+<h3>4. 與 Dyal 合併：打造「公司」而非單一「基金」（13:20）</h3>
+<ul><li><strong>本段重點</strong>：說明 Owl Rock 與 Michael Rees 創辦的 Dyal 合併邏輯，以及拓展資產擔保信貸（ABF）的佈局。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[13:20] <strong>Marc Lipschultz</strong>：多數人只是在經營一支又一支的基金（funds），但很少人真正建立起一家能永續運作的公司（firms），這需要同時具備頂尖投資人與創業家的特質。我們與 Dyal 合併後，能長期持有頂級另類資產管理公司的少數股權，同時也把觸角延伸到與 PayPal、SoFi 合作的資產擔保信貸領域。</p></blockquote></div></details>
+<h3>5. Oak Street 與三重淨租賃：切入 15 兆美元投資級資產（19:14）</h3>
+<ul><li><strong>本段重點</strong>：拆解 Blue Owl 成長最快的實體資產部門（已佔總 AUM 30%）如何用 20 年長約服務超大規模雲端巨頭。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[19:14] <strong>Marc Lipschultz</strong>：我們收購的 Oak Street 現在已佔整體管理資產的 30%，是成長最快的引擎。美國投資級企業帳上的不動產與廠房設備（PP\&amp;E）高達 15 兆美元。透過 20 年期三重淨租賃（triple-net lease），所有營運、通膨與能源費用都由租戶自行承擔。這讓 Amazon、Google、Meta、Microsoft、Oracle 可以把寶貴資本集中在晶片與模型研發，而 Blue Owl 不必去賭哪一家 AI 實驗室會勝出，只要確定這些 AA 級科技巨頭會準時付房租就夠了。</p></blockquote></div></details>
+<h3>6. AI 數位基建浪潮、Meta Hyperion 與水電迷思（26:08）</h3>
+<ul><li><strong>本段重點</strong>：介紹收購 IPI 後的開發能量、Meta Hyperion 巨型專案，並反駁外界對資料中心耗水、推高電價的質疑。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[26:08] <strong>Marc Lipschultz</strong>：我們收購了數位基建開發商 IPI，加上 Stack 團隊共有超過 1,000 名專業人員。這一波 AI 基建投資總額已經超越美國歷史上的鐵路、電氣化與州際公路建設，我們正在為 Meta 打造的 Hyperion 專案，很可能是人類史上單一規模最大的資本工程。 [28:40] <strong>Marc Lipschultz</strong>：外界對資料中心的反彈有許多誤解。以維吉尼亞州勞登郡（Loudoun County）為例，資料中心只佔極小土地，卻貢獻了當地約 30% 的稅收。現代化資料中心的用水量其實跟一般辦公大樓差不多，全美所有資料中心加起來的用水量甚至比全美洗車場還少；只要選址與電網規劃得當，資料中心反而能穩定電網負荷，甚至壓低同基準下的電價。</p></blockquote></div></details>
+<h3>7. 資金來源、資本成本攀升與 2000 年網路泡沫對比（32:27）</h3>
+<ul><li><strong>本段重點</strong>：探討 neocloud 融資成本走高、Nvidia 退居幕後後的資本新局，以及為何這輪建設不同於 2000 年光纖過剩。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[32:27] <strong>David Haber</strong>：我們看到 SpaceX 的 400 億美元 GPU 融資聯貸，最低順位利率已拉高到 8.5%；加上期中選舉反彈與黃仁勳風波削弱了 Nvidia 扮演 neocloud「中央銀行」的角色，資金成本顯然正在上升。 [34:10] <strong>Marc Lipschultz</strong>：沒錯，資本成本上升尤其會衝擊 neocloud，未來能蓋得起來的新資料中心數量會變少，這對已經手握現有資產的業主反而是好事。但拿今天跟 2000 年網路泡沫的光纖鋪設相比並不準確——當年的租戶多半沒有信用評等，今天的終端租戶卻是地球上資產負債表最強健的企業。就算回頭看當年的 Cisco，過去 26 年來它也從未拖欠過任何一筆帳單。更何況目前絕大多數資料中心算力仍在支撐核心雲端運算，而非單純只做前沿模型訓練。</p></blockquote></div></details>
+<h3>8. 矽谷與華爾街的深度匯流（43:30）</h3>
+<ul><li><strong>本段重點</strong>：總結科技業從輕資產軟體轉向重資本基建、國防與能源的結構大轉向。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[43:30] <strong>Marc Lipschultz</strong>：科技業過去是輕資本的軟體世界，現在全面進入重資本的基礎設施、國防與能源時代，矽谷與華爾街正前所未有地融合。回想疫情期間公開市場凍結時，也是像 Blue Owl 這樣的私募資本進場支持了 DoorDash、Toast 與 Airbnb。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>追蹤 <strong>Meta Hyperion</strong> 與其他超大規模雲端業者透過私募實體資產基金進行表外／長約融資的比重變化。  </li><li>觀察 <strong>Neocloud 債券殖利率</strong>（如 8.5% 基準）是否進一步擴大，以及對二線算力供應商資本支出的收縮效應。</li></ul></div></section>
+<section class="episode-card" id="ep-2"><div class="ep-meta-bar"><span class="ep-pill ch">The Compound</span><span class="ep-pill">1:19:19</span><span class="ep-pill watch">🟢 強烈推薦（涵蓋 …</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=x6oBQTnzT3M" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 The Biggest Risk for 2027 | TCAF 273</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：The Compound  </li><li><strong>講者／來賓</strong>：主持人 Downtown Josh Brown、Michael Batnick；來賓 Kara Murphy（CFA，Kestra Investment Management 總裁暨投資長，前高盛 PFM 投資長）  </li><li><strong>影片長度 ｜ 發布日期</strong>：1:19:19 ｜ 2026-12-18  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=x6oBQTnzT3M" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=x6oBQTnzT3M</a>  </li><li><strong>電腦觀看建議</strong>：🟢 強烈推薦（涵蓋 2026 年底美股盤點、Nvidia 估值壓縮至 8.5 倍、2027 年獲利風險、銀行股急殺與 AI 顛覆垂直軟體等核心市場議題）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：隨著 2026 年底美股估值大幅重設，兩位主持人與 Kestra 投資長 Kara Murphy 指出，2027 年股市最大的風險已不再是本益比（P），而是處於歷史高檔的企業獲利率（E）一旦均值回歸，恐導致 S\&amp;P 500 盈餘由預期的 +18% 翻轉為 -19%。  </li><li><strong>關鍵觀點</strong>：  </li></ul>
+<ol><li class="indent-1"><strong>估值已大幅壓縮，但獲利率風險被低估</strong>：今年 S\&amp;P 500 有 40% 成分股自 52 週高點回跌逾 20%，三分之二個股遠期本益比已低於 20 倍；Nvidia 遠期本益比更暴跌 81% 至僅 8.5 倍（同期 EPS 預估卻大增 425%）。然而市場仍定價半導體明年營業利益率衝上 60%（前次高峰的兩倍），1 月底至 2 月初的 Q4 財報將是關鍵檢驗點。  </li><li class="indent-1"><strong>超大型 IPO 抽血、銀行股重挫與資安衝擊</strong>：市場消化 Anthropic（募資約 1,000 億美元，股價自 70 美元反彈至 140 美元）與 SpaceX 等史上最大規模 IPO；銀行股則在殖利率曲線瀕臨倒掛（市場預期 Warsh 從降息 2 碼轉為升息 2 碼）與 Principal Financial 遭駭鎖帳兩週引發的資安／後量子資本支出恐慌下急跌（JPM 三週內自 360 美元跌至 280 美元）。  </li><li class="indent-1"><strong>垂直 SaaS 危機與 2027 佈局方向</strong>：Adobe、Intuit 雙雙跌破 52 週低點，Josh 透露自家 Ritholtz 已停購外部理財規劃軟體，改用 Altruist Hazel 搭配 Claude Enterprise 在自有資料湖上自建；Kara 看好 2027 年資金從 AI 建設者轉向使用者，並建議以等權重 S\&amp;P（Equal-Weight）與落後價值股因應。  </li></ol>
+<ul><li><strong>最值得看的時間點</strong>：<code>[17:30]</code>～<code>[22:45]</code>（2027 年最大風險是獲利率而非估值）、<code>[28:46]</code>～<code>[41:20]</code>（Nvidia 8.5 倍本益比與 AMD/Broadcom 替代機會）、<code>[52:46]</code>～<code>[1:05:00]</code>（AI 衝擊垂直 SaaS 實例與公用事業估值反超科技股）。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. Lutnick 聽證會與年底反彈行情（02:55）</h3>
+<ul><li><strong>本段重點</strong>：解析商務部長 Howard Lutnick 在參議院聽證會上的表現，以及美股歷經慘烈稅損賣壓後的年末反彈。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[02:55] <strong>Josh Brown</strong>：商務部長 Howard Lutnick 在參議院聽證會上極力走鋼索，聲稱對中協議全由白宮、Bessent、川普與 Greer 主導。在經歷極度殘酷的稅損賣壓後——Nvidia 在短短 8 週內蒸發了 2.5 兆至 3 兆美元市值，除了蘋果以外幾乎所有超大科技股都出現實質虧損——市場終於在資金面緩和與聖誕行情帶動下迎來強勁反彈。</p></blockquote></div></details>
+<h3>2. 2026 年績效盤點與估值重設（13:27）</h3>
+<ul><li><strong>本段重點</strong>：透過廣度與估值數據揭示大盤指數平穩底下的個股劇烈修正。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[13:27] <strong>Michael Batnick</strong>：今年以來單看價格報酬，Nasdaq 100 上漲 8%，S\&amp;P 500 上漲 4.78%，道瓊上漲 1.59%，但表面平靜底下其實波濤洶湧：高達 40% 的 S\&amp;P 成分股距離 52 週高點跌幅超過 20%。好消息是估值壓力已釋放不少，目前三分之二的 S\&amp;P 成分股遠期本益比低於 20 倍，本益比超過 35 倍的股票數量更降到疫情恐慌以來最低水準。</p></blockquote></div></details>
+<h3>3. 2027 年最大風險：不是本益比，而是獲利率（17:30）</h3>
+<ul><li><strong>本段重點</strong>：Kara Murphy 點出企業 ROE 與半導體利潤率處於歷史極端高檔，是明年最容易出意外的環節。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[17:30] <strong>Kara Murphy</strong>：大家都在盯著本益比，但 2027 年真正的風險在分母的「E（獲利能力）」。S\&amp;P 500 的股東權益報酬率（ROE）正處於歷史高點，市場甚至預期明年半導體業的營業利益率會高達 60%，是過去週期高峰的整整兩倍。華爾街（例如德銀、瑞銀喊到 9,000 點）至今還沒下修 2027 年目標價，1 月底、2 月初的 Q4 財報季將是攤牌時刻。投資主軸正從 AI 建設者（builders）轉向賦能者（enablers）與終端使用者（如金融與醫療業）。</p></blockquote></div></details>
+<h3>4. 資工就業分化、平台圍牆戰與資安剛性需求（22:50）</h3>
+<ul><li><strong>本段重點</strong>：討論 AI 代理人對初階工程師的衝擊、科技巨頭間的資料封鎖戰，以及資安產業的整併。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[22:50] <strong>Kara Murphy</strong>：初階資工職缺正在萎縮，但資深工程師需求反而增加——因為 1 位資深工程師加上 AI 代理人就能取代 3 位菜鳥。我現在反而鼓勵年輕人培養人文素養、品味與溝通能力。 [25:10] <strong>Josh Brown</strong>：平台間的地盤爭奪戰也越演越烈，Amazon 封鎖了 Muse，而 Google 從 2 月 1 日起將強制 Claude 與 ChatGPT 應用程式在 30 天後遺忘使用者的 Gmail 與雲端硬碟資料。在這種環境下，資安幾乎是不用思考的長期大趨勢，看看 CrowdStrike 收購 Zscaler 就知道。</p></blockquote></div></details>
+<h3>5. Nvidia 8.5 倍遠期本益比、資本支出見頂與 Moderna 進展（28:46）</h3>
+<ul><li><strong>本段重點</strong>：分析 Nvidia 基本面與監管官司的背離、AMD 與 Broadcom 的受惠空間，以及 AI 情緒指標觸底。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[28:46] <strong>Michael Batnick</strong>：Nvidia 的遠期本益比從高點壓縮了 81%，現在竟然只剩 8.5 倍，但同期分析師對它的遠期 EPS 預估卻大漲了 425%！錄影當天它強彈 12% 回到 138 美元，只是頭上依然籠罩各州檢察長、FBI 與 Alice Wang 案審判，以及各地資料中心禁建令的陰霾。 [32:15] <strong>Josh Brown</strong>：相較之下我更看好 AMD（Anthropic 申報文件已證實對 AMD 搭配 HPE Helios 架構相當滿意）以及 Broadcom。目前 HSBC 的 AI 市場情緒指標已跌到 2022 年以來新低。另外值得留意的是，Moderna 的個人化癌症疫苗已擴展至膀胱癌領域，全球潛在病患超過 60 萬人。</p></blockquote></div></details>
+<h3>6. 超大型 IPO、銀行股急跌與 Principal Financial 駭客事件（41:30）</h3>
+<ul><li><strong>本段重點</strong>：檢視 Anthropic、SpaceX 與 OpenAI 的估值與營收動態，以及銀行股突如其來的重挫原因。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[41:30] <strong>Josh Brown</strong>：市場剛吞下美國史上前三大 IPO：Anthropic 募資約 1,000 億美元，股價先從 120 美元摔到 70 美元，現在又強攻到 140 美元（花旗目標價 185 美元，市場共識 150～160 美元）；SpaceX 也是從 200 美元回測 110 美元後反彈。反觀 OpenAI 傳出 Q4 內部企業營收目標落後 42%（B2B 10 月到 11 月僅月增 1%、消費端增 6%、整體增 3%），但在 Hyperliquid 上估值仍達 1.4 兆美元。 [46:20] <strong>Michael Batnick</strong>：銀行股這幾週摔得非常慘，JPM 三週內從 360 美元跌到 280 美元，Capital One 暴跌 35%。一方面是 10 年期與 2 年期公債殖利率曲線逼近倒掛（市場對 Warsh 的預期從降息 2 碼翻轉為升息 2 碼），另一方面是 Principal Financial 遭駭客攻擊導致 401(k) 帳戶被鎖死兩週，市場擔憂銀行業被迫大幅增加資安與後量子加密的資本支出。</p></blockquote></div></details>
+<h3>7. AI 真的會殺死垂直 SaaS 嗎？（52:46）</h3>
+<ul><li><strong>本段重點</strong>：Josh 分享自家財富管理公司以 AI 代理人取代外部軟體的真實案例。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[52:46] <strong>Josh Brown</strong>：Adobe 和 Intuit 雙雙創下 52 週新低不是沒有原因。我就講我們自家 Ritholtz 的實例：我們原本正在評估採購外部理財規劃軟體，現在直接喊停了，因為把 Altruist 的 Hazel 和 Claude Enterprise 接上我們自己的資料湖後，我們完全可以自己打造內部工具。</p></blockquote></div></details>
+<h3>8. 公用事業估值反超科技股與 2027 投資策略（58:35）</h3>
+<ul><li><strong>本段重點</strong>：對比防禦股與科技股的極端輪動，以及獲利率均值回歸對 S\&amp;P 500 盈餘的劇烈敏感度。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[58:35] <strong>Michael Batnick</strong>：現在竟然出現公用事業本益比高於科技股的奇景——Meta 只有 17 倍、Google 只有 16 倍。更驚人的是，市場共識預期 2027 年 S\&amp;P EPS 成長 18%，但如果企業利潤率只是回到過去 4 年平均值，EPS 成長率會直接翻負變成 -19%！美銀的「Off Cloud 9」防禦組合（Costco、Walmart、Lilly、波克夏、蘋果、P\&amp;G、Biogen、Visa、Mastercard）自 10 月初以來已大漲 19%，價值對成長、防禦對科技的輪動幅度創下網路泡沫破滅以來最大。 [1:06:10] <strong>Kara Murphy</strong>：我對 2027 年仍偏正向，但指數報酬率會收斂，配置上偏好等權重 S\&amp;P 500 以及落後的價值股與中大型股。資料中心建設節奏放緩其實能拉長 AI 週期的壽命——這對手上已經握有算力的 Amazon 或 SpaceX 是利多，但對 Dell 這類硬體供應商會比較辛苦。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>密切追蹤 <strong>1 月底至 2 月初 Q4 財報季</strong>的半導體毛利率與企業 2027 年資本支出指引。  </li><li>觀察 <strong>等權重 S\&amp;P 500（RSP）</strong> 相對市值加權指數的相對強弱，以及金融股在資安支出議題消化後的築底訊號。</li></ul></div></section>
+<section class="episode-card" id="ep-3"><div class="ep-meta-bar"><span class="ep-pill ch">The Verge</span><span class="ep-pill">1:30:29</span><span class="ep-pill watch">🟡 選擇性觀看（前半…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=q3hoZCmV73s" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Nvidia’s China problem keeps getting worse | The Vergecast</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：The Verge  </li><li><strong>講者／來賓</strong>：David Pierce、Nilay Patel（以及 Hype Desk 單元的 Ross Miller）  </li><li><strong>影片長度 ｜ 發布日期</strong>：1:30:29 ｜ 2026-12-18  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=q3hoZCmV73s" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=q3hoZCmV73s</a>  </li><li><strong>電腦觀看建議</strong>：🟡 選擇性觀看（前半段深入拆解商務部長聽證會對 Nvidia 的衝擊與 OpenAI Skydive 實測，後半段偏電影與 2026 年度預測回顧，適合依時間戳挑選觀看）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：本集 The Vergecast 聚焦商務部長 Lutnick 在聽證會上拋出 DOJ 即將起訴 Alice Wang 等人的震撼彈、實測 OpenAI 每月 100 美元的桌面操作代理 Skydive 並為各大 AI 產品打分，最後盤點《復仇者聯盟：末日》票房爭議與 2026 年科技預測成績單。  </li><li><strong>關鍵觀點</strong>：  </li></ul>
+<ol><li class="indent-1"><strong>Nvidia 中國風暴升級</strong>：Lutnick 在參議院與參議員 John Kennedy 激烈交鋒，把責任推給國務院、五角大廈、財政部與 Nvidia，並預告司法部與商務部工業安全局（BIS）即將起訴 Alice Wang（Alice Hang）與同夥 Kang Wei，徹底瓦解所謂「深層政府陰謀論」辯護；參議院銀行委員會已要求 Nvidia 董事會全員作證。  </li><li class="indent-1"><strong>OpenAI Skydive 實測與「電腦操作代理是不是過渡方案」</strong>：Skydive 最低月費 100 美元（每週僅約 5 小時額度）且需耗時約 8 分鐘授予極高權限的 macOS 螢幕與輔助使用權限。Nilay 認為透過截圖操作本地電腦只是類似 Rabbit R1 的過渡性補丁，長期仍應走向 MCP 直接串接或 Claude Code／Codex 類寫程式代理。  </li><li class="indent-1"><strong>2026 科技圈成績單</strong>：AI 劣質內容（AI slop）反彈成真（YouTube 取消純 AI 頻道營利、Adobe 新增關閉 AI 按鈕）；蘋果在執行長交棒 John Ternus 的過渡年表現出乎意料穩健；美國 Q3 電動車銷量逆勢年增 6.1%；但 Siri AI 體驗依舊慘烈。  </li></ol>
+<ul><li><strong>最值得看的時間點</strong>：<code>[01:26]</code>～<code>[15:15]</code>（Lutnick 聽證會與 Nvidia 董事會傳喚危機）、<code>[15:16]</code>～<code>[46:00]</code>（OpenAI Skydive 實測與 AI 產品 0～100 分大評比）。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. Lutnick 聽證會與 Nvidia 中國危機惡化（01:26）</h3>
+<ul><li><strong>本段重點</strong>：還原商務部長在參議院關於 Mega Speed 禁售清單的攻防，以及即將面臨司法起訴的衝擊。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[01:26] <strong>Nilay Patel</strong>：商務部長 Howard Lutnick 在參議院跟參議員 John Kennedy 針對 Mega Speed 的禁售清單吵成一團——Lutnick 宣稱 Nvidia 私下的「不銷售清單」等同於商務部實體清單，只為了硬拗那是「技術上屬實（technically true）」。 [06:40] <strong>David Pierce</strong>：他把鍋甩給國務院、五角大廈、財政部、USTR 跟 Nvidia，接著拋出震撼彈，預告司法部（DOJ）與商務部工業安全局（BIS）即將起訴 Alice Wang（Alice Hang）和同夥 Kang Wei，這直接擊碎了「深層政府陰謀」的說詞。現在參議院銀行委員會要求 Nvidia 整個董事會都去作證，不管黃仁勳怎麼復職，對 Nvidia 來說都是雙輸的長期陰霾。</p></blockquote></div></details>
+<h3>2. OpenAI Skydive 實測：電腦操作代理是終局還是過渡？（15:16）</h3>
+<ul><li><strong>本段重點</strong>：David 分享用 Skydive 自動整理節目大綱的真實體驗，Nilay 則從產品架構提出尖銳質疑。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[15:16] <strong>David Pierce</strong>：OpenAI 的 Skydive 每個月至少要 100 美元，而且每週只給大約 5 小時的使用額度。光是在 macOS 上按完一連串令人毛骨悚然的螢幕錄製、輔助使用與麥克風權限，就花了我整整 8 分鐘。 [22:15] <strong>David Pierce</strong>：我試著用語音叫它把 Dia 瀏覽器裡的分頁連結整理進 Google 文件的節目大綱。它一開始笨拙地想寫腳本、開 VS Code，直到我直接提醒它去用 Dia 的「Copy as Markdown」功能才搞定。 [28:30] <strong>Nilay Patel</strong>：我還是覺得靠串流螢幕畫面來點按本地電腦的「Computer Use」只是 Rabbit R1 式的過渡補丁。真正乾淨的解法是像 MCP 這樣的直接協定串接，或是像 Claude Code、Codex 這種寫程式代理。說到底，人們在 Lightroom 調去霧滑桿時，還是想要實體按鈕和滑桿，而不是對著筆電講話。</p></blockquote></div></details>
+<h3>3. AI 產品 0～100 分排行榜（38:27）</h3>
+<ul><li><strong>本段重點</strong>：以 Sora 為 0 分、ChatGPT 為 100 分，為目前市面主要 AI 產品打分定位。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[38:27] <strong>David Pierce &amp; Nilay Patel</strong>：如果把 ChatGPT 設為 100 分、Sora 設為 0 分，我們給 <strong>Claude Code</strong> 高達 85～90 分；<strong>Skydive</strong> 大約 52 分（Nilay 認為它偏向 Sora 式的技術展示）；<strong>OpenClaw／Muse</strong> 落在 40～60 分；<strong>Nano Banana</strong> 25 分；<strong>Gemini Tasks</strong> 12 分；至於 <strong>ChatGPT Atlas</strong> 因為憑證被撤銷、在 Mac 上被標記成惡意軟體，直接給負分（小於 0）。</p></blockquote></div></details>
+<h3>4. Hype Desk：《復仇者聯盟：末日》對決《沙丘：第三部》（46:41）</h3>
+<ul><li><strong>本段重點</strong>：Ross Miller 加入討論兩部年底巨片的口碑與票房極端反差。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[46:41] <strong>Ross Miller</strong>：《復仇者聯盟：末日（Avengers: Doomsday）》爛番茄分數掉到 42%，創下漫威電影宇宙史上新低，片段還在 TikTok 上瘋狂外流，片尾彩蛋甚至鎖在特定的「Infinity Vision」高規格影廳才能看。但即使如此，它北美首週票房仍預估上看 4 億美元（預售就達 1 億美元），狠甩口碑穩健、瞄準奧斯卡的《沙丘：第三部》（預估首週約 1 億美元，導演 Denis Villeneuve 下一步將執導 007 龐德電影）。</p></blockquote></div></details>
+<h3>5. FCC 主席官司與 2026 年度預測大清算（1:00:04）</h3>
+<ul><li><strong>本段重點</strong>：盤點法院擋下 FCC 撤照案，以及年初各項科技大預測的命中率。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[1:00:04] <strong>Nilay Patel</strong>：法院正式擋下 FCC 主席 Brendan Carr 企圖因 Jimmy Kimmel 事件撤銷 ABC／迪士尼廣播執照的動作，Kimmel 也順利拿到新合約，但 Carr 仍持續針對迪士尼的 DEI 政策展開調查。 [1:08:20] <strong>David Pierce &amp; Nilay Patel</strong>：回顧 2026 預測：Joanna Stern 預測蘋果推出折疊機「Duo」（2,000 美元）大致命中；Waymo 安全受挫（暫時退出加州高速公路）算對一半；預測大家愛上 Siri AI 徹底槓龜；《GTA VI》大賣命中；Nilay 預測對「AI 劣質內容（AI slop）」的標籤與過濾反彈完全命中（YouTube 取消純 AI 營利、紐約時報封殺 Photoshop 詮釋資料後 Adobe 趕緊加上關閉 AI 按鈕）；David 猜「蘋果 1990 年代以來最糟的一年」完全失準，蘋果在執行長交棒 John Ternus 的過程中表現超級穩健；電動車復甦命中（美國 Q3 電動車銷量年增 6.1%，加上 Rivian R2 與 Ram Rev 增程版）；至於 Nilay 預測 OpenAI 失敗／重組則引發激辯（目前由 Greg Brockman 掌管營運、每週都在喊 Code Red，並瞄準 2027 年初 IPO）。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>追蹤 <strong>DOJ／BIS 對 Alice Wang 與 Kang Wei 的正式起訴書內容</strong>，以及參議院銀行委員會對 Nvidia 董事會的聽證排程。  </li><li>觀察 <strong>MCP 生態系</strong> 與桌面電腦操作代理（Skydive 等）在企業工作流中的實際導入率消長。</li></ul></div></section>
+<section class="episode-card" id="ep-4"><div class="ep-meta-bar"><span class="ep-pill ch">Behind the Balance Sheet</span><span class="ep-pill">0:26</span><span class="ep-pill watch">⚪ 看摘要即可（26…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=pnaPHhcXNtc" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 The biggest misallocation of capital in US asset management history</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：Behind the Balance Sheet  </li><li><strong>講者／來賓</strong>：主持人 Steve Clapham 訪談來賓（YouTube Shorts 精華片段）  </li><li><strong>影片長度 ｜ 發布日期</strong>：0:26 ｜ 2026-12-18  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=pnaPHhcXNtc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=pnaPHhcXNtc</a>  </li><li><strong>電腦觀看建議</strong>：⚪ 看摘要即可（26 秒短影音精華，完整逐字稿已收錄於下方）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：來賓直指美國大型大學捐贈基金將逾 50% 資產重押在低流動性的另類資產，是美國資產管理史上最大規模的資本錯配，且因沒人敢公開認錯而形成「沉默共謀」。  </li><li><strong>關鍵觀點</strong>：  </li></ul>
+<ol><li class="indent-1"><strong>超過 50% 資產鎖死於另類投資</strong>：大型美國捐贈基金過度追捧私募股權等低流動性另類資產，導致流動性與配置嚴重失衡。  </li><li class="indent-1"><strong>被迫變現卻不敢張揚</strong>：當這些機構被迫在次級市場出清部位時，並不會公開抱怨或揭露虧損。  </li><li class="indent-1"><strong>「沉默共謀（Conspiracy of Silence）」</strong>：一旦公開抱怨，等於承認自己當初的配置決策大錯特錯，因此買賣雙方與管理層都選擇保持沉默。  </li></ol>
+<ul><li><strong>最值得看的時間點</strong>：<code>[00:00]</code>～<code>[00:26]</code>（全片僅 26 秒）。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 美國大學捐贈基金的另類資產錯配與「沉默共謀」（00:00）</h3>
+<ul><li><strong>本段重點</strong>：精簡批判美國捐贈基金過度配置低流動性資產背後的誘因扭曲。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:00] <strong>來賓</strong>：美國大型捐贈基金把超過 50% 的資產配置到低流動性的另類資產中，這堪稱美國資產管理史上最大規模的資本錯配。被迫變現求售的賣方之所以不會公開抱怨，是因為一旦開口，就等於向外界揭露自己當初的配置決策有多糟糕——這形成了一種「沉默共謀（conspiracy of silence）」。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>可對照本集與今日 <code>a16z</code> 專訪 Blue Owl 的觀點：私募資本管理人強調長期／永續資本與 20 年現金流的穩定性，而二級市場觀察者則持續警示捐贈基金在私募股權（PE）與另類資產上的流動性錯配風險。</li></ul></div></section>
+    <!-- DAY_NAV_START --><nav class="day-nav" aria-label="相鄰日期導覽"><a class="day-nav-card" href="./2026-12-18.html"><span class="dn-dir">← 上一天</span><span class="dn-date">2026-12-18 週五</span></a><a class="day-nav-card right" href="./2026-12-20.html"><span class="dn-dir">下一天 →</span><span class="dn-date">2026-12-20 週日</span></a></nav><!-- DAY_NAV_END -->
+  </main>
+
+  <button type="button" class="top-fab" id="top-fab" aria-label="回到頂端">↑</button>
+  <footer>本頁已設為 noindex, nofollow，僅供個人閱讀參考。</footer>
+
+  <script>
+  (function() {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeOrder = ['auto', 'light', 'dark'];
+    var themeIcons = { auto: '🌓', light: '☀️', dark: '🌙' };
+    function getTheme() {
+      try { return localStorage.getItem('yt_reader_theme') || 'auto'; } catch (e) { return 'auto'; }
+    }
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = themeIcons[mode] || '🌓';
+      themeBtn.title = '主題：' + (mode === 'auto' ? '自動' : (mode === 'light' ? '暖紙淺色' : '暖炭深色'));
+      try { localStorage.setItem('yt_reader_theme', mode); } catch (e) {}
+    }
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', function() {
+      var cur = getTheme();
+      var next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+      applyTheme(next);
+    });
+
+    var sizes = [15, 16.5, 18, 20];
+    function getSize() {
+      try {
+        var v = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+        return isNaN(v) ? 16.5 : v;
+      } catch (e) { return 16.5; }
+    }
+    function nearestIdx(v) {
+      var best = 0;
+      for (var i = 1; i < sizes.length; i++) {
+        if (Math.abs(sizes[i] - v) < Math.abs(sizes[best] - v)) best = i;
+      }
+      return best;
+    }
+    function setSize(v) {
+      document.documentElement.style.setProperty('--reader-size', v + 'px');
+      try { localStorage.setItem('yt_reader_font', String(v)); } catch (e) {}
+    }
+    document.getElementById('font-dec').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.max(0, idx - 1)]);
+    });
+    document.getElementById('font-inc').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.min(sizes.length - 1, idx + 1)]);
+    });
+
+    var tsBtn = document.getElementById('ts-toggle-all');
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('details.transcript-box'));
+    function syncTsLabel() {
+      if (!boxes.length) { tsBtn.classList.add('hidden'); return; }
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      tsBtn.textContent = anyOpen ? '收合逐字稿' : '展開逐字稿';
+    }
+    syncTsLabel();
+    boxes.forEach(function(b) { b.addEventListener('toggle', syncTsLabel); });
+    tsBtn.addEventListener('click', function() {
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      boxes.forEach(function(b) { b.open = !anyOpen; });
+      syncTsLabel();
+    });
+
+    var fab = document.getElementById('top-fab');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    fab.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+  </script>
+</body>
+</html>

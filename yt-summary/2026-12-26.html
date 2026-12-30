@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YT 摘要 2026-12-26">
+  <title>2026-12-26 週六｜YT-Summary 每日摘要</title>
+  <script>(function(){
+  try {
+    var t = localStorage.getItem('yt_reader_theme') || 'auto';
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var fs = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+    if (fs >= 14 && fs <= 22) document.documentElement.style.setProperty('--reader-size', fs + 'px');
+  } catch (e) {}
+})();</script>
+  <style>
+
+    :root {
+      color-scheme: light dark;
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DD;
+      --text: #29231E;
+      --text-2: #4A4037;
+      --muted: #7A6E63;
+      --border: #E3D9C8;
+      --accent: #9A4D2A;
+      --accent-soft: #F4E6DC;
+      --quote-bg: #F4EFE5;
+      --topbar-bg: rgba(247, 243, 235, 0.92);
+      --shadow: 0 2px 12px rgba(41, 35, 30, 0.06);
+      --radius: 16px;
+      --reader-size: 16.5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181512;
+        --surface: #221E1A;
+        --surface-2: #2D2722;
+        --text: #ECE4D8;
+        --text-2: #CFC4B4;
+        --muted: #9E9182;
+        --border: #3A322B;
+        --accent: #E08B5E;
+        --accent-soft: #35261D;
+        --quote-bg: #26211D;
+        --topbar-bg: rgba(24, 21, 18, 0.92);
+        --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181512;
+      --surface: #221E1A;
+      --surface-2: #2D2722;
+      --text: #ECE4D8;
+      --text-2: #CFC4B4;
+      --muted: #9E9182;
+      --border: #3A322B;
+      --accent: #E08B5E;
+      --accent-soft: #35261D;
+      --quote-bg: #26211D;
+      --topbar-bg: rgba(24, 21, 18, 0.92);
+      --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn, .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover, .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .nav-btn, .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-inner { padding: 9px 10px; gap: 6px; }
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 14px 14px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+
+    .hero {
+      margin: 4px 0 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero-cockpit {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 6px; }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc-item:hover { border-color: var(--accent); text-decoration: none; }
+    .toc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toc-title { font-size: 14px; font-weight: 700; line-height: 1.38; color: var(--text); }
+    .toc-meta { font-size: 12px; color: var(--muted); }
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .overview-card h1 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+    .overview-card ul { margin: 0; padding-left: 20px; }
+    .overview-card li { margin-bottom: 4px; }
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      font-size: var(--reader-size);
+    }
+    @media (max-width: 520px) {
+      .episode-card { padding: 16px 14px; }
+    }
+    .ep-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ep-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .ep-pill.ch { background: var(--accent-soft); color: var(--accent); }
+    .ep-pill.watch { border: 1px solid var(--border); }
+    .ep-yt-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ep-yt-link:hover { background: var(--accent-soft); text-decoration: none; }
+    .ep-heading {
+      font-size: 1.32em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", -apple-system, serif;
+    }
+    .ep-content h2 {
+      font-size: 1.12em;
+      margin: 1.35em 0 0.55em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ep-content h3 {
+      font-size: 1.02em;
+      margin: 1.15em 0 0.45em;
+      color: var(--text);
+    }
+    .ep-content h4 {
+      font-size: 0.96em;
+      margin: 0.95em 0 0.35em;
+      color: var(--text-2);
+    }
+    .ep-content p {
+      margin: 0 0 0.85em;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .ep-content ul, .ep-content ol {
+      margin: 0 0 0.9em;
+      padding-left: 22px;
+      color: var(--text-2);
+    }
+    .ep-content li { margin-bottom: 0.4em; overflow-wrap: break-word; }
+    .ep-content li.indent-1 { margin-left: 18px; list-style-type: circle; }
+    .ep-content li.indent-2 { margin-left: 34px; list-style-type: square; }
+    .ep-content hr {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.25em 0;
+    }
+    .ep-content blockquote {
+      margin: 0.55em 0 0.95em;
+      padding: 12px 14px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--text-2);
+    }
+    .ep-content blockquote p:last-child { margin-bottom: 0; }
+    .ep-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+    }
+    .ep-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      line-height: 1.55;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 1em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; min-width: 380px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .transcript-box {
+      margin: 0.55em 0 1.1em;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .transcript-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .transcript-summary::-webkit-details-marker { display: none; }
+    .ts-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .transcript-body {
+      padding: 12px 14px;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .transcript-body blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 8px;
+    }
+    .transcript-body > *:last-child { margin-bottom: 0; }
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .day-nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .day-nav-card.right { text-align: right; }
+    .day-nav-card.disabled { opacity: 0.5; pointer-events: none; }
+    .dn-dir { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dn-date { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .top-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 35;
+    }
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-btn" href="./">← 列表</a>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="font-dec" aria-label="縮小字級">A-</button>
+        <button type="button" class="tool-btn" id="font-inc" aria-label="放大字級">A+</button>
+        <button type="button" class="tool-btn" id="ts-toggle-all">收合逐字稿</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="切換深淺色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">📺 1 集頻道摘要</span>
+        <a class="hero-cockpit" href="../">← 投資決策座艙</a>
+      </div>
+      <h1>2026-12-26（週六）</h1>
+      <div class="hero-sub">涵蓋頻道：Alex Kantrowitz（Big Technology Podcast）</div>
+    </section>
+
+    <div class="toc-card"><div class="toc-label">本日集數快跳（共 1 集）</div><div class="toc-list"><a class="toc-item" href="#ep-1"><span class="toc-num">01</span><span class="toc-main"><span class="toc-title">2026 In Review: It Really Was The Year Of Agents\!</span><span class="toc-meta">Alex Kantrowitz（Big Technology Podcast） · 30:12 · 🟡 挑重點</span></span></a></div></div>
+    <section class="overview-card"><h1>📺 每日 YouTube 頻道新片追蹤摘要（2026-12-26）</h1>
+<ul><li><strong>檢查時間區間</strong>：2026-12-25 08:44 ～ 2026-12-26 08:44（台北時間）  </li><li><strong>追蹤頻道數</strong>：18 個（來源：<code>channels.md</code>，今日起納入 <code>@SemiAnalysis</code>）  </li><li><strong>本次收錄新片</strong>：1 支（適逢歐美聖誕節，多數頻道休更；已排除 Ali Abdaal 的 Spark 2027 活動宣傳短片；新加入的 SemiAnalysis 最新影片為 12/24 上架，落在 24 小時區間外）</li></ul>
+<hr></section>
+    <section class="episode-card" id="ep-1"><div class="ep-meta-bar"><span class="ep-pill ch">Alex Kantrowitz（Big Technology Podcast）</span><span class="ep-pill">30:12</span><span class="ep-pill watch">🟡 挑重點</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=RH9BwEEFVk0" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 2026 In Review: It Really Was The Year Of Agents\!</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：Alex Kantrowitz（Big Technology Podcast）  </li><li><strong>講者／來賓</strong>：Alex Kantrowitz（主持人）、Ranjan Roy（Margins 共同創辦人）  </li><li><strong>影片長度 ｜ 發布日期</strong>：30:12 ｜ 2026-12-25  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=RH9BwEEFVk0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=RH9BwEEFVk0</a>  </li><li><strong>電腦觀看建議</strong>：🟡 挑重點段看即可（本集為純雙人年終對談，無必看簡報或畫面；讀完下方摘要與逐字稿即可完整掌握核心論點，若有興趣聽兩位主持人互動攻防，建議收聽 <code>11:20</code> Anthropic 崛起與 <code>18:40</code> 黃仁勳風波段落）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：2026 年無疑是「AI 代理人（Agents）元年」，不僅見證 Anthropic 營收暴衝逾 600% 並成功上市、OpenAI 失去獨占光環卻逐步走向成熟，更歷經 SpaceX 轉型 AI 基建 IPO、黃仁勳風波與中國開放權重模型崛起，堪稱科技史上最具轉折意義的一年。  </li><li><strong>關鍵觀點</strong>：  </li></ul>
+<ol><li class="indent-1"><strong>Anthropic 成年度最大贏家</strong>：營收從 2025 年約 40 億美元飆升至 2026 年前三季突破 300 億美元並順利 IPO；致勝關鍵在於專攻高難度企業問題形成數據飛輪，並跳脫純 API 商業模式，推出 Claude Code、Cowork、Design 等垂直工作流應用。  </li><li class="indent-1"><strong>底層模型躍進與開放權重雙引擎</strong>：AI 代理人從「訂機票範例」跨入常駐自主執行（Claude Code、Muse、Instinct、Duet 等），背後結合了長上下文、長週期模型能力、代理人框架（Harness），以及中國 Kimi K3、GLM 等近前沿開放權重模型的推動。  </li><li class="indent-1"><strong>巨頭版圖大洗牌</strong>：ChatGPT 漸失「AI 代名詞」地位，但 OpenAI 在 Greg Brockman 接掌營運與產品後擺脫內鬥漸趨穩健；Meta 靠 Muse 強勢回歸；黃仁勳雖因緋聞風波震動市場但已重返崗位，實質後果則是美國對中晶片出口管制與模型蒸餾封鎖全面升級；蘋果股價大漲 26%，惟 Siri 仍無起色。  </li></ol>
+<ul><li><strong>最值得看的時間點</strong>：  </li><li class="indent-1"><code>09:15</code> 辯論今年 AI 突破究竟是「底層模型」還是「代理人框架（Harness）與開放權重模型」的功勞。  </li><li class="indent-1"><code>11:20</code> 深度拆解 Anthropic 如何在一年內從「被嫌太偏企業端」逆襲成為年度最大贏家。  </li><li class="indent-1"><code>18:40</code> 盤點黃仁勳年度震撼彈的實質產業影響，以及中國 AI 實驗室在晶片禁令下的突圍。  </li><li class="indent-1"><code>25:55</code> 檢視 Meta 靠 Muse 逆轉勝，並逐條核對 2026 年初預測與蘋果表現。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 聖誕特輯開場與「AI 代理人元年」認錯時刻（00:00）</h3>
+<ul><li><strong>本段重點</strong>：Alex Kantrowitz 坦承年初看衰 2026 成為「AI 代理人元年」徹底看走眼，Ranjan Roy 回顧 2 月預言「自然語言將取代拖拉式流程」如何隨 Claude Code 春季引爆而全面成真，兩人也感嘆 AI 發展速度快到「三到六個月就像過了一年」。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:00] <strong>Alex Kantrowitz</strong>：歡迎來到《Big Technology Podcast》週五聖誕特別版！我們一樣會用冷靜、細膩的角度拆解科技新聞。祝大家佳節愉快！我是 Alex Kantrowitz，今天和 Ranjan Roy 一起回顧 2026 年——這週會是一集精簡的年度回顧，下週我們再來做 2027 年預測。Ranjan，聖誕快樂，歡迎回來，2026 真是瘋狂的一年啊！ [00:45] <strong>Ranjan Roy</strong>：聖誕節早上跟家人拆完禮物，還有什麼比聽我們品評 2026 年更棒的事呢？ [00:54] <strong>Alex Kantrowitz</strong>：老實說，我們是提前幾天預錄的，不是聖誕當天錄的啦。不過無論你現在是卡在機場、開車出遊、遛狗還是洗碗，都非常感謝大家一整年的收聽。好了 Ranjan，你大概猜得到我開場要說什麼——一年前你大膽宣告「2026 年將會是 AI 代理人元年（Year of Agents）」，當時我直接說你瘋了。如今來到年底，我該認錯吃下這記迴力鏢：我錯得離譜，而你對得不可思議。你當初怎麼看出來的？ [02:05] <strong>Ranjan Roy</strong>：我前陣子翻了一下節目逐字稿，我在今年 2 月 6 日說過，軟體開發領域正在發生的劇變將會蔓延到所有知識工作，大家會告別「拖拉式（drag-and-drop）代理人建置工具」，變成任何人只要用自然語言下指令，就能打造出一整套代理人工作流。老天，這件事真的大爆發了！ [02:35] <strong>Alex Kantrowitz</strong>：而且 Claude Code 的垂直起飛轉折點居然是今年春天的事！ [02:45] <strong>Ranjan Roy</strong>：這點我得稱讚你常說的那句名言——現在的「一年」其實只有三到六個月。 [02:55] <strong>Alex Kantrowitz</strong>：我再解釋今年最後一次：現在大家口中說的「去年」，其實指的是「今年五月」，因為這 12 個月發生的事太多，體感上就像過了兩年。 [03:13] <strong>Ranjan Roy</strong>：我完全認同。我甚至得刻意停下來提醒自己，從軟體開發起家的 Claude Code 現象，到後來的 Muse、Instinct、Dots、Duet 等常駐自主代理人（always-on autonomous agents）接連問世，這一切全都是今年、甚至幾乎都在過去八個月內發生的，回頭看真的被這股變革速度嚇到了。</p></blockquote></div></details>
+<h3>2. 科技史上最具影響力的一年？兩大世紀 IPO 與超越「訂機票」（03:45）</h3>
+<ul><li><strong>本段重點</strong>：兩人認為 2026 年堪稱科技史上最具影響力的一年：AI 從會產生幻覺的聊天工具躍升為國安議題與數學研究利器，SpaceX（成功轉型為 AI 基建公司）與 Anthropic 更創下史上最大兩起 IPO，代理人應用也徹底走出「幫你訂機票飯店」的初階範例。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[03:45] <strong>Alex Kantrowitz</strong>：這聽起來可能有近因偏誤，但我毫不猶豫會稱 2026 是科技史上最具影響力的年份之一、甚至就是最具影響力的一年。今年 1 月，大家還只把 AI 當成偶爾會產生幻覺、能寫點程式碼的有趣聊天機器人；到了年底，它落入壞人手中已經構成實質國安威脅，甚至能解開千禧年數學難題（Millennium Problems）。而且史上規模最大的兩起 IPO 在短短幾個月內接連登場，背後幾乎都是由 AI 驅動——當然第一起還帶著太空題材。 [04:36] <strong>Ranjan Roy</strong>：我們也得給 Elon Musk 掌聲，他硬是把 SpaceX 包裝成了一家 AI 公司！一年前如果聊到 SpaceX IPO，大家談的一定是 Starlink、火箭發射與跨星球物種；結果 AI 進步太快、需求太旺，Elon 直接決定以「AI 基礎設施公司」的定位推向公開市場。 [05:13] <strong>Alex Kantrowitz</strong>：加上最後一刻敲定的 Anthropic 算力合約、各種縱橫捭闔的交易，還有 Anthropic 自己的 IPO，光回想今年就已經有點懷舊了。 [05:31] <strong>Ranjan Roy</strong>：不過我最開心的一件事，是我們終於徹底擺脫「每次舉例什麼是 Agentic AI，就只會講訂機票、訂飯店」的時代了。一年前大家還只會拿訂旅遊舉例，現在早就遠遠超越那個階段，這讓我對 2027 年非常興奮——雖然你後來某種程度上也說服了我，訂旅遊其實是個不錯的 AI 評測場景。 [06:06] <strong>Alex Kantrowitz</strong>：對吧！因為它有實質後果（consequential），卻又保有彈性，就算出錯也不至於把你的銀行帳戶清空，是測試 AI 能力的完美試驗場。</p></blockquote></div></details>
+<h3>3. 技術飛躍的真正推手：底層模型 vs. 框架（Harness）與開放權重（06:28）</h3>
+<ul><li><strong>本段重點</strong>：Ranjan 指出長上下文、長週期背景執行與程式碼的結構化特性讓軟體開發率先被 AI 攻克；Alex 強調「底層模型進步」才是核心推手，Ranjan 則補充代理人框架（Harness）與 Kimi K3、GLM 等開放權重模型的演進同樣關鍵。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[06:28] <strong>Alex Kantrowitz</strong>：Ranjan，從你的角度來看，今年代理人應用表現甚至超乎預期，背後究竟是哪些技術拼圖到位，才促成這次大躍進？ [06:55] <strong>Ranjan Roy</strong>：我覺得有幾個關鍵因素。首先是底層技術本身：長上下文視窗（long context windows）與長週期代理人（long-horizon agents）讓 AI 能在背景穩定執行長時間任務，自己上網查資料、理解現況並採取行動。這套機制年初開始成形，接著軟體開發領域就直接被徹底攻克了——程式碼本質上是結構化的思考與語言，加上 GitHub Pull Request 的既有基礎設施，本來就是最適合 AI 切入的起點。再加上電腦操作（Computer Use）能力成熟，像去年 10 月推出的 ChatGPT Atlas 那種想把 AI 塞進瀏覽器的嘗試，很快就被「代理人直接操作環境」的新典範取代，讓我們徹底脫離純聊天機器人的框架。 [09:15] <strong>Alex Kantrowitz</strong>：如果硬要挑一個核心功臣，我會說不是產品，而是「更強的模型」促成了這一切。我知道你可能會反駁說不只是模型，還有框架（Harness）——我們今年也一直在辯論模型跟產品哪個更重要。但這場辯論剛開始時，模型根本還沒強到能支撐現在這些產品。所以我認輸「代理人元年」，但我要在這裡插旗：是模型進步驅動了這場變革。 [10:00] <strong>Ranjan Roy</strong>：好，我同意模型進步位於這波變革的核心，不過框架的演進與模型之間的互動依然舉足輕重。而且我仔細一想，今年「開放權重模型（open-weight models）」也是關鍵推手——所以說模型進步不只是指閉源前沿模型，而是整個模型產業的全面進化，像是 Kimi K3 的爆發時刻、GLM 等模型，對今年生態的貢獻一點也不亞於前沿實驗室。</p></blockquote></div></details>
+<h3>4. 年度最大故事：Anthropic 營收飆逾 600% 的逆襲之路（11:18）</h3>
+<ul><li><strong>本段重點</strong>：兩人一致推選「Anthropic 的崛起」為 2026 年度頭條。營收從 2025 年約 40 億美元狂飆至 2026 年前三季破 300 億美元並風光上市，歸功於兩大策略：鎖定高難度企業問題打造數據飛輪，以及跳脫純 API 銷售，推出 Claude Code 等垂直應用。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[11:18] <strong>Alex Kantrowitz</strong>：接下來聊聊我們心目中的「年度頭條故事」。對我來說毫無疑問是 <strong>Anthropic 的崛起</strong>。2025 年我就說過「Anthropic 的走向就是 AI 的走向」。去年 Anthropic 營收大約 40 億美元，結果 2026 年光前三季就突破 300 億美元——還沒算進第四季，年增率就超過 600%，而且基數是幾十億美元！去年 OpenAI 顯然還是龍頭，但今年 Anthropic 徹底乘風破浪，成為當今最強大的 AI 公司。Dario Amodei 幾乎心想事成，獲選年度風雲人物，《金融時報》也將他和 Daniela 評為年度人物，IPO 也大獲成功，儘管首週小幅震盪，目前股價仍遠高於發行價。你同意嗎？你覺得他們怎麼辦到的？ [13:07] <strong>Ranjan Roy</strong>：我完全同意。整個 AI 產業下半年的所有後續發展，幾乎都源自今年 2 月到 5 月那段「金髮女孩（Goldilocks）」火箭升空期，Anthropic 絕對是年度公司與年度故事。我真希望下一代 GPT-6 或 Astra 能給我一台時光機回到今年 1 月——當時 Anthropic 根本還不是如今這頭巨獸，一年半前甚至還一堆人嫌他們太偏重企業端和寫程式、忽略消費市場。這真的提醒了我們產業變化有多快。 [14:30] <strong>Alex Kantrowitz</strong>：我去年年中剛好在那個轉折點專訪過 Dario。當時他說：「我們聚焦企業端，是因為企業面對的問題更難；專注解決更難的問題，會讓我們的模型變得更強。」結果不但模型真的變強了，企業端也正好是資金最豐厚的地方。另一個關鍵轉折是他們決定不再只靠 API 維生：今年初 Claude App 幾乎沒什麼存在感，但他們陸續推出了 Claude Code、Claude Cowork、Claude Design 等專為特定工作流打造的應用，大幅提升了定價能力與易用性。某種程度上，2026 年簡直可以叫做「Claude Code 元年」。 [15:46] <strong>Ranjan Roy</strong>：完全同意。與企業深度合作帶來海量真實使用場景與數據，形成滾雪球般的飛輪效應，把他們推上前所未有的高度。</p></blockquote></div></details>
+<h3>5. OpenAI 失去「AI 代名詞」光環，卻逐步擺脫混亂？（16:28）</h3>
+<ul><li><strong>本段重點</strong>：Ranjan 指出 ChatGPT 已不再是 AI 的唯一代名詞（Kleenex of AI），相對競爭對手處境轉弱，但仍持續推出 Astra 6.3 與令人驚豔的語音介面 Skydive；Alex 則認為 Greg Brockman 接掌營運與產品後，OpenAI 終於「長大成人」不再像過去般內鬥頻傳。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[16:28] <strong>Ranjan Roy</strong>：那換看 OpenAI，你覺得他們年底的處境比年初更好還是更差？ [16:36] <strong>Alex Kantrowitz</strong>：看跟誰比——跟去年的自己比更好，但跟競爭對手比變差了。 [16:45] <strong>Ranjan Roy</strong>：這點沒什麼懸念。以前 ChatGPT 簡直是 AI 界的「舒潔（Kleenex）」，不管圈內圈外，講到用 AI 就是講 ChatGPT；但現在這個獨占光環已經消失了，加上他們四處出擊、戰線拉開，確實處境不如以往。話說回來，他們還是交出了 Astra 6.3 等各種創新，像上週聊到的語音介面 Skydive 就非常驚人。 [17:50] <strong>Alex Kantrowitz</strong>：我再稱讚一次 Skydive 就停手！這週我拿它幫我檢查新聞稿的拼字與用語錯誤，只要口頭說一句「把標出來的錯都改掉」，它看一眼就瞬間改完印出來，整個編校只花一分鐘，簡直瘋狂。 [18:24] <strong>Ranjan Roy</strong>：我還是認為從 Token 效率與可靠性來看，直接串接後端系統更有效率——這絕對會是我們明年的一大辯論題目。 [23:38] <strong>Alex Kantrowitz</strong>：對了，關於 OpenAI 我還想補一點：我覺得 2026 年是「OpenAI 長大成人」的一年。過去幾年他們一直充滿戲劇性與內部動盪，快速擴張下似乎總是穩不住陣腳，一度還被 Anthropic 壓著打。但這幾個月他們把 Greg Brockman 推上營運與產品最高負責人後，公司明顯穩定下來。當外界忙著看黃仁勳鬧劇、Anthropic 遭各方政治勢力圍攻時，OpenAI 反而沉著以對，過去半年不再是一台「小丑車（clown car）」，這點非常重要。 [25:07] <strong>Ranjan Roy</strong>：我不會說他們「完全長大」，最多算「成熟了一點」。創新速度雖快，但公司焦點仍分散，高層流動率依然偏高（特別是企業端也有高管離職）。2027 年對 OpenAI 會是極為關鍵的一年。</p></blockquote></div></details>
+<h3>6. 年度最大震撼彈：黃仁勳風波與中國 AI 生態突圍（18:40）</h3>
+<ul><li><strong>本段重點</strong>：兩人直呼差點聊了 20 分鐘都沒提到黃仁勳（Jensen Huang），足見今年大事件之多。黃仁勳涉入與中國情報相關的緋聞風波雖是「年度最大震撼」，但本質屬回溯性事件且他已回歸；實質影響在於美國對中晶片出口管制與模型蒸餾封鎖收緊，迫使中國實驗室轉向新策略，而 Kimi K3 等開放權重模型已證明中國研發實力不容小覷。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[18:40] <strong>Alex Kantrowitz</strong>：等等，我們怎麼已經聊了快 20 分鐘卻還沒提到「黃仁勳（Jensen Huang）」這個名字？ [18:47] <strong>Ranjan Roy</strong>：天啊！我們沒把黃仁勳列為年度頭條，本身就說明今年發生了多少驚天動地的大事。 [19:07] <strong>Alex Kantrowitz</strong>：我剛才故意沒引導你，還以為你會挑黃仁勳當年度故事。對我來說，這絕對是「年度最大震撼彈」：黃仁勳離開又回歸、以及隨之而來針對美國半導體出口中國的新管制，都非常重大，只是論改變產業的深遠程度，還是略遜於 Anthropic 的崛起。Ranjan，帶我回顧一下，當你聽說黃仁勳爆出與疑似中國情報人員有緋聞時，你是什麼反應？ [19:59] <strong>Ranjan Roy</strong>：事情演變太快了，從一般緋聞瞬間升級成「中國間諜美人計（honeypot）」風波，也為我們節目貢獻了好幾集精彩的諜報討論！不過冷靜下來看，這整件事其實是「向後看（backward-looking）」的——它談的是過去發生的事，目前還沒從根本上改變產業走向。出口管制原本就存在（只是可能被繞道），如今黃仁勳也已回到工作崗位、一切照常推進，所以我同意論產業實質衝擊仍不及 Claude Code。這是最具戲劇性的人性故事，未來或許還有餘波，但顛覆性影響還沒真正發生。 [21:42] <strong>Alex Kantrowitz</strong>：沒錯，黃仁勳最近又開始上 Podcast 受訪了，而且換了件新外套——不再穿招牌皮衣，改穿一件比較低調的飛行員夾克。不過你說這件事只影響過去、不影響未來，我倒覺得它已經產生一個明確的後續結果：中國 AI 實驗室接下來將實質上被切斷 Nvidia 晶片供應，同時也會被 Anthropic 和 OpenAI 等公司阻斷模型蒸餾（distillation）管道。儘管他們必須調整策略，但中國研究團隊實在太優秀，絕對不會坐以待斃。 [23:05] <strong>Ranjan Roy</strong>：沒錯，我愈想愈覺得像 Kimi K3 這類近前沿開放權重模型的問世，本身就是極具影響力的大事，而且與 Nvidia 及黃仁勳風波的歷史脈絡息息相關。</p></blockquote></div></details>
+<h3>7. Meta 強勢回歸、2026 預測大體檢與蘋果激辯（25:55）</h3>
+<ul><li><strong>本段重點</strong>：Ranjan 自豪 3 月神預測 Meta 會在年底靠 Muse 逆襲（「永遠別太早看衰祖克柏」）；Alex 逐一核對年初 2026 預測（命中率頗高，惟 Amazon 接入聊天購物與 AI 戀愛潮落空）；最後兩人就「蘋果是否迎來史上最佳一年」交鋒，肯定其股價漲 26% 與硬體表現，但一致吐槽 Siri 仍令人失望。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[25:55] <strong>Ranjan Roy</strong>：講到年度回顧，我最得意的一筆預測是在 3 月 13 日大膽喊出「年底前 Meta 會讓所有人跌破眼鏡」。九個月前大家還把 Meta 當成出局者、調侃祖克柏要去玩他的電動水翼衝浪板，結果他們靠著 Muse 強勢回歸，現在完全回到第一梯隊。 [26:33] <strong>Alex Kantrowitz</strong>：真是「永遠別太早看衰祖克柏」的活教材！我當初也太早把他在 Muse 上判出局，這點我完全看錯。那我也來核對一下我自己在《Big Technology》電子報寫的 2026 預測：</p></blockquote>
+<blockquote><ul><li><strong>ChatGPT 突破 10 億用戶</strong>：命中。  </li><li><strong>沒有任何 AI 硬體裝置實現突破</strong>：命中。  </li><li><strong>Amazon 讓用戶可在 ChatGPT 與 Claude 內直接購物</strong>：落空。  </li><li><strong>Anthropic 申請 IPO</strong>：命中。  </li><li><strong>AI 戀愛熱潮爆發（人們公開談論與聊天機器人建立幸福關係）</strong>：還沒真正發生，先留到以後觀察。  </li><li><strong>蘋果迎來極為出色的一年</strong>：命中！ [27:30] <strong>Ranjan Roy</strong>：等等，你居然直接把「蘋果迎來極為出色的一年」算成命中？ [27:38] <strong>Alex Kantrowitz</strong>：我馬上查一下蘋果 2026 年股價——上漲了 26%！雖然不是投資建議，但照著買你肯定很開心。我年初原文寫的是：蘋果挾著 iPhone 17 熱賣氣勢進入 2026、準備推出高毛利且備受期待的摺疊機、Meta 智慧眼鏡與 Sam Altman／Jony Ive 的新硬體都還沒來攪局，而 Tim Cook 也成功帶領供應鏈度過政治風暴。 [28:26] <strong>Ranjan Roy</strong>：好吧，那算你過關，但你總得承認 2026 絕不是 Siri 之年，Siri 到現在還是令人失望透頂！ [28:50] <strong>Alex Kantrowitz</strong>：哈哈，我們差點就要在沒吐槽蘋果的情況下結束 2026 回顧了，誰叫他們就是沒把 AI 做好呢——只好祈禱聖誕老人明年送我們一個好用的 Siri 了。祝大家新年快樂，下週記得鎖定我們的 2027 年預測特輯，週三還有和 TED《WorkLife》主持人 Molly Graham 合作的跨界對談，探討 AI 時代的未來工作！</li></ul></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>下週排程預告</strong>：Alex Kantrowitz 與 Ranjan Roy 的《Big Technology's 2027 Predictions: Cyberattacks, Anthropic Backlash, End of the Interface?》（<a href="https://www.youtube.com/watch?v=qIaN_5XeLzE）將於美西時間" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=qIaN_5XeLzE）將於美西時間</a> 2027-01-01 09:30 正式首播，屆時將自動納入每日摘要。  </li><li><strong>研究追蹤重點</strong>：  </li><li class="indent-1"><strong>Anthropic 商業模式與估值支撐</strong>：持續關注其從純 API 轉型垂直工作流（Claude Code / Cowork / Design）後的 Q4 營收續航力與上市後毛利結構變化。  </li><li class="indent-1"><strong>美中 AI 算力與開放權重角力</strong>：追蹤美國最新對中出口管制與模型蒸餾防堵措施落地後，Kimi K3、GLM 等中國開放權重陣營的應對策略與推論成本曲線。  </li><li class="indent-1"><strong>新追蹤頻道備註</strong>：<code>@SemiAnalysis</code> 已納入每日清單，其最新上架影片《Why AI Datacenters Are Building Their Own Power Plants》（<a href="https://www.youtube.com/watch?v=SapBQ1FdTl4）發布於" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=SapBQ1FdTl4）發布於</a> 2026-12-24（早於本次 24 小時區間），未來若有新片上架將即時收錄。</li></ul></div></section>
+    <!-- DAY_NAV_START --><nav class="day-nav" aria-label="相鄰日期導覽"><a class="day-nav-card" href="./2026-12-25.html"><span class="dn-dir">← 上一天</span><span class="dn-date">2026-12-25 週五</span></a><a class="day-nav-card right" href="./2026-12-28.html"><span class="dn-dir">下一天 →</span><span class="dn-date">2026-12-28 週一</span></a></nav><!-- DAY_NAV_END -->
+  </main>
+
+  <button type="button" class="top-fab" id="top-fab" aria-label="回到頂端">↑</button>
+  <footer>本頁已設為 noindex, nofollow，僅供個人閱讀參考。</footer>
+
+  <script>
+  (function() {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeOrder = ['auto', 'light', 'dark'];
+    var themeIcons = { auto: '🌓', light: '☀️', dark: '🌙' };
+    function getTheme() {
+      try { return localStorage.getItem('yt_reader_theme') || 'auto'; } catch (e) { return 'auto'; }
+    }
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = themeIcons[mode] || '🌓';
+      themeBtn.title = '主題：' + (mode === 'auto' ? '自動' : (mode === 'light' ? '暖紙淺色' : '暖炭深色'));
+      try { localStorage.setItem('yt_reader_theme', mode); } catch (e) {}
+    }
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', function() {
+      var cur = getTheme();
+      var next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+      applyTheme(next);
+    });
+
+    var sizes = [15, 16.5, 18, 20];
+    function getSize() {
+      try {
+        var v = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+        return isNaN(v) ? 16.5 : v;
+      } catch (e) { return 16.5; }
+    }
+    function nearestIdx(v) {
+      var best = 0;
+      for (var i = 1; i < sizes.length; i++) {
+        if (Math.abs(sizes[i] - v) < Math.abs(sizes[best] - v)) best = i;
+      }
+      return best;
+    }
+    function setSize(v) {
+      document.documentElement.style.setProperty('--reader-size', v + 'px');
+      try { localStorage.setItem('yt_reader_font', String(v)); } catch (e) {}
+    }
+    document.getElementById('font-dec').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.max(0, idx - 1)]);
+    });
+    document.getElementById('font-inc').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.min(sizes.length - 1, idx + 1)]);
+    });
+
+    var tsBtn = document.getElementById('ts-toggle-all');
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('details.transcript-box'));
+    function syncTsLabel() {
+      if (!boxes.length) { tsBtn.classList.add('hidden'); return; }
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      tsBtn.textContent = anyOpen ? '收合逐字稿' : '展開逐字稿';
+    }
+    syncTsLabel();
+    boxes.forEach(function(b) { b.addEventListener('toggle', syncTsLabel); });
+    tsBtn.addEventListener('click', function() {
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      boxes.forEach(function(b) { b.open = !anyOpen; });
+      syncTsLabel();
+    });
+
+    var fab = document.getElementById('top-fab');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    fab.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+  </script>
+</body>
+</html>

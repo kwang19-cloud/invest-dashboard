@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YT 摘要 2026-12-08">
+  <title>2026-12-08 週二｜YT-Summary 每日摘要</title>
+  <script>(function(){
+  try {
+    var t = localStorage.getItem('yt_reader_theme') || 'auto';
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var fs = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+    if (fs >= 14 && fs <= 22) document.documentElement.style.setProperty('--reader-size', fs + 'px');
+  } catch (e) {}
+})();</script>
+  <style>
+
+    :root {
+      color-scheme: light dark;
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DD;
+      --text: #29231E;
+      --text-2: #4A4037;
+      --muted: #7A6E63;
+      --border: #E3D9C8;
+      --accent: #9A4D2A;
+      --accent-soft: #F4E6DC;
+      --quote-bg: #F4EFE5;
+      --topbar-bg: rgba(247, 243, 235, 0.92);
+      --shadow: 0 2px 12px rgba(41, 35, 30, 0.06);
+      --radius: 16px;
+      --reader-size: 16.5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181512;
+        --surface: #221E1A;
+        --surface-2: #2D2722;
+        --text: #ECE4D8;
+        --text-2: #CFC4B4;
+        --muted: #9E9182;
+        --border: #3A322B;
+        --accent: #E08B5E;
+        --accent-soft: #35261D;
+        --quote-bg: #26211D;
+        --topbar-bg: rgba(24, 21, 18, 0.92);
+        --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181512;
+      --surface: #221E1A;
+      --surface-2: #2D2722;
+      --text: #ECE4D8;
+      --text-2: #CFC4B4;
+      --muted: #9E9182;
+      --border: #3A322B;
+      --accent: #E08B5E;
+      --accent-soft: #35261D;
+      --quote-bg: #26211D;
+      --topbar-bg: rgba(24, 21, 18, 0.92);
+      --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn, .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover, .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .nav-btn, .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-inner { padding: 9px 10px; gap: 6px; }
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 14px 14px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+
+    .hero {
+      margin: 4px 0 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero-cockpit {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 6px; }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc-item:hover { border-color: var(--accent); text-decoration: none; }
+    .toc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toc-title { font-size: 14px; font-weight: 700; line-height: 1.38; color: var(--text); }
+    .toc-meta { font-size: 12px; color: var(--muted); }
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .overview-card h1 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+    .overview-card ul { margin: 0; padding-left: 20px; }
+    .overview-card li { margin-bottom: 4px; }
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      font-size: var(--reader-size);
+    }
+    @media (max-width: 520px) {
+      .episode-card { padding: 16px 14px; }
+    }
+    .ep-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ep-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .ep-pill.ch { background: var(--accent-soft); color: var(--accent); }
+    .ep-pill.watch { border: 1px solid var(--border); }
+    .ep-yt-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ep-yt-link:hover { background: var(--accent-soft); text-decoration: none; }
+    .ep-heading {
+      font-size: 1.32em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", -apple-system, serif;
+    }
+    .ep-content h2 {
+      font-size: 1.12em;
+      margin: 1.35em 0 0.55em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ep-content h3 {
+      font-size: 1.02em;
+      margin: 1.15em 0 0.45em;
+      color: var(--text);
+    }
+    .ep-content h4 {
+      font-size: 0.96em;
+      margin: 0.95em 0 0.35em;
+      color: var(--text-2);
+    }
+    .ep-content p {
+      margin: 0 0 0.85em;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .ep-content ul, .ep-content ol {
+      margin: 0 0 0.9em;
+      padding-left: 22px;
+      color: var(--text-2);
+    }
+    .ep-content li { margin-bottom: 0.4em; overflow-wrap: break-word; }
+    .ep-content li.indent-1 { margin-left: 18px; list-style-type: circle; }
+    .ep-content li.indent-2 { margin-left: 34px; list-style-type: square; }
+    .ep-content hr {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.25em 0;
+    }
+    .ep-content blockquote {
+      margin: 0.55em 0 0.95em;
+      padding: 12px 14px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--text-2);
+    }
+    .ep-content blockquote p:last-child { margin-bottom: 0; }
+    .ep-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+    }
+    .ep-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      line-height: 1.55;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 1em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; min-width: 380px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .transcript-box {
+      margin: 0.55em 0 1.1em;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .transcript-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .transcript-summary::-webkit-details-marker { display: none; }
+    .ts-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .transcript-body {
+      padding: 12px 14px;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .transcript-body blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 8px;
+    }
+    .transcript-body > *:last-child { margin-bottom: 0; }
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .day-nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .day-nav-card.right { text-align: right; }
+    .day-nav-card.disabled { opacity: 0.5; pointer-events: none; }
+    .dn-dir { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dn-date { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .top-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 35;
+    }
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-btn" href="./">← 列表</a>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="font-dec" aria-label="縮小字級">A-</button>
+        <button type="button" class="tool-btn" id="font-inc" aria-label="放大字級">A+</button>
+        <button type="button" class="tool-btn" id="ts-toggle-all">收合逐字稿</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="切換深淺色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">📺 1 集頻道摘要</span>
+        <a class="hero-cockpit" href="../">← 投資決策座艙</a>
+      </div>
+      <h1>2026-12-08（週二）</h1>
+      <div class="hero-sub">涵蓋頻道：Peter Yang</div>
+    </section>
+
+    <div class="toc-card"><div class="toc-label">本日集數快跳（共 1 集）</div><div class="toc-list"><a class="toc-item" href="#ep-1"><span class="toc-num">01</span><span class="toc-main"><span class="toc-title">How I Built the Most AI-Pilled Company in the World | Jacob Sansbury</span><span class="toc-meta">Peter Yang · 33:28 · 🟢 看畫面</span></span></a></div></div>
+    
+    <section class="episode-card" id="ep-1"><div class="ep-meta-bar"><span class="ep-pill ch">Peter Yang</span><span class="ep-pill">33:28</span><span class="ep-pill watch">🟢 看畫面</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=LD0UjRTQSEk" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 How I Built the Most AI-Pilled Company in the World | Jacob Sansbury</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：Peter Yang  </li><li><strong>講者／來賓</strong>：Jacob Sansbury（Spawn 創辦人）、Peter Yang（主持人）  </li><li><strong>影片長度</strong>：33:28 ｜ <strong>發布日期</strong>：2026-12-06（2026-12-08 補收錄）  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=LD0UjRTQSEk" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=LD0UjRTQSEk</a>  </li><li><strong>電腦觀看建議</strong>：🟢 <strong>推薦開電腦看完整版</strong>（含 Slack 多代理協作艦隊與 Spawn 遊戲內即時共創的螢幕實測示範，直接看畫面最有感）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：遊戲創作平台 Spawn 僅有 10 名員工（其中 5 名工程師），卻靠每年投入約 3,200 萬美元的 Claude（Fable／Opus）Token 預算與 Slack 代理艦隊，完成相當於「1,000 人規模」的研發與維運工作，甚至讓 AI 代理不經人類審批、每小時自動上線正式環境。  </li><li><strong>關鍵觀點</strong>：  </li><li class="indent-1"><strong>取消人工 PR 審批門檻，靠「45 秒回滾＋AI 自主測試」確保安全</strong>：Spawn 發現工程師睡覺時卡在「等人類按批准」反而讓 Bug 存活更久，於是撤除人工關卡，改由 24/7 運作的 AI 代理直接修 Bug 並每小時推上線；同時讓大量 Claude 代理化身玩家與創作者持續試玩產品、監控錯誤與幀率，一旦首頁或元件出錯可在 30～45 秒內自動回滾。  </li><li class="indent-1"><strong>零 Wiki、零文件、零儀表板：用「完整原始脈絡程式碼庫」取代失真摘要</strong>：Spawn 把創立兩年來的所有會議紀錄、Slack 訊息、Discord 對話與郵件全塞進程式碼庫，不寫任何容易過時失真的 Wiki；每當代理需要回答問題，系統會將兩年歷史切片成約 700 個 Context Window 並行讀取原始資料並遞迴追問。  </li><li class="indent-1"><strong>AI 是「鋼鐵人戰衣」而非替代品，人類品味（Taste）決定天花板</strong>：在 Spawn 中，玩家與朋友能直接在 3D 世界裡透過代理 Savvi 即時改地形、加載具、做數據分析與發布模組（Mod），底層更重寫了支援數百人同時修改世界的 Git 引擎（<code>git.spawn.co</code>）；Jacob 強調「一鍵生成（one-shot）」只會產出垃圾（slop），同一套 AI 在不同創作者手中做出的遊戲天差地別，關鍵仍在人類品味與貼身迭代。  </li><li><strong>最值得看的時間點</strong>：<code>[03:00]</code>（Slack 代理艦隊實機展示與分工）、<code>[16:08]</code>（為何徹底廢除公司 Wiki 與儀表板，改用 700 個切片讀取原始資料）、<code>[20:07]</code>（進遊戲世界即時用語音／文字請代理生成山脈、湖泊與道路的現場示範）</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 讓 AI 代理直接推送到正式環境（Production）的底層邏輯（<code>[00:00]</code>）</h3>
+<ul><li><strong>本段重點</strong>：Jacob 分享為何公開撰文〈我如何打造全球最 AI 原生的公司〉，並反駁「AI 弄壞正式環境比人類更嚴重」的迷思——AI 24 小時在線且能秒速修復。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[00:00]</code> （開場精華）我不認為這套做法適合千人公司，因為我們的 AI 代理本身就完成了約 1,000 人的工作量。我們有大量 Claude 代理隨時在使用自家產品並主動回報 Bug；有次上線導致首頁載入異常，45 秒內就完成回滾。既然我們幾乎批准了每個改動，不如直接拿掉審批關卡讓代理自主迴圈。我相信不到 20 人（甚至更少人）就能打造出 IPO 級公司。 <code>[00:28]</code> 歡迎 Jacob（Spawn 創辦人）！你的公司只有約 10 名員工，單月就花約 300 萬美元在 Claude 上（年化約 3,200 萬美元），你最近寫的爆紅長文說「不在乎代理弄壞正式環境」，可以聊聊怎麼運作的嗎？ <code>[01:40]</code> 先澄清，我們當然在乎正式環境出錯，但許多團隊下意識覺得「AI 弄壞比人類弄壞更糟」。其實再頂尖的工程團隊，人類一樣天天弄壞正式環境；相比之下 AI 弄壞甚至沒那麼糟，因為它們 24/7 在線能立刻修復。從 Fable 5 到 5.1，模型的長期連貫性已經夠強，只要接好 Discord、產品遙測與權限，就能交給它們長期抽象目標（例如讓創作者與玩家開心、快速修 Bug）。</p></blockquote></div></details>
+<h3>2. 現場示範：認識 Spawn 在 Slack 裡的 AI 代理艦隊（<code>[03:00]</code>）</h3>
+<ul><li><strong>本段重點</strong>：展示 Slack 裡各司其職的常駐命名代理（Savvi、Mauvi、Ravi、Gavei、Alavi），以及「AI 代理自己當玩家抓 Bug」的主動式品質監控。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[03:00]</code> 我們在 Slack 裡擁有一整支常駐執行的命名代理艦隊（不是開不同視窗的 Claude Code），每個代理都有名字與頭像。最早幫創作者做遊戲的代理叫 Savvi，有趣的是後來的代理全照抄她的命名與頭像風格。除非我們主動 Tag 它們，否則它們像人類一樣專心做手上的深度工作，完成一段落才抬頭看 Slack。 <code>[04:05]</code> 它們各有專職：Mauvi 是負責協調其他代理的 PM；Ravi 負責開發 Savvi；Gavei 負責遊戲引擎效能與創作者功能；還有一位負責平台、系統與資安，以及負責社群營運與助理角色的 Alavi。 <code>[04:40]</code> Bug 來源分兩種：最慢的是等玩家在 Discord 回報；更主動的是我們派了大量 Claude 代理隨時在玩遊戲、做遊戲，搭配監控 Console 錯誤與幀率（frame time）退化，甚至連陪伴創作者的 Savvi 都會在創作者察覺前主動提報 Bug。 <code>[06:35]</code> 我們沒有刻意優化代理在 Slack 的回覆速度——就像你不該要求人類工程師秒回訊息，應該讓他們專心幹活。主代理全跑 Fable（高推理強度），子代理大量使用 Opus。</p></blockquote></div></details>
+<h3>3. 每小時自動上線與 45 秒回滾機制；如何衡量 Token ROI（<code>[07:59]</code>）</h3>
+<ul><li><strong>本段重點</strong>：說明 Staging 綠燈後每小時漸進式發布、30～45 秒單元件回滾的安全網；並拆解 Jacob 如何精算每一顆 Token 的 ROI，同時更警惕「花太少 Token 的機會成本」。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[07:59]</code> 上線流程是先推一小群人的 Staging 環境，只要 Staging 全綠，每小時就自動花 5 分鐘漸進推向正式環境，且任何單一元件都能在 30 秒內回滾。前幾天有次更新讓首頁無法載入，從發現到回滾恢復只花了 45 秒；就算人類沒看到，2 分鐘內 Claude 監控代理也會抓到並自動回滾。 <code>[09:21]</code> 談到如此龐大的 Token 成本是否永續：我們極度重視每一顆 Token 的投資報酬率（ROI），而且 Token 比人類工時更好追蹤——你沒辦法知道員工每一分鐘花在哪，但我們清楚知道每顆 Token 划不划算。另一方面，我更擔心「花太少 Token 的機會成本」：如果省著用，可能就錯失提早支援 iOS／Xbox 或誕生第一款超人類 AI 遊戲的先機。所以核心命題不是「怎麼省錢」，而是「我們能有效部署多少美元的 Token」。 <code>[11:10]</code> 我們 10 人團隊裡只有 5 位工程師，其餘是從平台轉全職的創作者、社群與營運人員。日常維運與每天進步 1～2% 的工作交給 Slack 代理艦隊；但若要推翻底層假設、追求 10 倍到 1,000 倍的架構突破，我們仍會用魔改版 Claude Code 搭配專職代理深挖。</p></blockquote></div></details>
+<h3>4. 如何逐步放權給 AI 代理與防範提示詞注入（<code>[12:30]</code>）</h3>
+<ul><li><strong>本段重點</strong>：回顧從「幫工程師起草 PR 等早上審核」到「完全移除人工審批」的信任建立過程，以及如何透過訊號信任分級與紅隊演練防範釣魚與惡意指令。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[12:30]</code> 最初用 Fable 5 重寫引擎時，團隊累到快撐不住，乾脆把代理接進 Discord 幫忙回覆創作者並起草 PR，等大家早上起床審核。兩週後我們發現幾乎每個 PR 都直接通過，反而是有次半夜某批硬體出 Bug，代理早就寫好修補程式，卻因為人類在睡覺沒人按批准，導致 Bug 多活了好幾個小時。從那天起我們拿掉人工關卡，接上完整遙測訊號，並隨著訊息量暴增把單一代理拆分成多個專職代理。 <code>[14:45]</code> 針對資安與提示詞注入（例如有人在 Discord 冒充我的頭像與名稱下令刪庫），我們會為所有輸入訊號標註信任等級並持續做紅隊演練（red team），結果發現頂級模型對釣魚攻擊的警覺度甚至高於多數人類團隊。關鍵在於絕不能省錢用廉價模型——我們只用最高推理強度（X-high / Max）的 Fable 與 Opus。</p></blockquote></div></details>
+<h3>5. 為什麼 Spawn 零 Wiki、零文件、零儀表板？與「千人產出」規模論（<code>[16:08]</code>）</h3>
+<ul><li><strong>本段重點</strong>：解釋「所有摘要本質上都是有損壓縮」，Spawn 改將兩年全量會議、Slack、Discord 與郵件納入程式碼庫，用 700 個 Context Window 切片並行讀取原始資料；並對比大廠每天 300 美元 Token 上限的窘境。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[16:08]</code> 我曾發文說公司內部完全沒有 Wiki、文件或儀表板，程式碼庫就是唯一真相來源（source of truth）。我們說的程式碼庫不只包含程式碼，還收錄了自 2024 年創辦第一通電話以來的所有會議、Slack、Discord 訊息與郵件。任何 Wiki 或摘要本質上都是「有損壓縮（lossy）」，永遠無法剛好保留你下一個問題需要的細節。因此當代理需要資訊時，我們直接把兩年原始歷史切片成約 700 個 Context Window 並行讀取並遞迴追問，準確度遠勝靜態文件。 <code>[18:32]</code> 至於這套模式能不能擴張到千人公司？答案是不能——因為代理本身就做了 1,000 人的工作量，我們根本不需要招 1,000 人，維持 10～15 人就足夠衝向 IPO。對已經有幾千人的大企業（如 FAANG）來說，很難做到「Token 極大化（token max）」——聽說蘋果給每位工程師每天 300 美元 Token 預算已經算很大方，但跟我們的用量相比差了一到兩個數量級，真正想火力全開的頂尖工程師待在大廠反而會想離職。</p></blockquote></div></details>
+<h3>6. 現場示範：在 Spawn 遊戲世界裡即時共創與底層技術（<code>[20:07]</code>）</h3>
+<ul><li><strong>本段重點</strong>：現場進 Spawn 世界請代理 Savvi 即時生成山脈、湖泊、樹木與道路，揭露為支援 250 人同時改寫同一個遊戲世界而重寫的類 Git 引擎（<code>git.spawn.co</code>），以及「現實 DJ」式邊玩邊改的新娛樂型態。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[20:07]</code> （螢幕實測）進入全新的 Spawn 世界後，代理 Savvi 就站在你身邊。按下 Tab 輸入「加一些山脈和湖泊」，無須重新整理或斷線重連，周圍地形與水面就會在多人連線狀態下即時長出來，玩家也能切換類似 Minecraft 創造模式的上帝視角，甚至從 3D 轉 2D 或做任何複雜系統（MMO、Roguelike 等）。 <code>[22:25]</code> 背後最大的工程難題在於重新設計遊戲引擎：舉例來說，如果玩家正站在平地上，Savvi 突然在腳下升起一座山，傳統引擎會讓玩家掉進空心的地底無限墜落；我們必須把每個系統都改造成支援「玩家在場時熱更新」。更驚人的是，我們支援多達 250 人同時在同一個世界裡各自呼叫自己的 Savvi 修改程式碼，為此我們重寫了底層版本控制系統 <code>git.spawn.co</code>（對外提供代理熟悉的 Git API，但底層徹底重構以防止千人併發不同步）。 <code>[24:50]</code> 現在「做遊戲」跟「玩遊戲」的界線正在消失，很多創作者甚至像「現實 DJ（reality DJ）」一樣，一邊讓玩家在場內遊玩、一邊即時重塑世界與規則。創作者還能讓 Savvi 在遊戲內建置數值平衡工具、過場動畫編輯器、數據分析儀表板與 A/B 測試，甚至一鍵打包發布到 Spawn Mod 商店分享給別人。</p></blockquote></div></details>
+<h3>7. 放棄 2,500 萬美元股權創業，以及人類品味（Taste）為何比以往更重要（<code>[29:50]</code>）</h3>
+<ul><li><strong>本段重點</strong>：Jacob 分享離開 Robinhood、放棄約 2,500 萬美元未歸屬股權只為做熱愛的事；並指出「一鍵生成」敗壞了 AI 名聲，真正的好遊戲仍仰賴人類品味與貼身迭代。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[29:50]</code> Peter 問為什麼不去做輕鬆好賺的 B2B SaaS？Jacob 笑說那樣他會非常難過。上一家新創被 Robinhood 收購後，為了追隨熱愛的事，他放棄了未來一年約 2,000～2,500 萬美元的股權離職創辦 Spawn。 <code>[31:29]</code> 談到許多遊戲開發者討厭 AI，Jacob 認為是因為太多產品過度主打「一鍵生成（one-shot）」，產出大量廉價垃圾（slop）。但在 Spawn 上，大家用完全相同的 AI，最差跟最好的遊戲卻有天壤之別——這證明人類作為設計師與藝術家的「品味（taste）」比以往任何時候都更值錢。AI 是「鋼鐵人戰衣（Iron Man suit）」而非取代者。未來 Spawn 上的遊戲生態會像早期 YouTube 演變至今一樣，出現各種極度小眾卻精準擊中特定族群的創意作品，這是動輒開發十年的 3A 大作永遠無法涵蓋的藍海。最後 Jacob 補充，Spawn 免費提供 Opus 與 Savvi 給所有創作者使用，平台只在玩家付費支持創作者時才涉及交易。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>產品與連結</strong>：Spawn（<a href="https://www.spawn.co/）、\<code>git.spawn.co\</code>（支援多人即時併發的類" target="_blank" rel="noopener noreferrer">https://www.spawn.co/）、\<code>git.spawn.co\</code>（支援多人即時併發的類</a> Git 遊戲世界版本控制）  </li><li><strong>關鍵概念</strong>：AI-Pilled Company、Zero-Wiki Codebase（700 Context Windows 切片並行讀取）、Token Maxing（Token 極大化與機會成本）、Reality DJ（即時共創遊戲體驗）</li></ul></div></section>
+    <!-- DAY_NAV_START --><nav class="day-nav" aria-label="相鄰日期導覽"><a class="day-nav-card" href="./2026-12-07.html"><span class="dn-dir">← 上一天</span><span class="dn-date">2026-12-07 週一</span></a><a class="day-nav-card right" href="./2026-12-09.html"><span class="dn-dir">下一天 →</span><span class="dn-date">2026-12-09 週三</span></a></nav><!-- DAY_NAV_END -->
+  </main>
+
+  <button type="button" class="top-fab" id="top-fab" aria-label="回到頂端">↑</button>
+  <footer>本頁已設為 noindex, nofollow，僅供個人閱讀參考。</footer>
+
+  <script>
+  (function() {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeOrder = ['auto', 'light', 'dark'];
+    var themeIcons = { auto: '🌓', light: '☀️', dark: '🌙' };
+    function getTheme() {
+      try { return localStorage.getItem('yt_reader_theme') || 'auto'; } catch (e) { return 'auto'; }
+    }
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = themeIcons[mode] || '🌓';
+      themeBtn.title = '主題：' + (mode === 'auto' ? '自動' : (mode === 'light' ? '暖紙淺色' : '暖炭深色'));
+      try { localStorage.setItem('yt_reader_theme', mode); } catch (e) {}
+    }
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', function() {
+      var cur = getTheme();
+      var next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+      applyTheme(next);
+    });
+
+    var sizes = [15, 16.5, 18, 20];
+    function getSize() {
+      try {
+        var v = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+        return isNaN(v) ? 16.5 : v;
+      } catch (e) { return 16.5; }
+    }
+    function nearestIdx(v) {
+      var best = 0;
+      for (var i = 1; i < sizes.length; i++) {
+        if (Math.abs(sizes[i] - v) < Math.abs(sizes[best] - v)) best = i;
+      }
+      return best;
+    }
+    function setSize(v) {
+      document.documentElement.style.setProperty('--reader-size', v + 'px');
+      try { localStorage.setItem('yt_reader_font', String(v)); } catch (e) {}
+    }
+    document.getElementById('font-dec').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.max(0, idx - 1)]);
+    });
+    document.getElementById('font-inc').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.min(sizes.length - 1, idx + 1)]);
+    });
+
+    var tsBtn = document.getElementById('ts-toggle-all');
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('details.transcript-box'));
+    function syncTsLabel() {
+      if (!boxes.length) { tsBtn.classList.add('hidden'); return; }
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      tsBtn.textContent = anyOpen ? '收合逐字稿' : '展開逐字稿';
+    }
+    syncTsLabel();
+    boxes.forEach(function(b) { b.addEventListener('toggle', syncTsLabel); });
+    tsBtn.addEventListener('click', function() {
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      boxes.forEach(function(b) { b.open = !anyOpen; });
+      syncTsLabel();
+    });
+
+    var fab = document.getElementById('top-fab');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    fab.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+  </script>
+</body>
+</html>

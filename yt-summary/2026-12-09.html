@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YT 摘要 2026-12-09">
+  <title>2026-12-09 週三｜YT-Summary 每日摘要</title>
+  <script>(function(){
+  try {
+    var t = localStorage.getItem('yt_reader_theme') || 'auto';
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var fs = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+    if (fs >= 14 && fs <= 22) document.documentElement.style.setProperty('--reader-size', fs + 'px');
+  } catch (e) {}
+})();</script>
+  <style>
+
+    :root {
+      color-scheme: light dark;
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DD;
+      --text: #29231E;
+      --text-2: #4A4037;
+      --muted: #7A6E63;
+      --border: #E3D9C8;
+      --accent: #9A4D2A;
+      --accent-soft: #F4E6DC;
+      --quote-bg: #F4EFE5;
+      --topbar-bg: rgba(247, 243, 235, 0.92);
+      --shadow: 0 2px 12px rgba(41, 35, 30, 0.06);
+      --radius: 16px;
+      --reader-size: 16.5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181512;
+        --surface: #221E1A;
+        --surface-2: #2D2722;
+        --text: #ECE4D8;
+        --text-2: #CFC4B4;
+        --muted: #9E9182;
+        --border: #3A322B;
+        --accent: #E08B5E;
+        --accent-soft: #35261D;
+        --quote-bg: #26211D;
+        --topbar-bg: rgba(24, 21, 18, 0.92);
+        --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181512;
+      --surface: #221E1A;
+      --surface-2: #2D2722;
+      --text: #ECE4D8;
+      --text-2: #CFC4B4;
+      --muted: #9E9182;
+      --border: #3A322B;
+      --accent: #E08B5E;
+      --accent-soft: #35261D;
+      --quote-bg: #26211D;
+      --topbar-bg: rgba(24, 21, 18, 0.92);
+      --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn, .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover, .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .nav-btn, .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-inner { padding: 9px 10px; gap: 6px; }
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 14px 14px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+
+    .hero {
+      margin: 4px 0 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero-cockpit {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 6px; }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc-item:hover { border-color: var(--accent); text-decoration: none; }
+    .toc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toc-title { font-size: 14px; font-weight: 700; line-height: 1.38; color: var(--text); }
+    .toc-meta { font-size: 12px; color: var(--muted); }
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .overview-card h1 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+    .overview-card ul { margin: 0; padding-left: 20px; }
+    .overview-card li { margin-bottom: 4px; }
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      font-size: var(--reader-size);
+    }
+    @media (max-width: 520px) {
+      .episode-card { padding: 16px 14px; }
+    }
+    .ep-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ep-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .ep-pill.ch { background: var(--accent-soft); color: var(--accent); }
+    .ep-pill.watch { border: 1px solid var(--border); }
+    .ep-yt-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ep-yt-link:hover { background: var(--accent-soft); text-decoration: none; }
+    .ep-heading {
+      font-size: 1.32em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", -apple-system, serif;
+    }
+    .ep-content h2 {
+      font-size: 1.12em;
+      margin: 1.35em 0 0.55em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ep-content h3 {
+      font-size: 1.02em;
+      margin: 1.15em 0 0.45em;
+      color: var(--text);
+    }
+    .ep-content h4 {
+      font-size: 0.96em;
+      margin: 0.95em 0 0.35em;
+      color: var(--text-2);
+    }
+    .ep-content p {
+      margin: 0 0 0.85em;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .ep-content ul, .ep-content ol {
+      margin: 0 0 0.9em;
+      padding-left: 22px;
+      color: var(--text-2);
+    }
+    .ep-content li { margin-bottom: 0.4em; overflow-wrap: break-word; }
+    .ep-content li.indent-1 { margin-left: 18px; list-style-type: circle; }
+    .ep-content li.indent-2 { margin-left: 34px; list-style-type: square; }
+    .ep-content hr {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.25em 0;
+    }
+    .ep-content blockquote {
+      margin: 0.55em 0 0.95em;
+      padding: 12px 14px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--text-2);
+    }
+    .ep-content blockquote p:last-child { margin-bottom: 0; }
+    .ep-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+    }
+    .ep-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      line-height: 1.55;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 1em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; min-width: 380px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .transcript-box {
+      margin: 0.55em 0 1.1em;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .transcript-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .transcript-summary::-webkit-details-marker { display: none; }
+    .ts-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .transcript-body {
+      padding: 12px 14px;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .transcript-body blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 8px;
+    }
+    .transcript-body > *:last-child { margin-bottom: 0; }
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .day-nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .day-nav-card.right { text-align: right; }
+    .day-nav-card.disabled { opacity: 0.5; pointer-events: none; }
+    .dn-dir { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dn-date { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .top-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 35;
+    }
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-btn" href="./">← 列表</a>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="font-dec" aria-label="縮小字級">A-</button>
+        <button type="button" class="tool-btn" id="font-inc" aria-label="放大字級">A+</button>
+        <button type="button" class="tool-btn" id="ts-toggle-all">收合逐字稿</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="切換深淺色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">📺 1 集頻道摘要</span>
+        <a class="hero-cockpit" href="../">← 投資決策座艙</a>
+      </div>
+      <h1>2026-12-09（週三）</h1>
+      <div class="hero-sub">涵蓋頻道：a16z</div>
+    </section>
+
+    <div class="toc-card"><div class="toc-label">本日集數快跳（共 1 集）</div><div class="toc-list"><a class="toc-item" href="#ep-1"><span class="toc-num">01</span><span class="toc-main"><span class="toc-title">Why AI Could Launch a New Generation of Movie Studios | Jeffrey Katzenberg</span><span class="toc-meta">a16z · 23:37 · 🟡 挑重點</span></span></a></div></div>
+    
+    <section class="episode-card" id="ep-1"><div class="ep-meta-bar"><span class="ep-pill ch">a16z</span><span class="ep-pill">23:37</span><span class="ep-pill watch">🟡 挑重點</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=ly7cXmnB1-Y" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Why AI Could Launch a New Generation of Movie Studios | Jeffrey Katzenberg</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：a16z  </li><li><strong>講者／來賓</strong>：Jeffrey Katzenberg（WndrCo 共同創辦人、前迪士尼影業主席暨夢工廠共同創辦人）、a16z 主持人  </li><li><strong>影片長度</strong>：23:37 ｜ <strong>發布日期</strong>：2026-12-08  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=ly7cXmnB1-Y" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=ly7cXmnB1-Y</a>  </li><li><strong>電腦觀看建議</strong>：🟡 <strong>挑重點段落看即可</strong>（整段僅 23 分鐘且節奏明快，特別推薦看 <code>[09:07]</code> 親述《玩具總動員》差點胎死腹中的秘辛與 <code>[18:16]</code> AI 讓動畫產量暴增五倍的商業帳）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：好萊塢傳奇製片人 Jeffrey Katzenberg 將當今 AI 動畫浪潮類比於 1980 年代末他第一次看到皮克斯《頑皮跳跳燈》的震撼——AI 不是要「一鍵取代人類拍電影」，而是把動畫片門檻從 2 億美元大幅拉低，催生新一代電影工作室並讓動畫產業就業與產量成倍擴張。  </li><li><strong>關鍵觀點</strong>：  </li><li class="indent-1"><strong>矽谷「不會說故事」搞砸了開場，混淆了「產出」與「創意」</strong>：Katzenberg 直言 Sam Altman、Dario Amodei 等 AI 領袖極為聰明卻是「糟糕的說書人（miserable storytellers）」，看到 Sora、Veo 3 等模型能用提示詞生成 5 秒短片就喊出「一鍵生成整部電影」，把整個創意圈嚇成敵人，忽略了「推理／製造（creating）」與「真正創作（creativity）」的天壤之別。  </li><li class="indent-1"><strong>舊巨頭文化裡長不出下一個皮克斯，必須在「新開墾地」創業</strong>：他首度公開當年力保《玩具總動員》的幕後——連華特迪士尼的姪子 Roy Disney 都極力反對電腦動畫、企圖封殺，全靠 Michael Eisner 拍板放行才得以誕生；正因大廠包袱太重，新一代 AI 電影工作室勢必由從零開始的新團隊創立。  </li><li class="indent-1"><strong>不是搶飯碗，而是把每年 5 部動畫片擴張到 25 部——但前提是尊重授權與分潤</strong>：現在拍一部皮克斯／夢工廠等級動畫需耗資 1.5 億至 2.5 億美元、建置產線更要 5 億美元；AI 工具大幅降本後，將重演《獅子王》到《玩具總動員》十年後「手繪歸零、但動畫從業人數反增 10 倍」的歷史。不過他強調必須落實「同意（consent）、署名（credit）與報酬（compensation）」，否則無人擁有智財權的環境終將摧毀資本主義創作根基。  </li><li><strong>最值得看的時間點</strong>：<code>[09:07]</code>（首度細說當年《玩具總動員》如何在 Roy Disney 反對下驚險過關）、<code>[18:16]</code>（從 5 部變 25 部動畫片的經濟學與動畫就業反增 10 倍的歷史對照）</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 開場與「AI 版《頑皮跳跳燈》時刻」（<code>[00:00]</code>）</h3>
+<ul><li><strong>本段重點</strong>：Katzenberg 回憶日前發表長文〈世界正在改變：為創意而生的 AI〉引發熱議的契機——一段 AI 生成的動畫場景，讓他重溫 1980 年代末初見皮克斯短片《頑皮跳跳燈》（Luxo Jr.）的震撼。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[00:00]</code> （開場精華）開發中的點子有 80% 永遠見不到天日，從想法變成電影是一條極其曲折的路。整個關於 AI 與創意的敘事已經徹底脫軌了。今天要拍一部皮克斯、夢工廠或迪士尼動畫片需要 1.5 億到 2.5 億美元，但這件事很快就要改變。華特迪士尼本人首先就是一位科技專家，這始終在公司 DNA 裡。 <code>[00:56]</code> 歡迎 Jeffrey！你日前在 X 發表了一篇關於 AI 與創意的長文引爆討論，你在文中提到看到一段 AI 生成的動畫場景，讓你重溫當年第一次看到皮克斯《頑皮跳跳燈》（Luxo Jr.）的激動，能帶我們回到那個瞬間嗎？ <code>[01:40]</code> 對我來說這完全是一種「既視感（déjà vu）」。1980 年代末我看到皮克斯那支短片時，畫面美得令人屏息——竟然能賦予檯燈這種無生命物體如此充沛的情感。當時迪士尼動畫正迎來文藝復興，《小美人魚》剛上映、《美女與野獸》即將推出，我們早已把皮克斯當成北加州的技術合作夥伴（合作開發 CAPS 系統並使用 RenderMan），沒想到他們突然端出這樣一部藝術傑作。</p></blockquote></div></details>
+<h3>2. 試圖向賈伯斯買下皮克斯，與迪士尼內部的強烈抵制（<code>[03:21]</code>）</h3>
+<ul><li><strong>本段重點</strong>：回顧他先挖角 John Lasseter 遭拒、轉而找正處低谷的 Steve Jobs 想買下皮克斯也碰壁，最後簽下三部電影合約，卻在迪士尼內部遭遇長達七十年手繪傳統的激烈反彈。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[03:21]</code> 我先去找曾任迪士尼動畫師的 John Lasseter，想請他回鍋，但他先前受夠了迪士尼的官僚層級，選擇與 Ed Catmull、Steve Jobs 一起創業而婉拒了我。於是我直接找上當時正處於事業低谷的 Steve Jobs，想把皮克斯買下來（他當初從 George Lucas 手上只花了約 1,000～1,200 萬美元買下）。但 Steve 拒絕了，他說「我相信這群人，也相信他們正在做的事」。於是我們改簽了三部電影的合作協議。 <code>[04:50]</code> 最有意思的是迪士尼內部的抗拒——出於完全可以理解的情感因素，公司擁有長達 70 年由華特迪士尼開創的手繪工藝傳統，內部許多人根本看不見電腦動畫的機會，甚至不願尊重它的獨特性與創意，連「跟皮克斯合作」都阻力重重。</p></blockquote></div></details>
+<h3>3. 矽谷「糟糕的說書人」如何搞砸 AI 敘事（<code>[05:42]</code>）</h3>
+<ul><li><strong>本段重點</strong>：解析為何今日動畫與創意圈如此反彈 AI——矽谷領袖雖聰明卻極不擅長說故事，天真地從「5 秒提示詞短片」跳到「一鍵生成電影」，混淆了「製造」與「創意」。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[05:42]</code> 主持人問：今天許多動畫與影視工作室對 AI 工具同樣極度抗拒，從當年電腦繪圖（CGI）時代有哪些經驗可以借鏡？ <code>[06:08]</code> 這正是我寫那篇長文的原因：整個敘事徹底走偏了。這不是出於惡意，而是出於天真。如果我要給整個 AI 產業一個批評，那就是他們是「糟糕的說書人（miserable storytellers）」。Sam（Altman）、Dario（Amodei）這些人都極度聰明、口才出眾，但他們對創意圈傳遞的訊息卻完全失控、令人恐懼。 <code>[07:05]</code> Sora、DeepMind、Veo 3、Nano Banana 這些模型能透過幾句提示詞變出有趣迷人的畫面，確實展現了驚人的巧思，但他們立刻跳到結論說：「既然能用提示詞生出 5 秒鐘，那就能用提示詞生出一部電影！」我完全不認同。這顯示他們並不理解創作流程，也搞混了「推理／產出（creating）」和「真正的創意（creativity）」。這兩個詞聽起來很像，其實天差地遠。</p></blockquote></div></details>
+<h3>4. 《玩具總動員》不為人知的過關秘辛：大廠文化長不出皮克斯（<code>[09:07]</code>）</h3>
+<ul><li><strong>本段重點</strong>：首度詳述當年華特迪士尼姪子 Roy Disney 兩度試圖封殺《玩具總動員》，全靠 Michael Eisner 力挺放行才讓史上首部電腦動畫長片誕生；並斷言傳統大廠文化不可能從內部孵出新一代 AI 工作室。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[09:07]</code> 我分享一段連文章裡都沒寫的秘辛。好萊塢有 80% 投入開發的點子永遠拍不出來，當初大家看我跟皮克斯開發《玩具總動員》，覺得這案子脆弱又波折不斷，多半只是敷衍配合。 <code>[10:10]</code> 當時華特迪士尼的姪子 Roy Disney 名義上是動畫部門負責人，我和 Michael Eisner 進公司時得同時向他匯報。等我們做出故事捲軸（story reel）、簽下 Tom Hanks 和 Tim Allen 配音，眼看真的要開拍了，Roy 跑來跟我說：「我不想讓你拍這部電影。」等預算出來——只要 2,100 萬美元，遠低於《阿拉丁》與《獅子王》的兩三倍成本——我準備正式亮綠燈，Roy 再次強硬攔阻：「我們不會拍這部片。」 <code>[12:45]</code> 我客氣回他「讓我睡一覺再想」（其實心裡想的是「門都沒有」），轉身就衝去 Michael Eisner 辦公室放映故事捲軸與動畫測試。我跟 Michael 共事 18 年半，商業上常有分歧，但在創意上極度合拍。雖然大家知道我們後來鬧翻、我平時寧可踩他也不想誇他，但平心而論，他看完後直接對我說：「去拍吧，Roy 那邊我來扛！」這就是《玩具總動員》能問世的唯一原因。 <code>[13:55]</code> 即使到了今天，面對 Josh D'Amaro 或 David Ellison 這樣極具遠見的巨頭執行長，你也不可能在現有傳統大廠內部從頭創辦一家皮克斯——文化上根本行不通。這必須由一群在全新空地上、每天擁抱新工具的團隊來開創。重點不是「AI 自己拍電影」，而是「AI 工具幫助藝術家拍電影」。</p></blockquote></div></details>
+<h3>5. 從類比到數位再到 AI：為何未來每年將有 25 部動畫片？（<code>[14:52]</code>）</h3>
+<ul><li><strong>本段重點</strong>：回顧史匹柏從《大白鯊》塑膠模型到《侏羅紀公園》數位特效的典範轉移；點出今日動畫片 1.5～2.5 億美元的天價門檻將被 AI 打破，重演《玩具總動員》後「動畫就業人數暴增 10 倍」的歷史。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[14:52]</code> 我其實非常樂觀，我寫那篇長文不只是為了發聲，更是因為我打算親自重回戰場、協助引領這場新文藝復興（長文談的是 Why，接下來會有具體的 What）。 <code>[16:15]</code> 我入行時還是類比（analog）時代：史匹柏拍《大白鯊》時是用馬達船拖著一隻巨大塑膠鯊魚當特效；到了 1990 年代初數位時代來臨，他拍出了《侏羅紀公園》。數位化不只改變拍攝手法，更重塑了傳播載體，催生了 YouTube 與 TikTok。現在 AI 將從最頂層到底層全面重演這場變革。 <code>[18:16]</code> 今天想拍一部皮克斯、夢工廠或迪士尼水準的動畫長片，成本高達 1.5 億至 2.5 億美元，而且你還得同時養一條多部電影的產線，沒有 5 億美元根本進不了場，全宇宙不到五家公司玩得起。這件事很快就要徹底改變：未來不會再是一年只有 5 部動畫片，而會變成 25 部！回看 1994 年《獅子王》與 1995 年《玩具總動員》，十年後傳統手繪長片雖然歸零，但動畫產業的從業人數卻暴增了 10 倍。AI 的目的不是讓人失業或把作品變廉價，而是把畫布放大、讓更多人有能力說更多元的故事。</p></blockquote></div></details>
+<h3>6. 彌合矽谷與好萊塢鴻溝：用作品證明，並守住「同意、署名、報酬」（<code>[19:58]</code>）</h3>
+<ul><li><strong>本段重點</strong>：呼籲北加州科技業與南加州好萊塢認清彼此缺一不可；唯有實際用正確方式做出好作品，並落實創作者的同意、署名與報酬機制，才能化解對立並維繫資本主義的智財基石。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[19:58]</code> 談到如何彌合矽谷（北方）與好萊塢（南方）的文化鴻溝：雙方都必須認清「沒有對方，自己都無法成功」。矽谷先前試圖與創意圈溝通時，傷害早已造成，在好萊塢眼中已被貼上「匈奴王阿提拉」的入侵者標籤；另一方面，好萊塢如今的恐懼、憤怒與封閉也讓我驚訝——畢竟華特迪士尼本人首先就是一位科技專家，Disney Imagineering 的使命正是用最前沿科技說故事。 <code>[22:07]</code> 化解對立唯一的方法是「做給大家看（show, not tell）」。我光在台上講一整天沒人在乎，但如果我們用正確的方式真正做出一部傑出作品，同時嚴肅面對挪用（appropriation）、同意（consent）、署名（credit）與報酬（compensation）問題，一切就會改觀。如果一個世界裡，你的點子一說出口就不再屬於你、任何人都能隨意拿走（例如某些未經授權的影片模型如 Seedance），我無法想像資本主義文化要如何存續——當沒人擁有任何東西時，整個體系就會崩解，那條路終將失敗，而我正打算親自投入去修正這件事。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>提及文章與機構</strong>：Jeffrey Katzenberg 長文《The World is Changing: AI For Creativity》（X 平台）、WndrCo（Katzenberg 創辦之投資控股公司）  </li><li><strong>提及影史與工具</strong>：皮克斯短片《頑皮跳跳燈》（Luxo Jr.）、CAPS 電腦動畫系統、RenderMan、Sora、Google DeepMind Veo 3、Nano Banana、Seedance</li></ul></div></section>
+    <!-- DAY_NAV_START --><nav class="day-nav" aria-label="相鄰日期導覽"><a class="day-nav-card" href="./2026-12-08.html"><span class="dn-dir">← 上一天</span><span class="dn-date">2026-12-08 週二</span></a><a class="day-nav-card right" href="./2026-12-10.html"><span class="dn-dir">下一天 →</span><span class="dn-date">2026-12-10 週四</span></a></nav><!-- DAY_NAV_END -->
+  </main>
+
+  <button type="button" class="top-fab" id="top-fab" aria-label="回到頂端">↑</button>
+  <footer>本頁已設為 noindex, nofollow，僅供個人閱讀參考。</footer>
+
+  <script>
+  (function() {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeOrder = ['auto', 'light', 'dark'];
+    var themeIcons = { auto: '🌓', light: '☀️', dark: '🌙' };
+    function getTheme() {
+      try { return localStorage.getItem('yt_reader_theme') || 'auto'; } catch (e) { return 'auto'; }
+    }
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = themeIcons[mode] || '🌓';
+      themeBtn.title = '主題：' + (mode === 'auto' ? '自動' : (mode === 'light' ? '暖紙淺色' : '暖炭深色'));
+      try { localStorage.setItem('yt_reader_theme', mode); } catch (e) {}
+    }
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', function() {
+      var cur = getTheme();
+      var next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+      applyTheme(next);
+    });
+
+    var sizes = [15, 16.5, 18, 20];
+    function getSize() {
+      try {
+        var v = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+        return isNaN(v) ? 16.5 : v;
+      } catch (e) { return 16.5; }
+    }
+    function nearestIdx(v) {
+      var best = 0;
+      for (var i = 1; i < sizes.length; i++) {
+        if (Math.abs(sizes[i] - v) < Math.abs(sizes[best] - v)) best = i;
+      }
+      return best;
+    }
+    function setSize(v) {
+      document.documentElement.style.setProperty('--reader-size', v + 'px');
+      try { localStorage.setItem('yt_reader_font', String(v)); } catch (e) {}
+    }
+    document.getElementById('font-dec').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.max(0, idx - 1)]);
+    });
+    document.getElementById('font-inc').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.min(sizes.length - 1, idx + 1)]);
+    });
+
+    var tsBtn = document.getElementById('ts-toggle-all');
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('details.transcript-box'));
+    function syncTsLabel() {
+      if (!boxes.length) { tsBtn.classList.add('hidden'); return; }
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      tsBtn.textContent = anyOpen ? '收合逐字稿' : '展開逐字稿';
+    }
+    syncTsLabel();
+    boxes.forEach(function(b) { b.addEventListener('toggle', syncTsLabel); });
+    tsBtn.addEventListener('click', function() {
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      boxes.forEach(function(b) { b.open = !anyOpen; });
+      syncTsLabel();
+    });
+
+    var fab = document.getElementById('top-fab');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    fab.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+  </script>
+</body>
+</html>

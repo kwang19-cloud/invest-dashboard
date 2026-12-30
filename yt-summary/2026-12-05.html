@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YT 摘要 2026-12-05">
+  <title>2026-12-05 週六｜YT-Summary 每日摘要</title>
+  <script>(function(){
+  try {
+    var t = localStorage.getItem('yt_reader_theme') || 'auto';
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var fs = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+    if (fs >= 14 && fs <= 22) document.documentElement.style.setProperty('--reader-size', fs + 'px');
+  } catch (e) {}
+})();</script>
+  <style>
+
+    :root {
+      color-scheme: light dark;
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DD;
+      --text: #29231E;
+      --text-2: #4A4037;
+      --muted: #7A6E63;
+      --border: #E3D9C8;
+      --accent: #9A4D2A;
+      --accent-soft: #F4E6DC;
+      --quote-bg: #F4EFE5;
+      --topbar-bg: rgba(247, 243, 235, 0.92);
+      --shadow: 0 2px 12px rgba(41, 35, 30, 0.06);
+      --radius: 16px;
+      --reader-size: 16.5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181512;
+        --surface: #221E1A;
+        --surface-2: #2D2722;
+        --text: #ECE4D8;
+        --text-2: #CFC4B4;
+        --muted: #9E9182;
+        --border: #3A322B;
+        --accent: #E08B5E;
+        --accent-soft: #35261D;
+        --quote-bg: #26211D;
+        --topbar-bg: rgba(24, 21, 18, 0.92);
+        --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181512;
+      --surface: #221E1A;
+      --surface-2: #2D2722;
+      --text: #ECE4D8;
+      --text-2: #CFC4B4;
+      --muted: #9E9182;
+      --border: #3A322B;
+      --accent: #E08B5E;
+      --accent-soft: #35261D;
+      --quote-bg: #26211D;
+      --topbar-bg: rgba(24, 21, 18, 0.92);
+      --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn, .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover, .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .nav-btn, .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-inner { padding: 9px 10px; gap: 6px; }
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 14px 14px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+
+    .hero {
+      margin: 4px 0 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero-cockpit {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 6px; }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc-item:hover { border-color: var(--accent); text-decoration: none; }
+    .toc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toc-title { font-size: 14px; font-weight: 700; line-height: 1.38; color: var(--text); }
+    .toc-meta { font-size: 12px; color: var(--muted); }
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .overview-card h1 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+    .overview-card ul { margin: 0; padding-left: 20px; }
+    .overview-card li { margin-bottom: 4px; }
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      font-size: var(--reader-size);
+    }
+    @media (max-width: 520px) {
+      .episode-card { padding: 16px 14px; }
+    }
+    .ep-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ep-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .ep-pill.ch { background: var(--accent-soft); color: var(--accent); }
+    .ep-pill.watch { border: 1px solid var(--border); }
+    .ep-yt-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ep-yt-link:hover { background: var(--accent-soft); text-decoration: none; }
+    .ep-heading {
+      font-size: 1.32em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", -apple-system, serif;
+    }
+    .ep-content h2 {
+      font-size: 1.12em;
+      margin: 1.35em 0 0.55em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ep-content h3 {
+      font-size: 1.02em;
+      margin: 1.15em 0 0.45em;
+      color: var(--text);
+    }
+    .ep-content h4 {
+      font-size: 0.96em;
+      margin: 0.95em 0 0.35em;
+      color: var(--text-2);
+    }
+    .ep-content p {
+      margin: 0 0 0.85em;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .ep-content ul, .ep-content ol {
+      margin: 0 0 0.9em;
+      padding-left: 22px;
+      color: var(--text-2);
+    }
+    .ep-content li { margin-bottom: 0.4em; overflow-wrap: break-word; }
+    .ep-content li.indent-1 { margin-left: 18px; list-style-type: circle; }
+    .ep-content li.indent-2 { margin-left: 34px; list-style-type: square; }
+    .ep-content hr {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.25em 0;
+    }
+    .ep-content blockquote {
+      margin: 0.55em 0 0.95em;
+      padding: 12px 14px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--text-2);
+    }
+    .ep-content blockquote p:last-child { margin-bottom: 0; }
+    .ep-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+    }
+    .ep-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      line-height: 1.55;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 1em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; min-width: 380px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .transcript-box {
+      margin: 0.55em 0 1.1em;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .transcript-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .transcript-summary::-webkit-details-marker { display: none; }
+    .ts-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .transcript-body {
+      padding: 12px 14px;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .transcript-body blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 8px;
+    }
+    .transcript-body > *:last-child { margin-bottom: 0; }
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .day-nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .day-nav-card.right { text-align: right; }
+    .day-nav-card.disabled { opacity: 0.5; pointer-events: none; }
+    .dn-dir { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dn-date { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .top-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 35;
+    }
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-btn" href="./">← 列表</a>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="font-dec" aria-label="縮小字級">A-</button>
+        <button type="button" class="tool-btn" id="font-inc" aria-label="放大字級">A+</button>
+        <button type="button" class="tool-btn" id="ts-toggle-all">收合逐字稿</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="切換深淺色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">📺 4 集頻道摘要</span>
+        <a class="hero-cockpit" href="../">← 投資決策座艙</a>
+      </div>
+      <h1>2026-12-05（週六）</h1>
+      <div class="hero-sub">涵蓋頻道：a16z、The Compound、The Verge、All-In Podcast</div>
+    </section>
+
+    <div class="toc-card"><div class="toc-label">本日集數快跳（共 4 集）</div><div class="toc-list"><a class="toc-item" href="#ep-1"><span class="toc-num">01</span><span class="toc-main"><span class="toc-title">How Covenant Plans to Mass-Produce Long-Range Missiles</span><span class="toc-meta">a16z · 43:24 · 🟡 挑重點</span></span></a><a class="toc-item" href="#ep-2"><span class="toc-num">02</span><span class="toc-main"><span class="toc-title">Trading in a Time of Science Fiction | TCAF 271</span><span class="toc-meta">The Compound · 1:30:46 · 🟢 推薦開電腦看完整…</span></span></a><a class="toc-item" href="#ep-3"><span class="toc-num">03</span><span class="toc-main"><span class="toc-title">Jensen Huang&#x27;s testimony does not compute | The Vergecast</span><span class="toc-meta">The Verge · 1:45:22 · 🟡 挑重點</span></span></a><a class="toc-item" href="#ep-4"><span class="toc-num">04</span><span class="toc-main"><span class="toc-title">Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett&#x27;s Legacy</span><span class="toc-meta">All-In Podcast · 1:26:40 · 🟢 推薦開電腦看完整…</span></span></a></div></div>
+    
+    <section class="episode-card" id="ep-1"><div class="ep-meta-bar"><span class="ep-pill ch">a16z</span><span class="ep-pill">43:24</span><span class="ep-pill watch">🟡 挑重點</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=vbLFDuAKZE0" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 How Covenant Plans to Mass-Produce Long-Range Missiles</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：a16z  </li><li><strong>講者／來賓</strong>：Abby Denburg（Covenant 總裁暨成長長）、Elena Burger（a16z）、Will Bitsky（a16z American Dynamism 投資人）  </li><li><strong>影片長度</strong>：43:24 ｜ <strong>發布日期</strong>：2026-12-04  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=vbLFDuAKZE0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=vbLFDuAKZE0</a>  </li><li><strong>電腦觀看建議</strong>：🟡 <strong>挑重點段落看即可</strong>（訪談完整剖析國防新創如何以「可量產設計」顛覆傳統軍工巨頭，適合跳看供應鏈與摩洛哥 14 天試射實戰段）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：現代大國衝突需要「數以千計」的低成本長程精準打擊飛彈，Covenant 打造的 Anthem 從第一天就以年產數萬枚為設計前提，讓「產能本身」成為真正的戰略嚇阻力。  </li><li><strong>關鍵觀點</strong>：  </li><li class="indent-1"><strong>填補小型無人機與昂貴巡弋飛彈之間的戰略缺口</strong>：烏俄戰爭帶動了短程、低酬載的戰術無人機（如美軍 Replicator 計畫），但面對數百上千個加固目標仍需高酬載、長射程的戰略武器；傳統軍工巨頭的系統只設計為年產數十枚且造價過高，Anthem 則把「高能力、低單價、可量產」三者結合。  </li><li class="indent-1"><strong>創投資本讓新創能「先扛風險先量產」</strong>：與傳統軍工巨頭等政府撥款才研發不同，Covenant 透過 a16z 等創投資金提前備料與建廠，並已在美國德州達拉斯、德國萊比錫（11 萬平方英尺、規劃年產 5,000 枚）與以色列布局多地產線，避免單一洲際供應鏈斷點。  </li><li class="indent-1"><strong>嚇阻力在於「部署在手」而非「紙上訂單」</strong>：Covenant 僅花 11 個月又 1 天就完成全尺寸首飛、累積逾 200 次試飛，並曾在 14 天內包機將飛彈運至摩洛哥完成實彈試射（受邀 5 家廠商中唯一到場並成功者），憑藉「簽約後數月內交貨」的速度贏得丹麥與多個北約（NATO）國家訂單。  </li><li><strong>最值得看的時間點</strong>：<code>[12:00]</code>（14 天緊急包機赴摩洛哥試射的實戰故事）與 <code>[22:38]</code>（如何破解軍工供應鏈「先有訂單還是先有產能」的雞生蛋難題）</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. Covenant 簡介與「深層精準打擊」缺口（<code>[00:00]</code>）</h3>
+<ul><li><strong>本段重點</strong>：介紹 Covenant 旗艦產品 Anthem 的核心定位——結合長射程、高酬載、低成本與地面發射，補齊美軍與盟邦軍火庫最大的戰略缺口。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[00:00]</code> （開場精華）北約（NATO）今夏宣布了 500 億美元的深層精準打擊（deep precision strike）需求，現在的問題早已不是「需不需要」，而是「誰能最快交付」。產能本身就是一種戰爭武器。現有系統無法大規模部署，也並非針對飽和打擊目標而設計；我們必須讓對手覺得戰爭無勝算，唯一方法就是採購並能部署、發射數以千計的彈藥。這不是回應新聞頭條或單純的彈藥庫存危機，而是建立面向未來衝突的工業基礎。 <code>[01:00]</code> 歡迎來到 a16z Podcast。今天我們邀請到 Covenant 的總裁暨成長長 Abby Denburg，以及 a16z American Dynamism 團隊投資人 Will Bitsky。Abby，請先介紹一下 Covenant 與 Anthem 要解決的核心問題。 <code>[01:25]</code> Covenant 是一家專注於「可負擔、可規模化武器」的國防科技公司，旗艦產品 Anthem 是一款深層精準打擊系統，將有意義的射程、酬載，與能大規模部署的價格和生產模式結合在一起。我認為深層精準打擊是當今盟軍軍火庫最大的缺口。雖然現在大家天天談長程彈藥與庫存，但 2024 年 Covenant 創立時，這還不是主流話題，不過只要留心戰場趨勢就能看出它的迫切性。 <code>[02:19]</code> 為什麼射程、酬載、低成本與地面發射這四個特質的組合如此關鍵？ <code>[02:30]</code> 談到射程，很多人會想到印太地區的「距離暴政」（tyranny of distance），但無論在中東還是歐洲，長距離都是必須克服的挑戰。然而大家常忽略的是「酬載」（payload），也就是彈頭裡究竟裝了多少爆炸威力。對手擁有成百上千個加固目標，如果只攜帶 50 或 100 公斤酬載，根本無法摧毀目標。因此「長射程＋高酬載」才是決定勝負的關鍵配方。傳統系統雖具備這項能力，卻無法以不拖垮國防預算的價格採購數千枚，也無法年產數千枚。Anthem 正是要把當代衝突所需的能力、規模與價格結合起來。</p></blockquote></div></details>
+<h3>2. 小型無人機補不上的缺口與戰術 vs. 戰略思維（<code>[04:26]</code>）</h3>
+<ul><li><strong>本段重點</strong>：區分烏俄戰場興起的短程戰術無人機（如 Replicator 計畫）與戰略級深層打擊武器的差異，強調「可信嚇阻」必須靠大量庫存讓對手無法承受長期消耗。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[04:26]</code> 我們看到小型無人機徹底改變了戰爭形態，但 Anthem 似乎填補了一個過去無人能補的獨特缺口？ <code>[04:40]</code> 烏俄衝突催生了大量短程戰術系統，美國也推出 Replicator 計畫主打「可負擔的規模化」（affordable mass），但那主要集中在能力光譜的較低端。Anthem 就像是 Replicator 的下一階段，把「可負擔的規模化」帶進戰略級能力。這不僅是為了打贏戰爭，更是為了「阻止戰爭」。真正的嚇阻力來自讓對手算過帳後發現，這將是一場持續數週甚至數月、他們無法承受的衝突，因而根本不敢開戰。 <code>[06:25]</code> 對於不熟悉軍事術語的聽眾，能不能說明「戰術（tactical）」與「戰略（strategic）」、以及所謂「決定勝負（war-winning / decisive）」的差別？ <code>[06:40]</code> 簡單來說，戰術、作戰（operational）、戰略是三個層級：戰術是眼前的交戰，戰略則是影響深遠、足以牽動政策決策的層級。當一個國家採購深層精準打擊系統時，對手會立刻做出反應，因為它能打擊高價值目標並直接改變對手的戰略盤算。過去傳統系統沒設計成量產數千枚，是因為當年沒預期需要消耗這麼多；但烏俄戰爭一打就是好幾年，維持長期衝突所需的「彈藥庫深度」（magazine depth）已完全不同以往。</p></blockquote></div></details>
+<h3>3. 為「年產數萬枚」而設計，以及新創 vs. 傳統軍工巨頭（<code>[08:50]</code>）</h3>
+<ul><li><strong>本段重點</strong>：從波音經驗對比新創優勢——設計第一天就納入「可量產性」（design for producibility），並善用創投資金在正式合約前先行承擔風險與量產。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[08:50]</code> 從製造角度來看，要做到年產數千枚飛彈，實際上必須做哪些事？ <code>[09:05]</code> 第一步就是在設計第一天就把「數千枚」放在心上，也就是「可量產設計」（design for producibility）。傳統系統當初是為年產數十枚設計的，無法按個開關就讓供應鏈變出數千枚，必須徹底簡化工程設計、縮減物料清單（BOM）零件種類（例如減少不同規格螺絲的數量）。我們設計 Anthem 的目標是全球年產數萬枚，代表每月生產數百枚、每天生產數十枚，每一個工程決策都必須同時兼顧高酬載長射程與高速量產。 <code>[10:24]</code> 妳與團隊成員曾在波音（Boeing）等大型傳統軍工巨頭（Defense Primes）任職，新創和巨頭最大的差異是什麼？ <code>[10:45]</code> 最大的差別在於「願意提前承擔風險、果斷說好」以及「節奏」。這背後很關鍵的一點是創投資本（VC）的角色。我們不必受限於公開市場股東的短期思維，可以在所有正式合約敲定前就先行投資產線與備料。真正的嚇阻力不是「你付了飛彈的錢」，而是「飛彈已經在士兵手中」。能在接單後幾週或幾個月內交貨，正是因為我們與 a16z 等投資人把產能視為嚇阻力的一部分。</p></blockquote></div></details>
+<h3>4. 14 天緊急赴摩洛哥試射與新創文化（<code>[12:00]</code>）</h3>
+<ul><li><strong>本段重點</strong>：分享美國陸軍部長臨時邀約 14 天內赴摩洛哥試射的熱血實戰，5 家受邀廠商只有 Covenant 敢去且一次成功；高階主管也親自下海進貨櫃組裝。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[12:00]</code> 舉個講速度的例子：去年夏天我們在加州參加軍方飛彈試射，花了整整一年準備，表現超乎所有指標。正準備打包回家時，我接到一通電話：「陸軍部長想問，你們能不能在 14 天內去摩洛哥進行飛彈試射？」我打給 CEO 與 CTO 說「我有個瘋狂的點子，你們最好坐下來聽」，結果我們真的打包飛去摩洛哥，並在 14 天內完成試射。當時共有 5 家公司受邀，只有 1 家到場，也只有 1 家成功，那就是我們。我們落地後只有 2 天準備時間，這證明了 Anthem 的高度成熟與可重複性，也成為贏得陸軍客戶信任的轉捩點。 <code>[14:00]</code> 當時我們甚至臨時包了一架貨機，把人跟大型非標準尺寸的硬體塞進貨機機腹飛往摩洛哥 Tan-Tan，也多虧摩洛哥武裝部隊、美國駐拉巴特大使館與美軍非洲陸軍全力協助，才讓這場像電影一樣的任務成功。 <code>[15:15]</code> 妳身為業務開發與成長負責人，聽說還曾捲起袖子鑽進貨櫃一起組裝飛彈？ <code>[15:25]</code> 確實有過一兩次。這也是新創和十萬人巨頭的差別：在巨頭裡大家各司其職、待在自己的跑道；在新創裡是「一體作戰」，沒有任何事太大或太小，連共同創辦人都親自跟供應商談判、動手組裝飛彈，這種以身作則的文化感染了整個團隊。</p></blockquote></div></details>
+<h3>5. 提前預見大國衝突趨勢與「數量本身就是品質」（<code>[16:22]</code>）</h3>
+<ul><li><strong>本段重點</strong>：回顧 2024 年在四軸無人機與見證者無人機（Shahed）霸屏時，Covenant 逆勢鎖定重型長程飛彈；並反駁「高低搭配」中的「低端」標籤，強調 Anthem 是「低價位的高端能力」。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[16:22]</code> 在伊朗衝突與飛彈短缺登上《華爾街日報》頭條前，Covenant 早在 2024 年就看準方向，你們怎麼做到的？ <code>[16:45]</code> 共同創辦人兼 CEO Michael 做了大量訪談研究，尋找盟軍軍火庫最大且共通的缺口。很多新創擠在同一個過熱的角落（例如四軸無人機與 Shahed 類無人機），但他問的是：有沒有原本只有軍工巨頭能做的大戰略難題，我們也能用更低價格、大規模解決？他找到志同道合的 CTO，11 個月又 1 天後全尺寸系統就首飛成功。 <code>[18:35]</code> 現在根本不用說服客戶「這很重要」，競爭焦點是「誰交付最快」。丹麥決定採購 Anthem 滿足其深層精準打擊需求時，一再強調最關鍵的差異化就是「部署時間」（time to field）——我們能在簽約後數月內交貨，因為嚇阻是現在就需要，不是五年後。 <code>[19:31]</code> 過去 20 年美國打的是反恐與反叛亂戰爭，現在重返大國衝突（great power conflict），面對旗鼓相當的對手，武器必須在強烈電磁干擾與完全拒止環境（denied environments）中精準尋標。 <code>[21:13]</code> Cavoli 將軍曾說「數量本身就是一種品質」（quantity has a quality all its own），大家也常談「高低搭配」（high-low mix）。但我不太喜歡把 Anthem 歸類為「低端」，它是「以親民價格提供高端戰力」，這樣國防預算才負擔得起長達數月的持續作戰。</p></blockquote></div></details>
+<h3>6. 全球量產布局與破解供應鏈「雞生蛋」難題（<code>[22:38]</code>）</h3>
+<ul><li><strong>本段重點</strong>：詳述美國德州、德國萊比錫與以色列三地產線布局，如何透過模組化設計與提前投資克服引擎等瓶頸，避免單一供應商壟斷 IP。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[22:38]</code> 妳曾提到德州達拉斯要從年產 1,000 枚擴到 5,000 枚，擴產最難的地方在哪裡？ <code>[22:55]</code> 最難的是供應鏈必須跟我們一起成長。在德州年產 1,000 枚 Anthem，需要的不是 1,000 顆引擎，而是接近 2,000 顆，必須讓供應商有機會學習、試錯再成長。我們鎖定不妥協品質、願意壓低成本且動作夠快的夥伴並投資他們。除了德州，我們在德國萊比錫還有一座 11 萬平方英尺、規劃年產 5,000 枚的工廠，在以色列也有一座較小廠房。跨洲布局能避免單一大陸成為單點故障，也能讓歐洲擁有「歐洲主權供應鏈」、美國擁有「美國製造供應鏈」。 <code>[25:29]</code> 供應商要看到訂單才願意買機台擴產，但你們又要先有產能才能接單，怎麼破解這個雞生蛋問題？ <code>[26:05]</code> 答案還是「提前承擔風險」。就算手上還沒有涵蓋所有產能的合約，但我深信「只要造出來，他們就會買」。現成的彈藥擺在架上一定會被搶走。這正是創投資金進入國防領域的價值——過去長年都是美國納稅人為早期研發與高風險買單，且很多專案無疾而終；現在應該由產業界自己承擔風險，把經過驗證、即戰力的系統端到政府面前。 <code>[27:55]</code> 在垂直整合與外包的取捨上，核心考量是韌性：絕不讓任何單一供應商獨占關鍵零組件的 IP（這正是傳統軍工常延誤的原因）。Anthem 採用高度模組化設計，能快速導入各國新供應商，需要爆量時能拉升，需要放緩時也能調整。</p></blockquote></div></details>
+<h3>7. 贏得國家級訂單、拒絕「需求膨脹」與 2027 展望（<code>[29:50]</code>）</h3>
+<ul><li><strong>本段重點</strong>：如何說服丹麥等國買單、與前線終端使用者對齊以防範政府採購「鍍金（gold-plating）」、聚焦單一產品做深，以及 2027 年交付、軍演與海基版（Maritime）進度與 C 輪募資用途。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[29:50]</code> 身為一家新創，說服丹麥整個國家買單是什麼體驗？ <code>[30:10]</code> 賣大家迫切需要的東西其實沒那麼難。北約 12 國共同喊出 500 億美元深層精準打擊需求，我們用超過 200 次試飛證明原型機可靠，接下來只要準時甚至提前交貨給丹麥，整個北約都會打電話來。 <code>[31:45]</code> 最好的巡弋飛彈是「永遠用不到」的飛彈，所以我們從一開始就設計讓它能在架上存放 10 年仍隨時可發射。面對客戶想不斷加功能的「需求膨脹」（scope creep）或政府愛「鍍金」（gold-plate）追求過度精緻的習慣，我們必須透明告知每項改動對價格與時程的衝擊，並確保前線士兵（end users）參與討論，因為他們最清楚戰場真正需要什麼。 <code>[34:19]</code> 至於這類武器該叫無人機、單向效應器（one-way effector）還是低成本巡弋飛彈，名詞根本不重要，重點是它能達成的作戰效果。Covenant 目前全心專注在 Anthem 這一款產品，追求深度而非廣度——新創已經證明自己做得出來，現在客戶要看的是「能不能大規模交付」。 <code>[36:24]</code> 展望 2027 年：我們目前已與多個北約盟國簽約，希望明年此時翻倍甚至三倍；第一季將展開首批交付與操作訓練課程，並投入大型軍事演習。除了陸基發射，我們也在開發「海基版（maritime configuration）」，讓印太地區的海軍也能擁有同樣的可負擔規模化戰力。 <code>[38:50]</code> （個人背景）我大學畢業後在美國國務院任職，跟隨後來出任北約副秘書長的 Rose Gottemoeller 參與軍控與軍售談判，深刻體會軍事同盟與外交的緊密關聯；之後進入波音做到無人機（UAS）業務副總裁，最後被 Michael 的願景吸引加入 Covenant。 <code>[41:08]</code> 隨著這集節目上線，a16z American Dynamism 團隊也正式宣布投資 Covenant 的 C 輪融資。這筆資金將全數投入擴產與供應鏈建設——目標 2027 年全球三座工廠各年產 1,000 枚，並在 2028 年達成德國 5,000 枚、美國德州 5,000 枚的量產規模。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>公司與產品</strong>：Covenant（國防科技新創）、Anthem（長程深層精準打擊系統，含陸基與開發中的海基版）  </li><li><strong>關鍵詞與計畫</strong>：a16z American Dynamism、美軍 Replicator 計畫、NATO 500 億美元深層精準打擊需求、Design for Producibility（可量產設計）、Magazine Depth（彈藥庫深度）</li></ul>
+<hr></div></section>
+<section class="episode-card" id="ep-2"><div class="ep-meta-bar"><span class="ep-pill ch">The Compound</span><span class="ep-pill">1:30:46</span><span class="ep-pill watch">🟢 推薦開電腦看完整…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=cy3dtWREBnE" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Trading in a Time of Science Fiction | TCAF 271</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：The Compound  </li><li><strong>講者／來賓</strong>：Downtown Josh Brown、Michael Batnick（主持人）；Shannon Saccocia（Neuberger Berman 財富管理投資長 CIO）、Owen Lamont（Acadian Asset Management 資深副總裁暨投資組合經理）  </li><li><strong>影片長度</strong>：1:30:46 ｜ <strong>發布日期</strong>：2026-12-04  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=cy3dtWREBnE" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=cy3dtWREBnE</a>  </li><li><strong>電腦觀看建議</strong>：🟢 <strong>推薦開電腦看完整版</strong>（集結巴菲特辭世追思、AI 四週年市場劇烈分化、S\&amp;P 493 多頭論點、AI 破解加密貨幣風險與黃仁勳國會聽證會，含多張關鍵圖表值得對照）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：在巴菲特以 96 歲高齡辭世、ChatGPT 滿四週年之際，投資界正處於「科幻小說般的時代」——AI 加速顛覆產業並造成個股極端分化，投資人必須在擁抱 AI 受益者、分散風險與警惕「超級明星 CEO 治理風險」間取得平衡。  </li><li><strong>關鍵觀點</strong>：  </li><li class="indent-1"><strong>巴菲特的真正遺產與「市場最後防線」的消失</strong>：Owen Lamont 指出巴菲特早在學術界 40 年前就直覺掌握了品質（Quality）、價值（Value）與低波動（Low-Vol）因子；Josh Brown 則點出少有人提的功績——2020 年疫情時巴菲特忍痛出清五大航空股，正是為了讓美國政府能無政治阻力地紓困航空業。如今巴菲特離去，市場已無具備同等公信力的民間「最後穩定器」，未來危機只能靠聯準會（Fed）。  </li><li class="indent-1"><strong>AI 四週年：不是沒泡沫，而是「記憶體與半導體局部泡沫已修正」，下一步看 S\&amp;P 493</strong>：Business Insider 一週內再裁 25% 記者，顯示 Google AI 模式切斷搜尋流量的衝擊是「一夜之間」而非五年漸進；與此同時，股市呈現宛如 1999-2000 年般的極端分化（Dispersion），多頭新主軸轉向「非科技七巨頭的 S\&amp;P 493」透過導入 AI、自動化與實體工業回流提升獲利。  </li><li class="indent-1"><strong>AI 破解加密衝擊比特幣，以及黃仁勳聽證會背後的「超級明星 CEO」時代</strong>：傳統銀行遭駭有中央機構與 FDIC 兜底，但比特幣一旦私鑰被破解就「歸零且無人能救」；針對黃仁勳國會作證，來賓普遍認為他對晶片流向的辯護缺乏說服力，並警示市場已從傳統董事會治理滑向「創辦人模式（Founder Mode）與個人崇拜」的危險斜坡。  </li><li><strong>最值得看的時間點</strong>：<code>[16:34]</code>（巴菲特追思與 2020 航空股幕後解讀）、<code>[43:32]</code>（ChatGPT 四週年與 AI 顛覆下的投資策略）、<code>[1:12:20]</code>（黃仁勳國會作證與超級明星 CEO 治理反思）</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 開場閒聊：「愚蠢資金（Dumb Money）」與巴菲特的量化因子（<code>[00:00]</code>）</h3>
+<ul><li><strong>本段重點</strong>：Owen Lamont 談他早年研究散戶「愚蠢資金」的論文、韓國散戶流向指標，以及從量化視角看巴菲特如何在 1970 年代就領先學界運用「品質＋價值＋低波動」因子。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[00:00]</code> （Cold Open）Josh 問 Owen：「愚蠢資金（Dumb Money）」這詞是你發明的嗎？Owen 笑說不是我發明的，但我寫過一篇同名學術論文，研究網路泡沫時期共同基金流向，發現散戶買超往往是未來三年績效的反向指標。如今這股資金轉進了 ETF，而現在最好追蹤的樣本反而是韓國散戶，因為韓國監管機構每兩天就會公布散戶買賣美股數據。 <code>[02:30]</code> 眾人討論近年散戶信仰「逢低買進（Buy the Dip）」其實表現亮眼。Shannon 指出，許多中間派投資人只是定期買進低成本 ETF，承認自己沒有超額優勢（edge），這其實並不算愚蠢資金。Michael 引用巴菲特 1993 年致股東信名言：「當愚蠢資金認清自身侷限並改買指數基金時，它就不再愚蠢。」 <code>[06:30]</code> 談到本週巴菲特以 96 歲高齡辭世，Owen 從量化角度評價：巴菲特最天才的地方，是在學術界正式提出前整整 40 年，就在腦中直覺實踐了「品質（Quality）、價值（Value）、低波動／安全（Low-Vol）」因子並善用浮存金槓桿。AQR 的研究甚至證明，「機器人版巴菲特」幾乎就能複製他的績效。波克夏（Berkshire Hathaway）上一次年度收黑竟已是 2015 年。</p></blockquote></div></details>
+<h3>2. 來賓介紹與「量子／AI 解密恐慌」對比特幣的衝擊（<code>[11:29]</code>）</h3>
+<ul><li><strong>本段重點</strong>：介紹來賓 Shannon Saccocia 與 Owen Lamont，並切入本週震撼市場的「AI／量子破解加密」警報，解釋為何比特幣比傳統銀行更脆弱。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[11:29]</code> 歡迎收聽《The Compound and Friends》第 271 集。今天兩位重量級來賓都來自波士頓：Neuberger Berman 財富管理投資長 Shannon Saccocia，以及 Acadian Asset Management 資深副總裁、前普林斯頓／芝加哥／耶魯／哈佛教授 Owen Lamont。 <code>[13:40]</code> 這一週彷彿過了好幾個月：先是黃仁勳國會聽證會、接著史上最偉大投資人辭世、週末又爆出所有數位資產與加密系統可能面臨破解風險。Michael 問：如果駭客真能破解加密，為什麼市場最恐慌的是加密貨幣而不是傳統銀行？ <code>[14:20]</code> Owen 指出，加密貨幣的全部存在前提就是「不可駭入、去中心化」；Shannon 補充，傳統金融機構有中央管理團隊，一有漏洞就能立刻找 CrowdStrike 或 Palo Alto Networks 搶修，而且銀行被盜還有機構與 FDIC 賠你錢，但比特幣私鑰一旦被破解就是永遠消失，無人能救，第一個破解者砸盤就會讓市場歸零。</p></blockquote></div></details>
+<h3>3. 追思巴菲特：史上最圓滿人生與 2020 賣航空股的隱形犧牲（<code>[16:34]</code>）</h3>
+<ul><li><strong>本段重點</strong>：Josh 朗讀悼念巴菲特專欄，稱其為史上最接近「普世認同」的億萬富翁；並提出獨到觀點——2020 年他忍痛清倉航空股，其實是為了讓政府能順利出手紓困、保住航空業就業。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[16:34]</code> Josh 朗讀他在 CNBC Pro 的悼文：巴菲特與查理蒙格深刻塑造了我對市場、風險與心性的理解。巴菲特活出了人類史上最圓滿、執行最徹底的人生：11 歲立志致富，34 歲掌控波克夏，80 多年來做著最愛的工作、成為全球最偉大慈善家、教會數千萬人致富，離世時公司股價仍在歷史高點，並計畫捐出 99% 財富。 <code>[20:15]</code> Shannon 認為巴菲特最了不起的是「永不停止學習」——許多主動經理人敗在固執己見，而原本排斥科技的巴菲特卻深入研究並成為蘋果（Apple）最大股東，賺進史上最豐厚回報。Owen 則最敬佩他的「平實溝通能力」，不藏私、不賣弄菁英姿態，用人人懂的語言分享一切。 <code>[23:00]</code> Josh 分享一個沒人提過的功績：2008 年金融海嘯他救了高盛（Goldman Sachs）與美國銀行（Bank of America），有人酸他趁機發國難財；到了 2020 年新冠疫情，他是美國五大上市航空公司最大股東，若沒有政府紓困這些公司必倒，但「政府拿納稅人的錢救世界首富持股的公司」在政治上根本不可能過關。於是巴菲特選擇認賠清倉所有航空股，親手掃除政治障礙，才讓航空業順利拿到紓困。 <code>[26:00]</code> Michael 補充巴菲特的誠信：1957 年成立合夥基金後前十年年化毛報酬高達 30%（淨 26%），1967 年他坦承機會變少而主動解散基金、退還資金；1965 年波克夏每股帳面價值僅 19 美元，如今已達 53.6 萬美元。數據顯示，就算波克夏股價今天暴跌 99%，自 1965 年以來的累計報酬依然跟得上 S\&amp;P 500。</p></blockquote></div></details>
+<h3>4. 誰能成為下一個「市場最後防線」？與 Saylor-Buffett 比率（<code>[31:06]</code>）</h3>
+<ul><li><strong>本段重點</strong>：探討巴菲特之後已無任何民間人物具備同等資金與公信力在崩盤時安撫市場；並檢視波克夏的「忍受回撤能力」、全美前十大雇主地位與「Saylor-Buffett 比率」（MicroStrategy vs. 波克夏）。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[31:06]</code> Josh 問：未來再發生金融危機，誰還能像 1907 年的 J.P. Morgan 或 2009 年的巴菲特一樣，發一篇〈買進美國〉就穩住人心？Shannon 指出，如今龐大資金分散在流動性低的私募市場或風險受限的主權基金與大型機構；Owen 直言「答案是沒有人，只剩聯準會（Fed）」，因為避險基金（如 Citadel、Jane Street）缺乏公眾信任感。 <code>[35:25]</code> 檢視波克夏歷年最大回撤圖表，Shannon 強調這展現了「高品質企業」穿越週期的力量。波克夏在全美僱用 31 萬名員工（全美第十大雇主），去年繳納了全美 5% 的企業所得稅（約 260 億美元）。 <code>[38:30]</code> 接著看 Owen 製作的「Saylor-Buffett 比率」（Strategy／原 MicroStrategy 股價除以波克夏股價），它宛如市場狂熱與恐懼指標：1999 年科技泡沫與 2021 年比特幣狂潮時飆高，如今巴菲特辭世之際比特幣卻正向 5 萬美元回落。Shannon 也提到，財富管理客戶繼承的股票中，波克夏是「最捨不得賣的第一名」。</p></blockquote></div></details>
+<h3>5. ChatGPT 滿四週年：AI 壓縮歷史、個股極端分化與「非 AI 股」（<code>[43:32]</code>）</h3>
+<ul><li><strong>本段重點</strong>：以美銀圖表回顧 AI 四年走完鐵路與網際網路數十年的週期；Business Insider 裁員顯示顛覆在一夕之間；投資人面臨 2000 年以來最劇烈的市場分化（Dispersion）。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[43:32]</code> ChatGPT 在本週（11 月 30 日）滿四週年。Shannon 引用美銀（Bank of America）圖表指出，AI 在短短四年內走完從「新奇玩具 → 基礎建設 → 追求投資報酬率（ROI）」的週期，彷彿把鐵路與網際網路幾十年的歷史快轉演完。但正因技術變化太快（例如記憶體股短時間內暴漲暴跌），押注未來 6 個月誰是硬體贏家幾乎不可能，投資人更應尋找「導入 AI 後獲利起飛的受益企業」。 <code>[48:46]</code> Josh 指出 AI 顛覆不是五年漸進，而是一夜歸零：Business Insider 本週再裁 25% 記者，原因很直接——Google 搜尋不再導流，改由 AI 直接給答案，過去靠海量文章賺廣告費的商業模式瞬間終結。Owen 稱之為「百視達效應（Blockbuster Effect）」。 <code>[50:50]</code> Owen 坦言，我們正活在科幻小說的時代，AI 已徹底改變量化團隊的工作方式，但股市出現驚人的「分化（Dispersion）」——蘋果漲 15%、微軟跌 15% 可能發生在同一天，宛如 1999-2000 年。 <code>[52:41]</code> 大家都在問「什麼股票跟 AI 無關？」Josh 舉例 Live Nation、Walmart、Costco、McDonald's、ExxonMobil、IMAX 等實體消費與體驗股；反觀 Salesforce 儘管交出史上最高營收、利潤率與現金流，盤後照樣暴跌 12%，因為整個軟體股正被「AI 會殺死我們」的烏雲籠罩，處於「有罪推定」狀態。Shannon 建議，面對 2031 年獲利根本無法預測的環境，投資人只能縮短評估週期，或嚴選管理層具備轉型能力的標的。</p></blockquote></div></details>
+<h3>6. AI 泡沫破了嗎？S\&amp;P 493 多頭論點與超級 IPO 潮（<code>[1:00:16]</code>）</h3>
+<ul><li><strong>本段重點</strong>：討論半導體與記憶體局部泡沫是否已消化、Anthropic 上市後走勢，以及「S\&amp;P 493 靠 AI 與實體機器人迎來獲利驚喜」的多頭劇本。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[1:00:16]</code> Owen 說，我平常很保守、討厭加密貨幣等新玩意，但 AI 絕對是印刷術與輪子以來最偉大的發明。Josh 認為今年夏天半導體與記憶體其實已經歷了一次「局部泡沫修正（blowoff top）」，但 S\&amp;P 500 依然撐住，資金輪動到 Target、Home Depot，以及剛上市的 Anthropic（股價從一週前 74 美元漲至約 120 美元）。而且實體 AI 與機器人根本還沒大規模落地。 <code>[1:03:10]</code> Josh 提出多頭新主軸：就算半導體獲利放緩，只要 S\&amp;P 493（扣除七巨頭的其他成分股）未來 8 到 12 季因為導入 Claude、Amazon、Google 的 AI 工具而持續交出超預期獲利，多頭就能延續。Owen 提醒，歷史上顛覆性技術往往催生新公司而非只嘉惠舊巨頭；但如今 Anthropic、SpaceX、Databricks 等巨獸都在私募市場長到 5,000 億至 1 兆美元才 IPO，早期漲幅都留在創投手上。Shannon 則看好「併購（M\&amp;A）」與地緣政治帶動的國防、製造業回流，認為週期性與工業類股結合 AI 將帶來被市場低估的價值。</p></blockquote></div></details>
+<h3>7. Anthropic 暫停發布呼籲、資安股與黃仁勳國會聽證會（<code>[1:08:57]</code>）</h3>
+<ul><li><strong>本段重點</strong>：面對加密破解恐慌與 Dario Amodei／Sam Altman 呼籲暫停新模型六個月，Owen 建議回歸「分散配置」與「健康恐懼（如 Y2K）」；隨後深入評論黃仁勳在參議院的證詞表現。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[1:08:57]</code> 談到 Dario Amodei 呼籲暫停發布新模型六個月、Altman 附議、Cloudflare CEO 發文示警加密危機，Owen 表示：面對極端不確定性，金融學第一課就是「分散投資」。他把這波資安警報比喻為 Y2K——某種「健康的恐懼」，逼大家提前修補漏洞。Josh 則直言資安股（如 CrowdStrike）是未來五年最確定的長多族群，但 Owen 反問：「如果 Anthropic 自己跑來做資安呢？」 <code>[1:12:20]</code> 播放參議員 Elizabeth Warren 質詢黃仁勳的片段（逼問他兩個月前在彭博專訪聲稱「每一顆晶片都點過名、沒流向中國」是否說謊）。Josh 坦言「我喜歡黃仁勳、也是輝達股東，但他今天的證詞完全沒有說服力」。黃仁勳骨子裡相信全世界都該用輝達晶片，所以在出口管制上睜一隻眼閉一隻眼——新加坡不可能自己消化輝達 15% 年營收，馬來西亞的資料中心也顯然不是給馬來西亞本土 LLM 用的。</p></blockquote></div></details>
+<h3>8. 「創辦人模式（Founder Mode）」與超級明星 CEO 的治理隱憂（<code>[1:21:51]</code>）</h3>
+<ul><li><strong>本段重點</strong>：拉高視角探討從巴菲特、黃仁勳到馬斯克的時代變遷——雙重股權與超級明星 CEO 取代傳統董事會治理，在 AI 取代專家之際，「溝通力」反而成為領導者的終極護城河。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[1:21:51]</code> Owen 將話題拉遠：20 年前 CEO 是受無聊董事會約束的無聊經理人；如今從 Elon Musk、Anthropic 特殊股權結構到黃仁勳，市場進入「創辦人模式（Founder Mode）」與「超級明星 CEO」時代，公關甚至建議 CEO 上 Joe Rogan 節目當網紅。當年只有《紐約時報》有雙重股權，Google 與 Meta 之後變成常態。這在碰到天才（如早年亨利福特、馬斯克）時或許有利，但碰到非 Zuckerberg 卻擁有同樣特權的人（如 Snap 的 Evan Spiegel），就會造成長期股東價值毀滅。 <code>[1:26:20]</code> Shannon 警示，從公司治理滑向「個人崇拜（cult of personality）」是一條危險斜坡，不只發生在企業，也蔓延至政治與央行。Owen 妙語總結：在 AI 時代，數學英雄會被 Claude Code 取代，但「英雄 CEO」不會消失，而就像巴菲特一樣，最終決定誰能凝聚市場信心的，還是「溝通能力」。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>提及概念與指標</strong>：Dumb Money（Owen Lamont 論文）、Saylor-Buffett Ratio（Strategy vs. Berkshire Hathaway）、S\&amp;P 493、Blockbuster Effect（百視達效應）、Founder Mode（創辦人模式）  </li><li><strong>來賓專欄</strong>：Owen Lamont《Acadianomics》（Acadian Asset Management 官網／LinkedIn）</li></ul>
+<hr></div></section>
+<section class="episode-card" id="ep-3"><div class="ep-meta-bar"><span class="ep-pill ch">The Verge</span><span class="ep-pill">1:45:22</span><span class="ep-pill watch">🟡 挑重點</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=tbHjX_0jVLA" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Jensen Huang's testimony does not compute | The Vergecast</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：The Verge  </li><li><strong>講者／來賓</strong>：Nilay Patel（The Verge 總編輯）、David Pierce（The Verge 資深編輯）  </li><li><strong>影片長度</strong>：1:45:22 ｜ <strong>發布日期</strong>：2026-12-04  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=tbHjX_0jVLA" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=tbHjX_0jVLA</a>  </li><li><strong>電腦觀看建議</strong>：🟡 <strong>挑重點段落看即可</strong>（前半段深度拆解黃仁勳參議院聽證會的跨黨派砲火與法律後座力，中段還現場插播《金融時報》AI 加密危機獨家快訊，後半段為科技新聞快評）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：黃仁勳重返輝達（Nvidia）CEO 後首次公開出席參議院聽證會慘遭兩黨夾殺，證詞漏洞恐引爆股東訴訟與美國商務部長 Lutnick 的政治風暴；同時，八大科技巨頭罕見聯手警告「AI 提前威脅現代加密系統」，推動全網加速遷移至後量子密碼標準。  </li><li><strong>關鍵觀點</strong>：  </li><li class="indent-1"><strong>黃仁勳聽證會慘敗，兩黨罕見聯手且川普開始切割</strong>：不同於過往作秀式聽證會，本次兩黨參議員（包括 Elizabeth Warren 與親川普的 John Kennedy）做足功課，直指黃仁勳直屬下屬逾 60 人卻稱對 Megaspeed 晶片流向中國「不知情」自相矛盾；且他未向公司發言人坦承與 Alice Huang 的關係，恐構成對股東的重大不實陳述。聽證會後川普隨即對媒體改口「目前沒問題但情況可能改變」，商務部長 Howard Lutnick 更面臨傳喚。  </li><li class="indent-1"><strong>《金融時報》現場快訊：AI 加密警報並非空穴來風</strong>：Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 與 Oracle 罕見發表聯合聲明，呼籲加速轉向 NIST 後量子密碼標準。錄影途中《金融時報》披露，真正觸發美英政府警報的並非 Anthropic 公開的遠期論文，而是未公開的新發現；Google 資安副總裁證實已將遷移時程提前至 2029 年。  </li><li class="indent-1"><strong>開放網路走向終結與 AI 代理商業化實況</strong>：Google 內部外流文件顯示其正將搜尋轉型為「個人知識代理」，恐切斷網站流量並引爆「AI 殺死自身資料供應鏈」的惡性循環；Meta 推出 Muse Charm 硬體試圖搶奪 AI 介面入口，但黑五／網一期間透過 AI 代理完成的結帳金額僅約 2,000 萬美元（對比逾 400 億美元總額仍微乎其微）。  </li><li><strong>最值得看的時間點</strong>：<code>[11:36]</code>（Elizabeth Warren 與 John Kennedy 犀利拷問黃仁勳原音重現）、<code>[49:17]</code>（八大巨頭加密聯合聲明與 <code>[1:00:04]</code> 現場插播 FT 獨家快訊）</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 開場與黃仁勳國會聽證會總評：兩黨罕見動真格（<code>[00:00]</code>）</h3>
+<ul><li><strong>本段重點</strong>：簡短宣傳 CES 現場錄影與年度 Podcast 回顧後，直指黃仁勳在參議院銀行委員會表現極差，科技業 CEO 習慣在 X 平台被同溫層捧場，完全無法招架跨黨派實質拷問。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[00:00]</code> 歡迎收聽 The Vergecast，主持人 David Pierce 與 Nilay Patel。我們先預告 1 月 7 日在拉斯維加斯 CES 的 Brooklyn Bowl 免費現場活動，也感謝大家寄來 Spotify／Apple Podcast 年度回顧榜單。 <code>[02:59]</code> 進入本週最大新聞：黃仁勳（Jensen Huang）在重返輝達 CEO 後，今天（週四）首次在國會參議院銀行委員會公開作證。整體表現如何？Nilay 直言：「非常糟糕，他被徹底打爆了。」AI 科技業 CEO 們太習慣友善訪談與 X 平台上的同溫層吹捧，根本沒準備好面對這種等級的問責。 <code>[04:20]</code> 共和黨籍委員會主席 Tim Scott 開場就放話要終止相關出口；即將接任下屆主席的民主黨參議員 Elizabeth Warren 更是火力全開，抓著「黃仁勳有超過 60 位直屬下屬（甚至將增至 68 位），號稱事必躬親，卻對公司內部晶片流向一無所知」這點窮追猛打。 <code>[07:00]</code> David 指出，這場聽證會不同於過去國會對社群媒體 CEO 的作秀式質詢，兩黨參議員準備極為充分。會前媒體甚至踢爆，輝達試圖私下向參議員「預先索取問題清單」，結果惹怒議員直接外流給媒體。連代表海湖莊園選區的眾議院外交委員會主席 Brian Mast 都在閉門會議後直言：「我認為黃仁勳不該繼續當輝達 CEO。」</p></blockquote></div></details>
+<h3>2. Warren 追打「晶片去向」與「刻意視而不見」（<code>[11:36]</code>）</h3>
+<ul><li><strong>本段重點</strong>：播放 Warren 質詢原音，對比黃仁勳兩個月前在彭博專訪聲稱「每一顆 GPU 都點過名」與宣誓證詞的矛盾，點出輝達對 Megaspeed 大客戶為阿里巴巴一事「刻意視而不見（willful blindness）」。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[11:36]</code> 播放 Elizabeth Warren 質詢片段：她指出 Megaspeed 是輝達最大客戶之一，採購逾 46 億美元晶片，而黃仁勳兩個月前才在彭博（Bloomberg）專訪堅稱「已清點每一顆 GPU 部署、沒有走私證據」。Warren 在宣誓作證下逼問：「那是謊言嗎？」黃仁勳停頓良久後結巴回應：「我發表了真實的聲明（I made statements that were truthful）。」 <code>[14:15]</code> Nilay 評論，黃仁勳這題根本無解，他在聽證會上被迫改口稱「我們是賣晶片給組裝電腦的公司」，實質承認輝達根本不知道所有晶片去了哪裡。聽證會上反覆出現「刻意視而不見（willful blindness）」一詞——你知道 Megaspeed 最大客戶是阿里巴巴（被美方指與中國軍方有關），卻刻意不把兩件事連在一起。</p></blockquote></div></details>
+<h3>3. 外遇風波、發言人聲明與股東訴訟風險；John Kennedy 犀利補刀（<code>[18:14]</code>）</h3>
+<ul><li><strong>本段重點</strong>：拆解黃仁勳稱「沒跟公司發言人說我跟 Alice 發生性關係」這句災難性證詞背後的律師策略與股東訴訟風險，並播放親川普參議員 John Kennedy 的經典毒舌拷問。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[18:14]</code> 黃仁勳承認與 Megaspeed 高管 Alice Huang（無親屬關係）從 2024 年底至 2026 年初有往來，且未在美國政府安全許可表格中申報外國籍人士關係。當被問及為何輝達發言人 John Rizzo 最初對外宣稱兩人「只是正常業務往來」時，黃仁勳竟說出堪稱科技史最尷尬的一句話：「我沒有分享我跟 Alice 發生性關係的資訊（I did not share that I had sex with Alice）。」 <code>[20:35]</code> David 引述記者分析，他刻意用「sex」而非「relationship」，是想撇清親密關係以淡化「手機與筆電曾在飯店房間讓對方無監督接觸」的國安疑慮。但 Nilay 警告，隱瞞與佔公司潛在高達 20% 營收客戶高管的關係並誤導發言人與股東，這本身就足以引爆一連串股東集體訴訟，總統再怎麼挺也擋不住法院。 <code>[24:20]</code> 隨後播放川普鐵桿盟友、共和黨參議員 John Kennedy 的質詢片段：他先諷刺問黃仁勳「你相信貓王還活著嗎？你覺得晚上去太陽就能登陸嗎？」，再逼問「你讓 Alice 無監督接觸你的手機和電腦，現在才說要更小心，真是好個福爾摩斯（What was the first clue, Sherlock?）！你這麼聰明，怎麼可能沒起疑？」</p></blockquote></div></details>
+<h3>4. 出口管制辯論、商務部長 Lutnick 危機與川普火速切割（<code>[28:48]</code>）</h3>
+<ul><li><strong>本段重點</strong>：檢視「把晶片賣給中國綁定 CUDA」的論點漏洞、國會擬立法在 GPU 裝追蹤器，以及參議員揚言傳喚商務部長 Lutnick、川普接受《紐約時報》電話訪問開始留後路。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[28:48]</code> Nilay 指出，川普政府無法一邊高喊「與中國進行存亡級 AI 競賽」，一邊又在晶片出口上放水。聽證會上也有議員反駁黃仁勳「讓中國用 CUDA」的說法，指出這會像《Apple in China》一書描述的，反而幫中國建立起高階晶片製造與技術生態系。此外，報導揭露黃仁勳曾因提前簽下龐大晶圓代工採購承諾、擔心需求斷崖，才急於擴大出貨，這也與他口中「需求無限」的說法矛盾。 <code>[35:50]</code> Elizabeth Warren 推動法案要求在晶片內建追蹤器，兩位主持人認為在技術與合規上簡直是惡夢。更關鍵的政治後座力落在川普政府官員身上：共和黨參議員 Thom Tillis 強硬要求傳喚商務部長 Howard Lutnick（被財政部長 Scott Bessent 公開指責未將 Megaspeed 列入實體清單），副總統 JD Vance 致電輝達董事會施壓復職一事也勢必成為未來初選箭靶。 <code>[38:36]</code> 川普在聽證會期間雖於 Truth Social 發文力挺黃仁勳，但會後接受《紐約時報》記者 Maggie Haberman 電訪時語氣大變，改口稱「共和黨人想怎麼做讓自己安心都可以」，並對司法部長先前稱「沒事」的評估補上一句「那是目前沒問題，情況可能會改變」。</p></blockquote></div></details>
+<h3>5. 八大科技巨頭加密聯合聲明與《金融時報》現場獨家快訊（<code>[49:17]</code>）</h3>
+<ul><li><strong>本段重點</strong>：解讀 Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 與 Oracle 罕見聯名示警的背後涵義；錄音進行到 1 小時處，《金融時報》突發快訊證實這背後另有未公開的 AI 破解加密新發現。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[49:17]</code> 第二大焦點：過去 24 小時，加密危機恐慌捲土重來。Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 與 Oracle 八大巨頭發表聯合聲明，強烈支持美國政府指引，呼籲各界盡速遷移至 NIST 後量子密碼標準。Cloudflare CEO Matthew Prince 更在 X 發文疾呼：「別忽視、別低估，我們確實聽取了簡報，這非常嚴重，急需轉向後量子——或更精確說是『後 AI』標準。」 <code>[51:45]</code> David 原先懷疑這是否又是像 TikTok 閉門簡報那樣的政治渲染，但 Nilay 認為，能讓這八家掌控全球雲端、AI 與終端裝置的巨頭齊聲發出措辭平實卻堅定的聲明，代表他們是認真的——原本以為要等大型量子電腦問世才要煩惱的事，現在前沿 AI 模型靠現有硬體在進階數學上屢屢突破，已大幅壓縮了安全時間窗。 <code>[01:00:04]</code> （現場突發快訊）錄音正進行時，《金融時報》（FT）發布獨家報導：觸發美國政府加密警報的「並非」Anthropic 先前公開的遠期理論論文，而是更嚴重的未公開披露！雖然目前尚未破解主流的 RSA-2048，但英國國家網路安全中心（NCSC）技術長證實「這是一項全新且有效的發現」；Google 資安副總裁 Heather Adkins 也透露，Google 已將後量子密碼遷移期限提前至 2029 年。</p></blockquote></div></details>
+<h3>6. 快訊單元：FCC 爭議、Google 轉型 AI 代理、Meta Muse 與 Snap Specs（<code>[01:08:10]</code>）</h3>
+<ul><li><strong>本段重點</strong>：快速掃描四大科技新聞——FCC 主席 Brendan Carr 兩連敗卻批准 SpaceX 百萬顆太空資料中心衛星、Google 內部文件揭露搜尋轉型終結開放網路、Meta 推出 Muse Charm 硬體與黑五 AI 代理購物僅 2,000 萬美元、以及 2,200 美元 Snap Specs 差評如潮。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[01:08:10]</code> 進入招牌單元「Brendan Carr 是個笨蛋」：第一，參議員 Thom Tillis 封殺了 Carr 幕僚長出任 FCC 委員的提名；第二，迪士尼（ABC）因 Jimmy Kimmel 言論遭 FCC 威脅審查執照一案，獲聯邦法官裁定勝訴（認定 FCC 違反憲法第一修正案不得報復性執法）；第三，Carr 竟批准 SpaceX 部署「100 萬顆」太空資料中心衛星的計畫，遭天體物理學家 Adam Becker 痛批這將引發毀滅性的太空垃圾連鎖碰撞。 <code>[01:17:05]</code> Google 搜尋主管 Liz Reid 外流內部文件，證實 Google 正從傳統搜尋引擎全面轉型為「個人知識代理（personal knowledge agent）」。Nilay 直言開放網路正進入「圍牆花園」時代，正如微軟研究員所說，AI 是唯一會「殺死自己供應鏈（網路原創內容）」的產品，形成惡性循環；連 Substack 等電子報平台也面臨 AI 代理代讀信件而動搖成長引擎的威脅。 <code>[01:23:06]</code> Meta 本週推出硬體裝置 Muse Charm，高管 Andrew Bosworth 稱有了 Muse AI 代理當作業系統，所有硬體計畫都能重啟。接著看黑五／網一數據：《紐約時報》指出透過 Stripe Link 由 AI 代理下單的消費僅約 2,000 萬美元（對比總額逾 400 億美元僅是九牛一毛），其中約一半來自 Meta Muse。Nilay 也提及剛專訪 Zocdoc CEO Oliver Kharraz，對方雖高喊「歡迎 AI 代理」並稱代理預約每 12 天翻倍，但 Nilay 質疑一旦前端介面消失、平台退化為純資料庫，聚合商的護城河將大受考驗。 <code>[01:35:54]</code> 最後談定價 2,200 美元的 Snap Specs AR 眼鏡：Snap 刻意不寄評測機給 The Verge，結果還是遭全網負評洗版（光波導彩虹眩光、系統陽春、缺乏日常配戴理由）。The Verge 已自掏腰包在洛杉磯門市買了一副，即將帶來完整實測。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>提及事件與文件</strong>：參議院銀行委員會黃仁勳聽證會、NIST 後量子密碼標準、Financial Times 加密警報報導、Google 搜尋主管 Liz Reid 內部備忘錄  </li><li><strong>提及產品與書籍</strong>：Meta Muse Charm、Snap Specs（\$2,200）、Zocdoc「Welcome Agents」公開信、書籍《Apple in China》（Patrick McGee）</li></ul>
+<hr></div></section>
+<section class="episode-card" id="ep-4"><div class="ep-meta-bar"><span class="ep-pill ch">All-In Podcast</span><span class="ep-pill">1:26:40</span><span class="ep-pill watch">🟢 推薦開電腦看完整…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=JxMjFeuXS3w" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett's Legacy</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：All-In Podcast  </li><li><strong>講者／來賓</strong>：Jason Calacanis、Chamath Palihapitiya、David Sacks、David Friedberg（All-In Podcast Core 4 主持人）  </li><li><strong>影片長度</strong>：1:26:40 ｜ <strong>發布日期</strong>：2026-12-05  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=JxMjFeuXS3w" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=JxMjFeuXS3w</a>  </li><li><strong>電腦觀看建議</strong>：🟢 <strong>推薦開電腦看完整版</strong>（四位矽谷投資人對輝達信用市場警報、美中晶片政策轉向全面禁售，以及 AI 數學突破是否正在攻破 P=NP 與比特幣加密展開高密度激辯）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：巴菲特以 96 歲高齡辭世象徵傳統價值投資時代落幕；而黃仁勳復職雖暫時穩住美股、避免了一場「雷曼式週末」信用市場凍結，但債市利差擴大顯示供應鏈與資金正開始去單一風險，與此同時 AI 在頂尖數學難題的連環突破，正讓加密貨幣與現代密碼學面臨「不是會不會、而是何時被破解」的結構性考驗。  </li><li><strong>關鍵觀點</strong>：  </li><li class="indent-1"><strong>「中國間諜美人計」敘事瓦解，但對中晶片政策已實質走向「全面零出貨」</strong>：David Sacks 引述《華爾街日報》指出，情報機構向國會簡報稱「無證據顯示中國策劃黃仁勳外遇」，將最初「間諜」說法退守為「潛在資產」；但政治高度極化已殺死過去跨黨派允許出售降規晶片（如 H20／H200）的共識，加上中國也拒收 60 萬顆滯留香港的 H200 以扶植華為 Ascend（今年估產 150 萬顆），美中晶片已實質進入「高階、降規與遠端雲端存取全禁」時代。  </li><li class="indent-1"><strong>股市靠散戶歡呼，但聰明錢（信用市場）仍在亮紅燈</strong>：Chamath 披露，若川普與 JD Vance 上週末未出手介入讓黃仁勳復職，信用市場週一恐面臨授信抽銀根與連鎖違約的「雷曼式危機」；但即便復職，信用利差依然走高，顯示 Dell、SK Hynix、Samsung 與模型公司已啟動「去單一供應商風險」的備案，輝達回不到三週前「萬王之王」的絕對地位。  </li><li class="indent-1"><strong>AI 攻克世紀數學難題，密碼學與比特幣進入「何時被破」倒數</strong>：Friedberg 盤點近月 AI 連破 Navier-Stokes、3-SAT 次指數演算法、黎曼猜想（17.5 萬頁證明）與矩陣乘法（複雜度從 \$N^3\$ 降至 \$N^{2.25}\$），加上 Anthropic 發表針對後量子格基密碼的量子演算法論文，預示所有軟體未來都將轉向「動態重構的資安核心」；Chamath 更直接將「比特幣被駭」的機率從極低上調至「中等」，直言聰明錢已視之為「when, not if」。  </li><li><strong>最值得看的時間點</strong>：<code>[29:33]</code>（Chamath 解析信用市場為何在黃仁勳復職後仍亮紅燈）、<code>[55:55]</code>（Friedberg 深入科普 AI 數學連環突破、P=NP 與加密危機）</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 悼念巴菲特（1930–2026）：投資傳奇、能力圈與人生哲學（<code>[00:00]</code>）</h3>
+<ul><li><strong>本段重點</strong>：四位主持人回憶與巴菲特共進午餐的往事，討論他 64 年年化 19.9% 的「反顛覆、重耐久」投資哲學與創投冪次法則（Power Law）的對比，並指出真正重要的是做自己熱愛的事。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[00:00]</code> 歡迎回到 All-In Podcast 第 299 集，Core 4 全員到齊。首先悼念奧馬哈先知巴菲特（Warren Buffett）於本週二辭世，享耆壽 96 歲。 <code>[01:15]</code> Sacks 盛讚巴菲特是史上最偉大投資人之一，64 年年化報酬達 19.9%（大盤約 10%），且以高度誠信著稱。他的投資風格本質上是「押注反顛覆」——尋找極具耐久性、就算給猴子管也能賺錢的複利企業，因此長期避開科技股，直到晚年認為蘋果與 Google 已足夠穩固才出手。 <code>[03:10]</code> Chamath 分享當年與巴菲特吃午餐時緊張到說不出話，但最受用的一句話是：「找到你的熱情與核心能力圈（circle of competence），絕不偏離。」Friedberg 把巴菲特比作《壽司之神》小野二郎，一生謙遜打磨工藝、不追求奢華。大家也重溫了波克夏的起源故事——當年紡織廠老闆口頭承諾以 11.50 美元收購，正式要約卻偷偷砍了 1/8 美元（變 11.375 美元），氣得巴菲特直接買下整間公司。 <code>[07:45]</code> Sacks 笑稱自己還是更喜歡創投的「冪次法則（Power Law）」（容許很多案子歸零，靠一支全壘打致勝）；Chamath 則感性表示，十年後沒人會記得巴菲特身價是 1,572 億美元，人生最重要的是享受自己熱愛的遊戲。最後四人也打趣聊到當年因參加巴菲特餐會而被迫捐款給希拉蕊的往事，並討論若巴菲特是共和黨人，主流媒體是否還會給予同樣近乎完美的歷史評價。</p></blockquote></div></details>
+<h3>2. 黃仁勳復職、國會聽證會與「國家控制 AI」的深層角力（<code>[14:08]</code>）</h3>
+<ul><li><strong>本段重點</strong>：解析川普與 JD Vance 介入讓黃仁勳復職的背後考量；Sacks 指出「中國國安部美人計」敘事已遭情報圈推翻；Friedberg 則警告國會砲轟輝達的真正目的是「現代國家試圖奪取對 AI 技術堆疊的控制權」。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[14:08]</code> 轉入本週核心焦點：在川普與 JD Vance 介入並向輝達董事會保證黃仁勳未違反國安法後，黃仁勳重返 CEO 大位，本週隨即面對眾議院 11 小時閉門聽證會與參議院銀行委員會公開質詢。 <code>[16:00]</code> Sacks 認為，黃仁勳打造出讓美國在 AI 競賽領先數年的晶片，在沒有犯罪證據前，讓創辦人離開只會動搖輝達、圖利華為。他復職當天輝達市值單日大漲 1 兆美元，川普是從美國經濟大局出發。 <code>[17:55]</code> Sacks 進一步拆解全案有兩條線：一是 Megaspeed 涉嫌走私晶片，這點本來就在司法部調查中、當然該查清楚；二是《紐約時報》當初引爆軒然大波的「中國國安部（MSS）策劃美人計間諜案」。如今《華爾街日報》已報導情報官員向國會簡報稱「沒有證據顯示中國策劃了黃仁勳的外遇」，原本的「間諜（spy）」說法被迫退縮為「潛在資產（asset）」。這場風暴其實是政府內部對中鷹派透過媒體放話操作出來的。 <code>[24:00]</code> Friedberg 提出更宏大的結構性視角：這不是曼哈頓計畫或阿波羅登月等政府專案，而是美國自由市場與企業家精神的產物。政客之所以敵視 AI，是因為 AI 賦予個人超越國家的力量，威脅到「現代國家（the modern state）」的權威。看 Elizabeth Warren 痛批科技巨頭不該自己訂規則、揚言國會要介入阻止，這才是真正的終局——政客想藉「美中 AI 競賽」之名，奪取對模型、晶片與資料中心的控制權。</p></blockquote></div></details>
+<h3>3. 信用市場紅燈、供應鏈備案與美中晶片政策的終局（<code>[29:33]</code>）</h3>
+<ul><li><strong>本段重點</strong>：Chamath 透過信用利差圖表揭示債市並未因黃仁勳復職而鬆口氣，並揭露上週末其實逼近「雷曼式危機」；Sacks 完整回顧拜登到川普時期的晶片出口法規演變，宣告「降規晶片」時代正式終結。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[29:33]</code> Chamath 認為把 AI 說成「民主存亡」太誇張，但透過「沒有情緒的聰明錢」——也就是信用市場（credit markets）——能看出殘酷現實：美股已被散戶與動能主導，但債市的信用利差從黃仁勳辭職後一路走高，復職後依然居高不下。原因有二：第一，11 月 12 日至 23 日間，Dell、SK Hynix、Samsung 等所有上下游都已啟動「沒有黃仁勳的備案」，市場不再容忍單一供應商風險，模型公司也將加速轉向異質晶片架構；第二，政府與社會對 AI 產業的敵意已成頭頂的達摩克利斯之劍。 <code>[34:05]</code> Jason 展示數據指出，「黃仁勳銀行」過去五年領投或共同領投 38 輪、投資 187 家公司共 224 輪，且是美國開源 AI 最大金主（本週 Jeff Bezos 也跳出來為 Amazon 開源模型背書）。 <code>[37:00]</code> Sacks 釐清自己身為「現實主義對中鷹派」的立場，並還原美中晶片政策史：2022–2023 年拜登政府訂下的跨黨派共識是「禁高階晶片、但允許甚至鼓勵出售降規晶片（如 H20）與雲端遠端存取」，前商務部長雷蒙多曾明言輝達「可以、將會、也應該」賣降規晶片去壓制華為，同時也是考量美國仍依賴中國稀土（去風險而非全面脫鉤）。川普政府上任後先將 H20／H200 改為許可制並收費，上個月更首度關閉了拜登時期沒關的「海外雲端遠端存取漏洞」。 <code>[43:55]</code> 然而現在中國自己也拒收 60 萬顆滯留香港碼頭的 H200，全力扶植華為 Ascend（IDC 估今年基本產量達 150 萬顆）；加上美國國內政治已容不下任何「降規晶片」討論，如今的事實政策已徹底變成「高階不賣、降規不賣、遠端存取全禁」。Sacks 也痛批國會議員一面把晶片喊成國安大事，一面卻在美國本土封殺 41 個資料中心案中的 40 個，自相矛盾。 <code>[53:15]</code> Chamath 特別補充：無論喜不喜歡川普和 JD Vance，上週末他們確實救了美國經濟——當時信用市場已瀕臨凍結，若週一沒介入，可能引發抽銀根與連鎖違約，演變成「雷曼式週末」。</p></blockquote></div></details>
+<h3>4. 加密大恐慌：AI 數學連環突破、P=NP 與比特幣的未來（<code>[55:55]</code>）</h3>
+<ul><li><strong>本段重點</strong>：Friedberg 詳解近期 AI 攻克多項世紀數學難題如何動搖現代密碼學根基，並預言軟體將全面動態資安化；Chamath 震撼表態將比特幣被破解的機率上調至「中等（when, not if）」。  </li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p><code>[55:55]</code> 進入壓軸重磅議題：NSA 與 CISA 發布前沿模型破解加密的聯合警告，Cloudflare CEO Matthew Prince 更發文示警「絕勿輕忽，急需轉向後量子／後 AI 標準」。Friedberg 從第一性原理科普：數學是 AI 最容易發揮的領域，因為不需實體實驗，直接在矽晶片上就能無限迴圈驗證。 <code>[01:00:30]</code> 看看最近幾個月倒下的多米諾骨牌：9 月 8 日 Navier-Stokes 證明發表；10 月 16 日 AI 找出 3-SAT 問題的次指數演算法，打破指數時間假設（ETH）；接著 AI 用長達 17.5 萬頁的證明攻克了與質數分布息息相關的黎曼猜想（Riemann Hypothesis）；11 月 25 日 OpenAI 又將矩陣乘法複雜度從教科書的 \$N^3\$ 大幅壓低至 \$N^{2.25}\$（9/4 次方），同步還有傅立葉轉換突破。 <code>[01:04:10]</code> 現代密碼學仰賴「大數質因數分解難以逆推」的數學複雜度。雖然目前沒有公開論文宣稱現代網際網路加密已被破解，但 11 月 30 日 Anthropic 發表四篇 AI 輔助論文，提出針對後量子標準（如 ML-KEM、ML-DSA 格基密碼）的「銀河級」量子演算法；市場更盛傳未公開研究已在快速因數分解取得進展，才引發 NSA 與 OpenAI（11 月初曾呼籲暫停破解密碼研究）高度警戒。 <code>[01:06:45]</code> Friedberg 提出兩大深遠影響：第一，<strong>「所有軟體都將變成資安」</strong>——過去靜態安裝、偶爾更新的軟體時代結束，未來軟體將由 AI 代理持續動態重構程式碼、儲存架構與加密方式，以抵禦永不間斷的 AI 攻擊；第二，如果進入「無加密的透明社會」（引述哲學家韓炳哲《透明社會》），人類可能面臨控制社會或「星際爭霸戰複製機」般的極度豐裕世界。 <code>[01:10:55]</code> 兩人深入探討電腦科學終極聖杯 <strong>P \= NP</strong>（是否所有易於驗證的問題都能在多項式時間內快速求解），並提及量子計算學者 Scott Aaronson（也是 Chamath 大學室友）最新一篇標題充滿震驚的部落格文章。Chamath 指出，看看人類歷史上「算力成本」的指數下降曲線，任何假設現有加密標準永遠攻不破的幻想終將破滅。 <code>[01:24:45]</code> 最後 Jason 直接發問：「比特幣會歸零嗎？會被破解嗎？」Chamath 坦承：「過去我覺得機率很小，現在我認為是『中等機率』。看看比特幣近期的價格走勢，聰明錢的立場已經變成『什麼時候發生（when），而不是會不會發生（if）』。」</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>提及數學與密碼學突破</strong>：Navier-Stokes 證明、3-SAT 次指數演算法、黎曼猜想（175,000 頁 AI 證明）、矩陣乘法 \$O(N^{2.25})\$、Anthropic 後量子密碼（ML-KEM / ML-DSA）論文、P vs. NP 問題  </li><li><strong>提及人物與書籍</strong>：Scott Aaronson 部落格、韓炳哲《透明社會》（The Transparency Society）、華為 Ascend 晶片（IDC 產能預估）</li></ul></div></section>
+    <!-- DAY_NAV_START --><nav class="day-nav" aria-label="相鄰日期導覽"><span class="day-nav-card disabled"><span class="dn-dir">← 上一天</span><span class="dn-date">已是最早收錄</span></span><a class="day-nav-card right" href="./2026-12-07.html"><span class="dn-dir">下一天 →</span><span class="dn-date">2026-12-07 週一</span></a></nav><!-- DAY_NAV_END -->
+  </main>
+
+  <button type="button" class="top-fab" id="top-fab" aria-label="回到頂端">↑</button>
+  <footer>本頁已設為 noindex, nofollow，僅供個人閱讀參考。</footer>
+
+  <script>
+  (function() {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeOrder = ['auto', 'light', 'dark'];
+    var themeIcons = { auto: '🌓', light: '☀️', dark: '🌙' };
+    function getTheme() {
+      try { return localStorage.getItem('yt_reader_theme') || 'auto'; } catch (e) { return 'auto'; }
+    }
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = themeIcons[mode] || '🌓';
+      themeBtn.title = '主題：' + (mode === 'auto' ? '自動' : (mode === 'light' ? '暖紙淺色' : '暖炭深色'));
+      try { localStorage.setItem('yt_reader_theme', mode); } catch (e) {}
+    }
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', function() {
+      var cur = getTheme();
+      var next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+      applyTheme(next);
+    });
+
+    var sizes = [15, 16.5, 18, 20];
+    function getSize() {
+      try {
+        var v = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+        return isNaN(v) ? 16.5 : v;
+      } catch (e) { return 16.5; }
+    }
+    function nearestIdx(v) {
+      var best = 0;
+      for (var i = 1; i < sizes.length; i++) {
+        if (Math.abs(sizes[i] - v) < Math.abs(sizes[best] - v)) best = i;
+      }
+      return best;
+    }
+    function setSize(v) {
+      document.documentElement.style.setProperty('--reader-size', v + 'px');
+      try { localStorage.setItem('yt_reader_font', String(v)); } catch (e) {}
+    }
+    document.getElementById('font-dec').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.max(0, idx - 1)]);
+    });
+    document.getElementById('font-inc').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.min(sizes.length - 1, idx + 1)]);
+    });
+
+    var tsBtn = document.getElementById('ts-toggle-all');
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('details.transcript-box'));
+    function syncTsLabel() {
+      if (!boxes.length) { tsBtn.classList.add('hidden'); return; }
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      tsBtn.textContent = anyOpen ? '收合逐字稿' : '展開逐字稿';
+    }
+    syncTsLabel();
+    boxes.forEach(function(b) { b.addEventListener('toggle', syncTsLabel); });
+    tsBtn.addEventListener('click', function() {
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      boxes.forEach(function(b) { b.open = !anyOpen; });
+      syncTsLabel();
+    });
+
+    var fab = document.getElementById('top-fab');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    fab.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+  </script>
+</body>
+</html>

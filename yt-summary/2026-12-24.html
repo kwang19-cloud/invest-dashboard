@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YT 摘要 2026-12-24">
+  <title>2026-12-24 週四｜YT-Summary 每日摘要</title>
+  <script>(function(){
+  try {
+    var t = localStorage.getItem('yt_reader_theme') || 'auto';
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var fs = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+    if (fs >= 14 && fs <= 22) document.documentElement.style.setProperty('--reader-size', fs + 'px');
+  } catch (e) {}
+})();</script>
+  <style>
+
+    :root {
+      color-scheme: light dark;
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DD;
+      --text: #29231E;
+      --text-2: #4A4037;
+      --muted: #7A6E63;
+      --border: #E3D9C8;
+      --accent: #9A4D2A;
+      --accent-soft: #F4E6DC;
+      --quote-bg: #F4EFE5;
+      --topbar-bg: rgba(247, 243, 235, 0.92);
+      --shadow: 0 2px 12px rgba(41, 35, 30, 0.06);
+      --radius: 16px;
+      --reader-size: 16.5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181512;
+        --surface: #221E1A;
+        --surface-2: #2D2722;
+        --text: #ECE4D8;
+        --text-2: #CFC4B4;
+        --muted: #9E9182;
+        --border: #3A322B;
+        --accent: #E08B5E;
+        --accent-soft: #35261D;
+        --quote-bg: #26211D;
+        --topbar-bg: rgba(24, 21, 18, 0.92);
+        --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181512;
+      --surface: #221E1A;
+      --surface-2: #2D2722;
+      --text: #ECE4D8;
+      --text-2: #CFC4B4;
+      --muted: #9E9182;
+      --border: #3A322B;
+      --accent: #E08B5E;
+      --accent-soft: #35261D;
+      --quote-bg: #26211D;
+      --topbar-bg: rgba(24, 21, 18, 0.92);
+      --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn, .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover, .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .nav-btn, .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-inner { padding: 9px 10px; gap: 6px; }
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 14px 14px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+
+    .hero {
+      margin: 4px 0 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero-cockpit {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 6px; }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc-item:hover { border-color: var(--accent); text-decoration: none; }
+    .toc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toc-title { font-size: 14px; font-weight: 700; line-height: 1.38; color: var(--text); }
+    .toc-meta { font-size: 12px; color: var(--muted); }
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .overview-card h1 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+    .overview-card ul { margin: 0; padding-left: 20px; }
+    .overview-card li { margin-bottom: 4px; }
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      font-size: var(--reader-size);
+    }
+    @media (max-width: 520px) {
+      .episode-card { padding: 16px 14px; }
+    }
+    .ep-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ep-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .ep-pill.ch { background: var(--accent-soft); color: var(--accent); }
+    .ep-pill.watch { border: 1px solid var(--border); }
+    .ep-yt-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ep-yt-link:hover { background: var(--accent-soft); text-decoration: none; }
+    .ep-heading {
+      font-size: 1.32em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", -apple-system, serif;
+    }
+    .ep-content h2 {
+      font-size: 1.12em;
+      margin: 1.35em 0 0.55em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ep-content h3 {
+      font-size: 1.02em;
+      margin: 1.15em 0 0.45em;
+      color: var(--text);
+    }
+    .ep-content h4 {
+      font-size: 0.96em;
+      margin: 0.95em 0 0.35em;
+      color: var(--text-2);
+    }
+    .ep-content p {
+      margin: 0 0 0.85em;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .ep-content ul, .ep-content ol {
+      margin: 0 0 0.9em;
+      padding-left: 22px;
+      color: var(--text-2);
+    }
+    .ep-content li { margin-bottom: 0.4em; overflow-wrap: break-word; }
+    .ep-content li.indent-1 { margin-left: 18px; list-style-type: circle; }
+    .ep-content li.indent-2 { margin-left: 34px; list-style-type: square; }
+    .ep-content hr {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.25em 0;
+    }
+    .ep-content blockquote {
+      margin: 0.55em 0 0.95em;
+      padding: 12px 14px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--text-2);
+    }
+    .ep-content blockquote p:last-child { margin-bottom: 0; }
+    .ep-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+    }
+    .ep-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      line-height: 1.55;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 1em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; min-width: 380px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .transcript-box {
+      margin: 0.55em 0 1.1em;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .transcript-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .transcript-summary::-webkit-details-marker { display: none; }
+    .ts-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .transcript-body {
+      padding: 12px 14px;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .transcript-body blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 8px;
+    }
+    .transcript-body > *:last-child { margin-bottom: 0; }
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .day-nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .day-nav-card.right { text-align: right; }
+    .day-nav-card.disabled { opacity: 0.5; pointer-events: none; }
+    .dn-dir { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dn-date { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .top-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 35;
+    }
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-btn" href="./">← 列表</a>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="font-dec" aria-label="縮小字級">A-</button>
+        <button type="button" class="tool-btn" id="font-inc" aria-label="放大字級">A+</button>
+        <button type="button" class="tool-btn" id="ts-toggle-all">收合逐字稿</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="切換深淺色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">📺 5 集頻道摘要</span>
+        <a class="hero-cockpit" href="../">← 投資決策座艙</a>
+      </div>
+      <h1>2026-12-24（週四）</h1>
+      <div class="hero-sub">涵蓋頻道：The Compound、Peter Yang、The Monetary Matters Network、Ali Abdaal、Dwarkesh Patel</div>
+    </section>
+
+    <div class="toc-card"><div class="toc-label">本日集數快跳（共 5 集）</div><div class="toc-list"><a class="toc-item" href="#ep-1"><span class="toc-num">01</span><span class="toc-main"><span class="toc-title">Should Credit Card Rates Be Capped? | Animal Spirits 496</span><span class="toc-meta">The Compound · 01:19:03 · 🟡 挑重點</span></span></a><a class="toc-item" href="#ep-2"><span class="toc-num">02</span><span class="toc-main"><span class="toc-title">Learn 95% of Claude Code in 30 Minutes (Updated for Opus 5.6)</span><span class="toc-meta">Peter Yang · 29:50 · 🟢 看畫面</span></span></a><a class="toc-item" href="#ep-3"><span class="toc-num">03</span><span class="toc-main"><span class="toc-title">The Fed Isn&#x27;t Close to Done Hiking Rates (60+ Years of Evidence) | Aahan Menon</span><span class="toc-meta">The Monetary Matters Network · 51:50 · 🟡 挑重點</span></span></a><a class="toc-item" href="#ep-4"><span class="toc-num">04</span><span class="toc-main"><span class="toc-title">How I do my annual review every year</span><span class="toc-meta">Ali Abdaal · 01:18 · ⚪ 讀本摘要即可（1…</span></span></a><a class="toc-item" href="#ep-5"><span class="toc-num">05</span><span class="toc-main"><span class="toc-title">Tech Isn&#x27;t Being Honest About AI and Jobs - Sergey Levine</span><span class="toc-meta">Dwarkesh Patel · 00:58 · ⚪ 讀本摘要即可（5…</span></span></a></div></div>
+    <section class="overview-card"><h1>📺 2026-12-24 YouTube 追蹤頻道新片摘要</h1>
+<ul><li><strong>追蹤區間</strong>：2026-12-23 08:21 ～ 2026-12-24 08:21（台北時間）  </li><li><strong>本次收錄影片</strong>：共 5 支（3 支深度長訪談／實戰教學、2 支精華觀點短片；另排除 3 支已處理長片的重剪 Shorts）  </li><li><strong>清單總覽</strong>：  </li></ul>
+<ol><li class="indent-1"><strong>The Compound</strong>｜Should Credit Card Rates Be Capped? | Animal Spirits 496（01:19:03）  </li><li class="indent-1"><strong>Peter Yang</strong>｜Learn 95% of Claude Code in 30 Minutes (Updated for Opus 5.6)（29:50）  </li><li class="indent-1"><strong>The Monetary Matters Network</strong>｜The Fed Isn't Close to Done Hiking Rates (60+ Years of Evidence) | Aahan Menon（51:50）  </li><li class="indent-1"><strong>Ali Abdaal</strong>｜How I do my annual review every year（01:18）  </li><li class="indent-1"><strong>Dwarkesh Patel</strong>｜Tech Isn't Being Honest About AI and Jobs - Sergey Levine（00:58）</li></ol>
+<hr></section>
+    <section class="episode-card" id="ep-1"><div class="ep-meta-bar"><span class="ep-pill ch">The Compound</span><span class="ep-pill">01:19:03</span><span class="ep-pill watch">🟡 挑重點</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=9By8WkgIqgc" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Should Credit Card Rates Be Capped? | Animal Spirits 496</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：The Compound  </li><li><strong>講者／來賓</strong>：Michael Batnick、Ben Carlson（Ritholtz Wealth Management）  </li><li><strong>影片長度 ｜ 發布日期</strong>：01:19:03 ｜ 2026-12-23（UTC 11:00）  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=9By8WkgIqgc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=9By8WkgIqgc</a>  </li><li><strong>電腦觀看建議</strong>：🟡 建議挑重點片段看（[15:50] 美股反彈多空歷史統計、[35:00] 預測市場串關數據與 [48:15] Opus 4.5 vs 5.6 生成對比）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<h3>一句話核心</h3>
+<p>Michael 與 Ben 回顧 2026 年充滿頭條波動的市場，從 AI 資料中心泡沫風險、美股劇烈反轉與 Anthropic 市值接棒 Nvidia，一路拆解預測市場串關亂象、美國房市建商毛利崩跌、信用卡利率設 10% 上限的副作用，以及 AI 時代愈發逼真的電話詐騙。</p>
+<h3>關鍵觀點</h3>
+<ol><li><strong>AI 資料中心資本支出仍是未來十年核心命題</strong>：哈佛教授 Jason Furman 估算若 AI 泡沫破裂僅拖累 GDP 約 1 個百分點且未必引發衰退，但兩人認為「雲端巨頭就是美股、美股就是經濟」，連鎖效應難以量化；目前僅 6.1% 美國家庭付費訂閱 AI，企業端全面內嵌將是普及關鍵。  </li><li><strong>美股戲劇反彈與市值接力</strong>：Nvidia 曾於 8 週內腰斬蒸發 3 兆美元，但同期上市的 Anthropic 一個月內新增 1 兆美元市值（現約 2 兆 vs. Nvidia 約 3.4 兆），Ben 看好 2030 年 Anthropic 市值將超越 Nvidia；此外，Piper Sandler 統計即使能預知未來一年成長前 10% 的企業，也僅 56.6% 能跑贏大盤，因預期早已定價。  </li><li><strong>預測市場串關失控、房市急凍與信用卡利率上限爭議</strong>：美國運動博弈與預測市場中串關（Parlay）占比已飆至 80%（Kalshi NFL 平均高達 10 關），莊家抽水達 19%；建商 Lennar（LEN）交屋量低於財測且大幅貼息，毛利率暴跌至 18 bps；兩人也強烈反對將信用卡利率上限硬性壓在 10%，警告這會把次級借款人與年輕人直接推向高利貸並阻斷信用累積。</li></ol>
+<h3>最值得看的時間點</h3>
+<ul><li><strong>[01:45]</strong> 拆解 Jason Furman 的 AI 泡沫破裂報告，以及為何企業端內嵌比消費端更重要  </li><li><strong>[15:50]</strong> 美股連跌兩天 1% 後連漲三天 1%（多頭底部訊號）vs. XLK 跌破年線強彈（空頭陷阱）對決  </li><li><strong>[26:12]</strong> J.P. Morgan 報告剖析預測市場與運動博弈串關數據，呼籲立法設限保護年輕族群  </li><li><strong>[51:53]</strong> 建商 Lennar 毛利重挫、信用卡 10% 利率上限的經濟盲點，以及 Ben 差點被假警長騙走 1.35 萬美元的親身經歷</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. AI 資料中心泡沫風險與普及路徑（01:45）</h3>
+<p><strong>本段重點</strong>：評析哈佛教授 Jason Furman 對 AI 泡沫破裂的量化估算，並辯論 AI 未來五年將以消費端還是企業端內嵌為主導。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[01:45] <strong>Michael Batnick</strong>：對我而言，未來十年最重要、我會「置頂」在腦中的問題只有一個：AI 資料中心建置到底是不是泡沫？雲端巨頭能不能拿到投資報酬？哈佛教授 Jason Furman 剛發報告估算，若投資下滑、股市跌 25%、融資成本上升，扣除緩衝機制後只會拉低 GDP 1 個百分點，未必造成衰退。但我完全不買單——雲端巨頭就是美股，美股就是經濟，次貸風暴當年規模也不大，真正致命的是無法量化的連鎖效應。 [08:35] <strong>Ben Carlson</strong>：至於每個人都會用 AI 嗎？雖然 PNC 數據顯示目前僅 6.1% 美國家庭付費訂閱 AI（較去年翻倍），但我認為到 2030 年所有白領都會用 AI，而且根本沒得選，因為它會直接內嵌在 Microsoft、Google 等日常系統裡，消費端則等 Agentic AI 爆發。</p></blockquote></div></details>
+<h3>2. 美股戲劇反轉、Nvidia 與 Anthropic 市值接力（10:49）</h3>
+<p><strong>本段重點</strong>：回顧上週美股無明顯利多卻大舉反彈、呈現多空兩組極端歷史訊號，並討論資訊平權加速定價與 Nvidia／Anthropic 的 2030 年市值對決。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[10:49] <strong>Michael Batnick</strong>：上週市場還病懨懨的，那斯達克 100 連三天盤中漲 1% 卻收黑（1990 年來僅見於 2000、2002、2008 年），結果毫無頭條利多下突然暴力反彈，S\&amp;P 500 年初至今重回近 +9%。上週我們出現「連兩天跌 1% 後連三天漲 1%」，歷史上 2009/04、2011/10、2020/03 都是大底；但反面數據是 XLK 在 200 日均線下兩天暴漲逾 8.5%，歷史 15 次有 13 次最終跌破低點。 [18:50] <strong>Ben Carlson</strong>：股市的「生命循環」很神奇——Nvidia 8 週腰斬蒸發 3 兆美元市值，偏偏 Anthropic 上市後一個月就新增 1 兆市值（目前約 2 兆 vs. Nvidia 3.4 兆）。如果問 2030 年誰市值大，我賭 Anthropic。 [24:40] <strong>Michael Batnick</strong>：現代資訊平權（像 Quartr 讓散戶即時聽法說會）讓消息定價快到極致。Piper Sandler 統計，就算你能預知未來一年營收或獲利成長前 10% 的公司，也只有 56.6% 能跑贏大盤，因為好消息早就反映在賠率與股價裡了。</p></blockquote></div></details>
+<h3>3. 預測市場、串關博弈與 K 型經濟（26:12）</h3>
+<p><strong>本段重點</strong>：引用 J.P. Morgan 報告揭露預測市場與運動博弈串關亂象；剖析生產力與實質薪資脫鉤，以及 Trump Accounts 兒童投資帳戶的免稅／贈股優惠。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[26:12] <strong>Michael Batnick</strong>：J.P. Morgan 的 Michael Cembalest 指出，全美 94% 人口已能接觸運動博弈或預測市場，賽事轉播平均每 4 分鐘就有博弈廣告。更誇張的是 NFL 下注中串關（Parlay）占比飆到 80%，Kalshi NFL 串關平均竟然高達 10 關，紐澤西莊家在串關上的留存率高達 19%（一般僅 4%–5%），這些全是給造市商與平台賺走的冤大頭賭注，應該像限制槓桿 ETF 一樣對串關關數設限，並禁止刷卡入金與大學生下注。 [38:40] <strong>Michael Batnick</strong>：Melius Research 數據顯示，2000 年以來美國生產力成長 72%、企業獲利暴增 237%，但實質時薪僅增 25%，這是社會憤怒的根源。不過我非常支持近期上路的兒童投資帳戶（Trump Accounts）——2025–2028 年出生嬰兒有 1,000 美元補助，Michael Dell 捐 62.5 億美元、Elon Musk 與 SpaceX 贈送 2 股 SpaceX，別管政治標籤，為了孩子一定要開戶拿免費複利。</p></blockquote></div></details>
+<h3>4. 房市建商毛利崩跌、信用卡利率上限與 AI 詐騙警訊（50:20）</h3>
+<p><strong>本段重點</strong>：點評 Coinbase 執行長承認多數代幣只是雜訊、建商 Lennar 毛利率驟降、信用卡利率設 10% 上限的反效果，以及 Ben 差點落入逼真電話詐騙的經驗。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[50:20] <strong>Ben Carlson</strong>：Coinbase 執行長 Brian Armstrong 剛發文坦承「大多數加密代幣只是雜訊與投機」，只剩比特幣、數位美元與代幣化股票有用，對照 2021 年什麼幣都要上架的態度簡直 180 度大轉彎。 [51:53] <strong>Michael Batnick</strong>：房市方面，全美第二大建商 Lennar（LEN）今年大跌 38%，剛公布的交屋量（19,448 戶）與新訂單（15,954 戶）全數低於財測；更驚人的是為了補貼買家利率，毛利率從過往 15%–20% 暴跌至僅 18 bps。 [55:03] <strong>Michael Batnick</strong>：至於最近跨黨派都在喊的「信用卡利率設 10% 上限」，聽起來很討喜，但在經濟學上是災難——銀行只會直接切斷次級借款人與年輕人的核卡資格，逼他們去借高利貸（Payday lenders），年輕人也將更難累積信用紀錄買房。 [01:03:24] <strong>Ben Carlson</strong>：最後提醒大家務必警告父母！我上週接到顯示「肯特郡警長辦公室」真實號碼的來電，對方不僅報出我家地址、傳來看似正式的法院傳票，還由兩名演技極佳的假警官威脅我因缺席作證被通緝，要我去銀行領 13,500 美元現金交保。連我寫過防詐書的人都差點信了 30 秒，加上現在像 Skydive 這類 AI 工具連讀唇語、拼碎紙都做得到，未來 AI 詐騙只會恐怖十倍。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>追蹤美國國會對「信用卡利率上限」與「Safe Bet Act 博弈監管法案」的立法進度，評估對金融股與博弈平台（DraftKings、Kalshi）的衝擊。  </li><li>關注美國成屋與新屋建商（Lennar 等）毛利率壓縮是否成為聯準會明年轉向寬鬆的催化劑。</li></ul></div></section>
+<section class="episode-card" id="ep-2"><div class="ep-meta-bar"><span class="ep-pill ch">Peter Yang</span><span class="ep-pill">29:50</span><span class="ep-pill watch">🟢 看畫面</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=qH1I5qr3PD4" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Learn 95% of Claude Code in 30 Minutes (Updated for Opus 5.6)</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：Peter Yang  </li><li><strong>講者／來賓</strong>：Peter Yang（資深產品主管、AI 工作流創作者）  </li><li><strong>影片長度 ｜ 發布日期</strong>：29:50 ｜ 2026-12-23（UTC 14:00）  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=qH1I5qr3PD4" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=qH1I5qr3PD4</a>  </li><li><strong>電腦觀看建議</strong>：🟢 強烈建議開電腦觀看（全程螢幕實作操作 Claude Code Projects、<code>/design</code> 畫布、端對端測試影片回放與 <code>/doctor</code> 指令）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<h3>一句話核心</h3>
+<p>Peter Yang 精讀官方文件後，透過從零打造兒童習慣獎勵 App「Goodmark」，濃縮出結合 Opus 5.6 與 Claude Code 的 5 大步驟與 35 個實戰技巧，核心心法為「專案多代理協作、讓 AI 自我驗證、定期精簡指令」。</p>
+<h3>關鍵觀點</h3>
+<ol><li><strong>用 Projects 協調多執行緒代理團隊</strong>：以單一 Coordinator Thread 管理多個 Cloud 或 Local Worker Threads（預算有限可採 Sonnet 負責協調、Opus 負責實作），並在專案設定中簡明定義「什麼叫完成（What done looks like）」，強迫 AI 附帶測試連結、截圖與驗證結果才算交差。  </li><li><strong>先研究設計再寫碼，並用程式碼生成動態插畫</strong>：透過語音口述需求，先做競品研究、用 <code>/design</code> 產出 2–3 套設計畫布並附上手繪參考圖，讓 Claude 反問釐清需求後直接於畫布上留言迭代；即使沒有生圖模型，也能靠程式碼生成動態 SVG／角色動畫並透過「對照參考圖循環優化（Loop）」拉高質感。  </li><li><strong>建立端對端驗證、屬性測試與定期瘦身指令</strong>：在獨立測試執行緒與複製的測試資料庫中，要求 Claude 跑端對端測試（甚至錄製操作影片回傳）與「屬性測試（Property tests，例如確保點數永遠不能為負）」；抓到 Bug 後立刻補上測試與 Pre-update Hook，並以「三次失敗就叫停（Rule of Three）」避免死循環，最後用回顧（Retro）沉澱成 Skills 並用 <code>/doctor</code> 精簡舊指令（官方團隊自身即刪減逾 80% 系統提示詞）。</li></ol>
+<h3>最值得看的時間點</h3>
+<ul><li><strong>[02:39]</strong> Step 1：如何設定 Projects 協調者與工作者執行緒，以及明確定義「Done」  </li><li><strong>[06:28]</strong> Step 2：語音傾倒需求、<code>/design</code> 多版本畫布比對與讓 AI 反問你  </li><li><strong>[15:51]</strong> Step 4（全片最重要）：6 種 AI 自我驗證法、自動錄製測試影片與屬性測試抓出負點數 Bug  </li><li><strong>[24:17]</strong> Step 5：設定每週排程報告、專案復盤提煉 Skills 與 <code>/doctor</code> 提示詞瘦身</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 三大核心心法與 Step 1：建立多代理專案（00:00）</h3>
+<p><strong>本段重點</strong>：介紹兒童任務獎勵 App「Goodmark」成品，說明如何利用 Claude Projects 取代手動切換多視窗，並設定完成標準（Tips 1–7）。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:00] <strong>Peter Yang</strong>：Anthropic 剛發布 Opus 5.6，我花了十多個小時讀完所有 Claude Code 官方指南，濃縮成 35 個實戰技巧，透過打造給孩子用的家務獎勵 App「Goodmark」一次示範。所有技巧都圍繞三大核心主題：第一，用 Projects 協調一整個 Agent 團隊；第二，明確定義「完成標準」讓 Claude 自己驗證成果；第三，保持指令精簡並定期修剪。 [02:39] <strong>Peter Yang</strong>：Step 1（Tips 1–7）最改變我工作流的是用 Project 當「協調者（Coordinator）」去派工給多個背景執行緒——不需本機檔案就開 Cloud Thread，要處理大檔就開 Local Thread；若考量 Token 成本，可設 Sonnet 當協調者、Opus 當實際幹活的 Worker。最關鍵的是在專案指令裡寫死「完成（Done）的定義」：必須跑完核心流程端對端測試、附上可點擊連結與截圖，沒做到就退件重跑。簡單 App 直接用 Claude Artifacts 內建資料庫即可，複雜專案再綁定 Git Repo 搭配 <code>/ship</code> 審核合併。</p></blockquote></div></details>
+<h3>2. Step 2：先研究、再設計與反問釐清（06:28）</h3>
+<p><strong>本段重點</strong>：善用語音輸入傾倒想法、先做競品分析、透過 <code>/design</code> 產出多版設計畫布並附上手繪參考圖，且主動請 AI 提問（Tips 8–15）。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[06:28] <strong>Peter Yang</strong>：Step 2（Tips 8–15）從語音輸入（Dictate）開始，把腦中想法一股腦說出來。但別急著寫程式，先叫 Claude 研究市面上兒童習慣 App 的主流模式（零用錢導向、圖表導向、遊戲化導向）。接著下 <code>/design</code> 指令要求產出 2–3 套核心畫面（孩子任務頁、商店兌換頁、家長管理頁），我還上傳了女兒手繪的三張寵物圖，並特別加上「請主動反問我釐清問題、歡迎提出簡化建議」。拿到設計畫布後，直接在上頭框選留言「我喜歡第一版的清單＋第二版的溫馨房間」，即可快速融合迭代。</p></blockquote></div></details>
+<h3>3. Step 3：展示「好標準」並讓 AI 循環迭代（11:26）</h3>
+<p><strong>本段重點</strong>：維持預設 400k 自動壓縮視窗、多軌並行開發、用程式碼畫動態角色、善用參考圖循環與手機 Remote Control（Tips 16–22）。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[11:26] <strong>Peter Yang</strong>：Step 3（Tips 16–22）記住別隨便把 Context Window 拉到 100 萬，維持預設 400k 讓 Claude 自動壓縮效果最好也最省 Token。我同時開兩個執行緒：一條專攻用程式碼畫出寵物插畫與待機／慶祝／睡覺動畫，另一條建構主程式。想做出高質感開場動畫，就把參考影片或圖片丟給它，要它持續 Loop 直到貼近標準；遇到棘手動畫再把 Effort Level 調到 High 或 Max。另外務必去設定開啟「Remote Control」，出門帶小孩時也能用手機搭配語音遙控背景執行緒。</p></blockquote></div></details>
+<h3>4. Step 4：讓 Claude 端對端證明 App 能動（15:51）</h3>
+<p><strong>本段重點</strong>：全片最核心的驗證環節——建立測試副本、獨立測試執行緒、錄製測試影片、撰寫屬性測試抓出邏輯漏洞與設置 Pre-update Hook（Tips 23–32）。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[15:51] <strong>Peter Yang</strong>：如果整堂課只記一件事，請記住 Step 4（Tips 23–32）：讓 Claude 自己驗證成果。六種驗證法包含端對端測試（E2E，最重要）、屬性測試（Property tests）、單元測試、差異比對測試、LLM-as-a-judge 與 Code Review。我開了一條全新獨立的驗證執行緒，先複製一份填滿假資料的 App 避免弄亂孩子真實紀錄，要求 Claude 跑完四大流程並「錄製點擊操作的測試影片」回傳給我快轉檢查，同時在指令註明「嚴禁竄改或跳過測試來騙過檢查」。 [20:40] <strong>Peter Yang</strong>：接著我加了屬性測試，驗證「點數永遠不能變負數」，結果 Claude 真的抓出漏洞：孩子勾選任務得點數、去商店兌換後，家長若取消勾選該任務，點數就會變負的！抓到 Bug 後立刻要求修復、補上永久測試，並加掛一個 Hook 讓每次更新前自動重跑。記住「三次法則（Rule of Three）」：同一測試連修三次仍失敗就停下來請人類介入。一旦測試網建好，就能放心把大功能交給它獨立跑完。</p></blockquote></div></details>
+<h3>5. Step 5：排程自動化、復盤提煉 Skills 與提示詞瘦身（24:17）</h3>
+<p><strong>本段重點</strong>：建立每週家長進度報告排程、專案結束後請 AI 復盤建議可復用的 Skills，並透過 <code>/doctor</code> 清除冗餘舊指令（Tips 33–35）。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[24:17] <strong>Peter Yang</strong>：最後的 Step 5（Tips 33–35）把成果自動化：我設了一個每週排程任務，定時彙整孩子任務完成率與兌換進度給家長。專案告一段落後，像團隊開 Retro 一樣請 Claude 回顧所有對話，盤點哪些流程值得封裝成 Skills（我只挑高頻使用的測試架構與設計轉開發流程，避免 Skills 過多）。最後一招超實用：執行 <code>/doctor</code>（Prompt Audit）清理舊提示詞——最新模型其實不需要一堆「非常重要！務必雙重檢查！」的囉唆指令，Claude Code 官方團隊自己就刪掉了超過 80% 的系統提示詞，反而讓模型表現更出色。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>實作對照檢視自身現有 AI 工作流與 Skills：嘗試導入「明確定義 Done 標準」、「獨立驗證執行緒」與定期精簡冗餘提示詞的做法。</li></ul></div></section>
+<section class="episode-card" id="ep-3"><div class="ep-meta-bar"><span class="ep-pill ch">The Monetary Matters Network</span><span class="ep-pill">51:50</span><span class="ep-pill watch">🟡 挑重點</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=rbdwaIhLT8k" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 The Fed Isn't Close to Done Hiking Rates (60+ Years of Evidence) | Aahan Menon</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：The Monetary Matters Network  </li><li><strong>講者／來賓</strong>：Jack Farley（主持人）、Aahan Menon（Prometheus Macro 創辦人）  </li><li><strong>影片長度 ｜ 發布日期</strong>：51:50 ｜ 2026-12-23（UTC 18:30，錄製於 2026-12-16）  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=rbdwaIhLT8k" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=rbdwaIhLT8k</a>  </li><li><strong>電腦觀看建議</strong>：🟡 建議挑重點片段看（[04:20] 過去 60 年升息週期與殖利率曲線對照圖、[12:20] 民間淨利息負擔圖表與 [30:00] 家庭資金來源與 S\&amp;P 7,000 防線圖）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<h3>一句話核心</h3>
+<p>今年績效高達 +15%（對比風險平價僅 +1%）的總經量化專家 Aahan Menon 警告，歷史上聯準會升息週期中位數高達 270 bps 且往往在「第二年」才真正重創股市；他已將模型投組轉為 100% 現金，並指出 <strong>S\&amp;P 500 跌破 7,000 點</strong> 將觸發家庭資金來源轉負的熊市連鎖骨牌。</p>
+<h3>關鍵觀點</h3>
+<ol><li><strong>升息週期遠未結束，且債市永遠太早定價降息</strong>：回顧 1960 年代以來 15 次升息週期，中位數升息幅度達 270 bps（歷史規律約需升息 200 bps 才能壓低通膨 100 bps，且 12 次通膨降溫全數伴隨就業放緩）。雖然債市越到升息中後期越愛提前定價降息（殖利率曲線趨平、壓抑銀行股），但短端利率飆升仍主導債券損益，因此在升息週期中長線抱美債（10 年期殖利率已破 5% 往 5.3% 走）仍是下策。  </li><li><strong>民間「淨利息受益」鈍化升息威力，迫使利率走更高</strong>：疫情後政府大舉發債，民間資產負債表持有龐大現金與短債（貨幣市場基金），導致升息帶來的利息收入大幅抵銷借款成本上升；過去衰退幾乎都發生在民間淨利息效果轉負之際，如今緩衝變厚意味著 Fed 須升得更久才能真正冷卻名目支出。  </li><li><strong>100% 現金觀望與「S\&amp;P 7,000 點」熊市分水嶺</strong>：目前美股與商品回檔仍屬「成長恐慌（Growth Scare）」而非實質衰退（核心變數在 2027–2028 年 AI 資本支出與信用利差收緊，如 Oracle、CoreWeave、Nebius 的 CDS 飆升）。然而由於實質薪資成長乏力、消費高度仰賴股市財富效應，一旦 S\&amp;P 500 持續跌破約 <strong>7,000 點</strong>，家庭資金來源將轉為收縮，進而迫使儲蓄率上升、企業投資與獲利轉負，使修正正式演變為熊市；重新買回美股的訊號很單純——等待價格止跌回穩（趨勢跟隨）。</li></ol>
+<h3>最值得看的時間點</h3>
+<ul><li><strong>[02:15]</strong> 1960 年代以來 15 次升息週期中位數 270 bps，為何市場永遠錯誤定價降息？  </li><li><strong>[12:17]</strong> 為什麼現在「政府把升息的錢付回民間」，降低經濟對高利率的敏感度？  </li><li><strong>[28:52]</strong> 升息「第二年」的致命風險，以及為何 S\&amp;P 500 的 7,000 點是家庭資金來源生死線  </li><li><strong>[37:18]</strong> 為何 Aahan 轉為 100% 現金，以及他重新買進股票的唯一觸發條件</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 歷史 60 年升息週期規律與債市定價盲點（01:09）</h3>
+<p><strong>本段重點</strong>：聯準會具制度慣性，15 次歷史升息週期中位數達 270 bps；債市雖常在升息途中提前押注降息導致殖利率曲線趨平，但短率飆升使長抱美債依然虧損。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[01:09] <strong>Aahan Menon</strong>：聯準會作為機構存在明顯的制度慣性，不會在通膨剛冒頭就升息，總是等到證據累積、通膨壓力固化後才動手。回顧 1960 年代以來 15 次升息週期，中位數總升息幅度高達 270 bps（遠超 200 bps），而目前 Kevin Warsh 才剛走了一小段。歷史上約需升息 200 bps 才能壓低 100 bps 通膨，且過去 12 次通膨降溫週期裡，12 次全數伴隨招聘放緩與失業率上升。 [04:40] <strong>Aahan Menon</strong>：有趣的是，越深入升息週期，債市殖利率曲線反而越傾向定價未來降息（反映市場對下行風險的不對稱敏感度）。這讓「殖利率曲線趨平交易（Flattener）」很有效（同時壓抑銀行股），但絕不代表你該做多美債——因為債券總損益主要由飆升的短端利率決定。</p></blockquote></div></details>
+<h3>2. 政府把利息付回民間與美債策略（12:17）</h3>
+<p><strong>本段重點</strong>：疫情後民間持有龐大美債與貨幣市場資產，使升息產生顯著利息收入緩衝，降低經濟對升息的敏感度；週期角度仍不宜長抱美債，僅存油價回落帶來的短線戰術反彈窗口。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[12:17] <strong>Aahan Menon</strong>：這波週期最獨特的是「民間淨利息負擔（Net Interest Burden）」的結構翻轉。疫情後政府大舉發債並注入現金，民間資產負債表充斥大量美債與貨幣市場基金。當聯準會升息時，民間拿到的利息收入大幅抵銷了借款成本上升。歷史上多數衰退發生在民間淨利息效果轉負時，如今這個正向所得效應削弱了升息煞車力道。 [19:02] <strong>Aahan Menon</strong>：所以我今年一直喊「債券最糟（Bonds are the worst）」，10 年期美債殖利率也確實衝破 5% 往 5.3% 走。從 6–12 個月週期來看，只要還在升息週期就不該長抱債券；唯一例外是短線戰術窗口——近期油價回落將壓低整體 CPI 與 PCE，加上股市回檔，短期內對債市提供些許支撐。</p></blockquote></div></details>
+<h3>3. 升息第二年的危險、家庭資金來源與 S\&amp;P 7,000 防線（23:29）</h3>
+<p><strong>本段重點</strong>：拆解升息如何從折現率壓抑股市，進而透過財富效應拖累「家庭資金來源」；S\&amp;P 500 跌破約 7,000 點將成為修正轉熊市的關鍵分水嶺。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[23:29] <strong>Aahan Menon</strong>：升息初期股市通常表現不差，因為經濟夠強才逼出升息；真正的危險往往在「第二年」成長預期動搖時浮現。當高折現率先壓出股市修正，會直接衝擊我們追蹤的「家庭資金來源（Household Sources of Funds，即所得變化加上資產負債表財富變化）」。 [31:40] <strong>Aahan Menon</strong>：目前美國實質薪資與就業成長並不算強，消費之所以撐得住，全靠股市資本利得與低儲蓄率填補缺口。我們估算 <strong>S\&amp;P 500 約 7,000 點</strong> 是關鍵防線——一旦跌破並維持在下方一段時間，家庭資金來源就會轉為收縮，迫使民眾提高儲蓄率；同時股市走弱也會透過股權融資循環壓抑企業資本支出，最終拖累企業獲利與就業，這才是「正常修正」演變成「熊市與衰退」的八步骨牌。</p></blockquote></div></details>
+<h3>4. 為何 100% 轉進現金？成長恐慌 vs. 實質衰退與 AI 信用利差（37:18）</h3>
+<p><strong>本段重點</strong>：觸發紀律停損後轉為 100% 現金觀望；目前硬數據仍遠離衰退，市場正處於檢驗 2027–2028 年 AI 資本支出與算力融資利差的「成長恐慌期」，重返股市須待價格動能回穩。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[37:18] <strong>Aahan Menon</strong>：我們純做多的模型投組今年大漲約 15%（遠勝風險平價的 +1%），但近期觸發了體制停損（Regime Stops），目前是 <strong>100% 現金</strong> 過節；多策略機構部位則呈現放空股票與大宗商品、小幅作多全球債市 Beta 的「成長恐慌」配置。 [41:50] <strong>Aahan Menon</strong>：我要強調，現在離「衰退」還很遠，工業生產與硬數據並未崩潰，近期銅、油與股市下跌屬於「成長恐慌（Growth Scare）」。這波恐慌多久結束，取決於市場何時驗證 2027–2028 年 AI 資本支出與獲利能否達標（正如 Jack 提到，傳統金融狀況指數沒反映出 Oracle、CoreWeave、Nebius 的 CDS 利差其實已經飆高）。至於什麼條件會讓我買回美股？目前家庭資金、景氣循環與就業三大基本面支柱仍在，只差價格止跌回升減輕財富負回饋——只要趨勢轉強，我就會重新進場。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>密切觀察 <strong>S\&amp;P 500 7,000 點</strong> 關卡與美國雲端／算力債券及 CDS 利差（Oracle、CoreWeave 等）變化，作為判斷「成長恐慌」是否升級為實質信貸緊縮的先行指標。  </li><li>追蹤聯準會主席 Kevin Warsh 後續利率路徑與油價回落對整體 PCE 的緩解幅度。</li></ul></div></section>
+<section class="episode-card" id="ep-4"><div class="ep-meta-bar"><span class="ep-pill ch">Ali Abdaal</span><span class="ep-pill">01:18</span><span class="ep-pill watch">⚪ 讀本摘要即可（1…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=PRrudvsSxH4" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 How I do my annual review every year</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：Ali Abdaal  </li><li><strong>講者／來賓</strong>：Ali Abdaal  </li><li><strong>影片長度 ｜ 發布日期</strong>：01:18 ｜ 2026-12-23（UTC 10:00）  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=PRrudvsSxH4" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=PRrudvsSxH4</a>  </li><li><strong>電腦觀看建議</strong>：⚪ 讀本摘要即可（1 分 18 秒年度復盤三步驟口述精華）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<h3>一句話核心</h3>
+<p>Ali Abdaal 分享每年底必做的「三步驟年度復盤法」——先翻閱行事曆與相簿回顧（Reflect）、再拉遠校準人生長期方向（Align），最後以「第一季任務（Quarterly Quests）」取代空泛的新年新希望。</p>
+<h3>關鍵觀點</h3>
+<ol><li><strong>步驟一｜回顧（Reflect）</strong>：花 20–30 分鐘翻看 2026 年的行事曆與手機相簿，記錄核心回憶、成就與遺憾，盤點哪些事順遂、哪些事卡關。  </li><li><strong>步驟二｜校準（Align）</strong>：拉高視角檢視自己當前的生活軌跡，評估是否與真正想前往的長期人生方向一致。  </li><li><strong>步驟三｜規劃（Plan）</strong>：揚棄容易半途而廢的年度新年新希望，改為針對 2027 年前 3 個月設定具體的「季度任務（Quarterly Quests）」，聚焦工作與個人生活最想推進的核心項目。</li></ol>
+<h3>最值得看的時間點</h3>
+<ul><li><strong>[00:00]</strong> 完整的「回顧 → 校準 → 季度任務」年度復盤三步驟（後段為免費線上活動 Spark 2027 宣傳）</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 年度復盤三步驟：回顧、校準與季度任務（00:00）</h3>
+<p><strong>本段重點</strong>：以 30 分鐘回顧相簿行事曆為起點，透過拉遠校準與季度任務落實新年規劃。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:00] <strong>Ali Abdaal</strong>：我每年底最喜歡做的事就是「年度復盤」，以下是我使用的三步驟方法：第一步是「回顧（Reflect）」，花 20 到 30 分鐘翻看你的行事曆和手機相簿，記下 2026 年的核心回憶、成就和酷事，問自己哪些事引以為傲、哪些不太滿意、遇到哪些挑戰。第二步是「校準（Align）」，大幅拉遠視角，盤點生活正走向哪裡、是否與你真正想去的長期方向一致。第三步是「規劃（Plan）」，我最喜歡的做法不是許新年新希望，而是替 2027 年前 3 個月訂出「季度任務（Quarterly Quests）」，明確找出工作與個人生活中真正想推動的核心進展。如果你想和全球數萬人一起做這些練習，歡迎免費報名參加 1 月初為期兩天的 Spark 2027 線上年會。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>可趁年底前撥出 30 分鐘，套用「翻相簿行事曆 → 校準長期方向 → 訂定 2027 Q1 季度任務」架構完成個人年度復盤。</li></ul></div></section>
+<section class="episode-card" id="ep-5"><div class="ep-meta-bar"><span class="ep-pill ch">Dwarkesh Patel</span><span class="ep-pill">00:58</span><span class="ep-pill watch">⚪ 讀本摘要即可（5…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=ZbZjO1Qodh0" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Tech Isn't Being Honest About AI and Jobs - Sergey Levine</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：Dwarkesh Patel  </li><li><strong>講者／來賓</strong>：Dwarkesh Patel、Sergey Levine（Physical Intelligence 共同創辦人、UC Berkeley 教授）  </li><li><strong>影片長度 ｜ 發布日期</strong>：00:58 ｜ 2026-12-23（UTC 16:00）  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=ZbZjO1Qodh0" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=ZbZjO1Qodh0</a>  </li><li><strong>電腦觀看建議</strong>：⚪ 讀本摘要即可（58 秒 AI 就業替代 vs. 能力擴張觀點交鋒）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<h3>一句話核心</h3>
+<p>Dwarkesh 批評科技業對「AI 取代人力」避重就輕、粉飾會創造大量新工作；Sergey Levine 則指出業界確實該坦承失業衝擊，但也不該把 AI 進步簡化為零和替代，因為科技突破往往會創造過去不存在的新能力與更龐大的產出總量。</p>
+<h3>關鍵觀點</h3>
+<ol><li><strong>科技業對「資本替代勞動」的不坦誠</strong>：Dwarkesh 認為 AI 的本質是資本取代勞動，豐裕紅利將流向股市資本或靠大幅財富重分配共享，業界聲稱「會冒出一堆新工作」其實是在避重就輕。  </li><li><strong>正面承認替代風險，但拒絕零和框架</strong>：Sergey Levine 認同科技界應對工作遭取代的風險保持坦誠，但反對將人機分工視為固定總量下「你消我長」的一維線段。  </li><li><strong>電腦史啟示：重點在於「新能力」做大餅</strong>：如同電腦普及不只是取代舊職位，更催生了全新能力與任務，AI 進步最終將讓社會完成遠比過去更多的新事情。</li></ol>
+<h3>最值得看的時間點</h3>
+<ul><li><strong>[00:00]</strong> Dwarkesh 質疑科技業迴避失業真相，Sergey Levine 以電腦革命回應「非零和能力擴張」</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. AI 是零和取代工作，還是創造全新能力？（00:00）</h3>
+<p><strong>本段重點</strong>：兩位對談人針對科技業應如何誠實面對 AI 就業衝擊展開短兵相接。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:00] <strong>Dwarkesh Patel</strong>：我覺得科技業有時對這項技術的本質不夠坦誠——AI 說穿了就是「資本取代勞動」。未來確實會有龐大豐裕（前提是有大幅財富重分配，或你在股市累積了大量財富），但大家老是遮遮掩掩說「會出現各種新工作」，這根本不是這項技術真正承諾的方向。 [00:19] <strong>Sergey Levine</strong>：你說得很有道理，我們確實應該坦白面對技術會取代工作的風險。但這中間有一個很關鍵的細微差別：歷史上科技進步往往不是單純的「直接替代」，而是帶來全新的能力——電腦革命就是最好的例子。我們不該掉進「一維線段零和思考」的陷阱，以為總工作量固定、只是人類與機器的比例此消彼長；現實中，AI 會讓整個社會能完成的事情總量大幅擴張。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>可搭配閱讀 Dwarkesh 與 Sergey Levine 的完整長訪談（<em>Are the big labs about to eat robotics?</em>），進一步了解具身智慧與機器人自動化對實體經濟的衝擊。</li></ul></div></section>
+    <!-- DAY_NAV_START --><nav class="day-nav" aria-label="相鄰日期導覽"><a class="day-nav-card" href="./2026-12-23.html"><span class="dn-dir">← 上一天</span><span class="dn-date">2026-12-23 週三</span></a><a class="day-nav-card right" href="./2026-12-25.html"><span class="dn-dir">下一天 →</span><span class="dn-date">2026-12-25 週五</span></a></nav><!-- DAY_NAV_END -->
+  </main>
+
+  <button type="button" class="top-fab" id="top-fab" aria-label="回到頂端">↑</button>
+  <footer>本頁已設為 noindex, nofollow，僅供個人閱讀參考。</footer>
+
+  <script>
+  (function() {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeOrder = ['auto', 'light', 'dark'];
+    var themeIcons = { auto: '🌓', light: '☀️', dark: '🌙' };
+    function getTheme() {
+      try { return localStorage.getItem('yt_reader_theme') || 'auto'; } catch (e) { return 'auto'; }
+    }
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = themeIcons[mode] || '🌓';
+      themeBtn.title = '主題：' + (mode === 'auto' ? '自動' : (mode === 'light' ? '暖紙淺色' : '暖炭深色'));
+      try { localStorage.setItem('yt_reader_theme', mode); } catch (e) {}
+    }
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', function() {
+      var cur = getTheme();
+      var next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+      applyTheme(next);
+    });
+
+    var sizes = [15, 16.5, 18, 20];
+    function getSize() {
+      try {
+        var v = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+        return isNaN(v) ? 16.5 : v;
+      } catch (e) { return 16.5; }
+    }
+    function nearestIdx(v) {
+      var best = 0;
+      for (var i = 1; i < sizes.length; i++) {
+        if (Math.abs(sizes[i] - v) < Math.abs(sizes[best] - v)) best = i;
+      }
+      return best;
+    }
+    function setSize(v) {
+      document.documentElement.style.setProperty('--reader-size', v + 'px');
+      try { localStorage.setItem('yt_reader_font', String(v)); } catch (e) {}
+    }
+    document.getElementById('font-dec').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.max(0, idx - 1)]);
+    });
+    document.getElementById('font-inc').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.min(sizes.length - 1, idx + 1)]);
+    });
+
+    var tsBtn = document.getElementById('ts-toggle-all');
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('details.transcript-box'));
+    function syncTsLabel() {
+      if (!boxes.length) { tsBtn.classList.add('hidden'); return; }
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      tsBtn.textContent = anyOpen ? '收合逐字稿' : '展開逐字稿';
+    }
+    syncTsLabel();
+    boxes.forEach(function(b) { b.addEventListener('toggle', syncTsLabel); });
+    tsBtn.addEventListener('click', function() {
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      boxes.forEach(function(b) { b.open = !anyOpen; });
+      syncTsLabel();
+    });
+
+    var fab = document.getElementById('top-fab');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    fab.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+  </script>
+</body>
+</html>

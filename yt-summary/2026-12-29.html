@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YT 摘要 2026-12-29">
+  <title>2026-12-29 週二｜YT-Summary 每日摘要</title>
+  <script>(function(){
+  try {
+    var t = localStorage.getItem('yt_reader_theme') || 'auto';
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var fs = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+    if (fs >= 14 && fs <= 22) document.documentElement.style.setProperty('--reader-size', fs + 'px');
+  } catch (e) {}
+})();</script>
+  <style>
+
+    :root {
+      color-scheme: light dark;
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DD;
+      --text: #29231E;
+      --text-2: #4A4037;
+      --muted: #7A6E63;
+      --border: #E3D9C8;
+      --accent: #9A4D2A;
+      --accent-soft: #F4E6DC;
+      --quote-bg: #F4EFE5;
+      --topbar-bg: rgba(247, 243, 235, 0.92);
+      --shadow: 0 2px 12px rgba(41, 35, 30, 0.06);
+      --radius: 16px;
+      --reader-size: 16.5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181512;
+        --surface: #221E1A;
+        --surface-2: #2D2722;
+        --text: #ECE4D8;
+        --text-2: #CFC4B4;
+        --muted: #9E9182;
+        --border: #3A322B;
+        --accent: #E08B5E;
+        --accent-soft: #35261D;
+        --quote-bg: #26211D;
+        --topbar-bg: rgba(24, 21, 18, 0.92);
+        --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181512;
+      --surface: #221E1A;
+      --surface-2: #2D2722;
+      --text: #ECE4D8;
+      --text-2: #CFC4B4;
+      --muted: #9E9182;
+      --border: #3A322B;
+      --accent: #E08B5E;
+      --accent-soft: #35261D;
+      --quote-bg: #26211D;
+      --topbar-bg: rgba(24, 21, 18, 0.92);
+      --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn, .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover, .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .nav-btn, .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-inner { padding: 9px 10px; gap: 6px; }
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 14px 14px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+
+    .hero {
+      margin: 4px 0 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero-cockpit {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 6px; }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc-item:hover { border-color: var(--accent); text-decoration: none; }
+    .toc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toc-title { font-size: 14px; font-weight: 700; line-height: 1.38; color: var(--text); }
+    .toc-meta { font-size: 12px; color: var(--muted); }
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .overview-card h1 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+    .overview-card ul { margin: 0; padding-left: 20px; }
+    .overview-card li { margin-bottom: 4px; }
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      font-size: var(--reader-size);
+    }
+    @media (max-width: 520px) {
+      .episode-card { padding: 16px 14px; }
+    }
+    .ep-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ep-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .ep-pill.ch { background: var(--accent-soft); color: var(--accent); }
+    .ep-pill.watch { border: 1px solid var(--border); }
+    .ep-yt-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ep-yt-link:hover { background: var(--accent-soft); text-decoration: none; }
+    .ep-heading {
+      font-size: 1.32em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", -apple-system, serif;
+    }
+    .ep-content h2 {
+      font-size: 1.12em;
+      margin: 1.35em 0 0.55em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ep-content h3 {
+      font-size: 1.02em;
+      margin: 1.15em 0 0.45em;
+      color: var(--text);
+    }
+    .ep-content h4 {
+      font-size: 0.96em;
+      margin: 0.95em 0 0.35em;
+      color: var(--text-2);
+    }
+    .ep-content p {
+      margin: 0 0 0.85em;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .ep-content ul, .ep-content ol {
+      margin: 0 0 0.9em;
+      padding-left: 22px;
+      color: var(--text-2);
+    }
+    .ep-content li { margin-bottom: 0.4em; overflow-wrap: break-word; }
+    .ep-content li.indent-1 { margin-left: 18px; list-style-type: circle; }
+    .ep-content li.indent-2 { margin-left: 34px; list-style-type: square; }
+    .ep-content hr {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.25em 0;
+    }
+    .ep-content blockquote {
+      margin: 0.55em 0 0.95em;
+      padding: 12px 14px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--text-2);
+    }
+    .ep-content blockquote p:last-child { margin-bottom: 0; }
+    .ep-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+    }
+    .ep-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      line-height: 1.55;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 1em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; min-width: 380px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .transcript-box {
+      margin: 0.55em 0 1.1em;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .transcript-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .transcript-summary::-webkit-details-marker { display: none; }
+    .ts-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .transcript-body {
+      padding: 12px 14px;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .transcript-body blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 8px;
+    }
+    .transcript-body > *:last-child { margin-bottom: 0; }
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .day-nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .day-nav-card.right { text-align: right; }
+    .day-nav-card.disabled { opacity: 0.5; pointer-events: none; }
+    .dn-dir { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dn-date { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .top-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 35;
+    }
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-btn" href="./">← 列表</a>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="font-dec" aria-label="縮小字級">A-</button>
+        <button type="button" class="tool-btn" id="font-inc" aria-label="放大字級">A+</button>
+        <button type="button" class="tool-btn" id="ts-toggle-all">收合逐字稿</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="切換深淺色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">📺 1 集頻道摘要</span>
+        <a class="hero-cockpit" href="../">← 投資決策座艙</a>
+      </div>
+      <h1>2026-12-29（週二）</h1>
+      <div class="hero-sub">涵蓋頻道：Macro Musings with David Beckworth</div>
+    </section>
+
+    <div class="toc-card"><div class="toc-label">本日集數快跳（共 1 集）</div><div class="toc-list"><a class="toc-item" href="#ep-1"><span class="toc-num">01</span><span class="toc-main"><span class="toc-title">2026 Macro Musings Retrospective | Macro Musings</span><span class="toc-meta">Macro Musings with David Beckworth · 1:05:23 · ⚪ 純聽</span></span></a></div></div>
+    
+    <section class="episode-card" id="ep-1"><div class="ep-meta-bar"><span class="ep-pill ch">Macro Musings with David Beckworth</span><span class="ep-pill">1:05:23</span><span class="ep-pill watch">⚪ 純聽</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=LqHkWwgBENc" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 2026 Macro Musings Retrospective | Macro Musings</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：Macro Musings with David Beckworth  </li><li><strong>講者／來賓</strong>：Peter Conti-Brown（客座主持，賓州大學華頓商學院教授、聯準會歷史學者）訪談 David Beckworth（受訪來賓／節目原主持人，Mercatus Center 資深研究員）  </li><li><strong>影片長度 ｜ 發布日期</strong>：1:05:23 ｜ 2026-12-28（錄製於 2026-12-15）  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=LqHkWwgBENc" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=LqHkWwgBENc</a>  </li><li><strong>電腦觀看建議</strong>：⚪ 純聽即可（純雙人深度對談，無圖表或簡報畫面，適合通勤收聽或直接閱讀本摘要）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：在聯準會新任主席 Kevin Warsh 上任滿半年、通膨仍頑強高於目標且政治壓力不斷的 2026 年底，David Beckworth 與聯準會史學家 Peter Conti-Brown 深度回顧這一年總經政策與央行制度的劇變，並點出「縮表與央行運作機制重塑」、「頑固通膨與財政赤字」及「AI 賦能研究」將是 2027 年的核心命題。  </li><li><strong>關鍵觀點</strong>：  </li></ul>
+<ol><li class="indent-1"><strong>Kevin Warsh 改變了聯準會的「歐弗頓之窗」（Overton Window）</strong>：雖然外界批評 Warsh 演說空泛、任期僅半年尚難定論，但他迅速縮短 FOMC 聲明、調整會議次數，並成立由 Jeremy Stein、Raghuram Rajan 等跨陣營重量級學者組成的資產負債表與通膨等專案小組，已成功讓原本僵化的聯準會重新正視縮表與運作機制改革。  </li><li class="indent-1"><strong>充裕準備金制度（Ample Reserves）的長期脆弱性</strong>：Beckworth 坦言過去偏向理論派，但 2026 年走訪歐洲央行與瑞典、捷克央行後轉向更務實的「金融穩定」視角——缺乏活絡的銀行間拆款市場會讓央行淪為「第一線貸款人」而非最後貸款人，且銀行長期坐擁過量高流動性安全資產，會誘使其負債端過度依賴短期易擠兌資金，反而埋下長期金融脆弱性。  </li><li class="indent-1"><strong>通膨的政治經濟學與聯準會獨立性的韌性</strong>：2026 年初鮑爾（Jerome Powell）公開抗衡司法傳票、最高法院審理 Lisa Cook 案，一度引發央行獨立性危機；但 FOMC 仍頂住壓力連續升息，加上選民對通膨的高度厭惡催生 2026 年期中選舉「藍色浪潮」，證明美國制度比悲觀者預期更具韌性。展望 2027 年，結構性基本財政赤字恐迫使通膨難以真正回落，同時存款代幣化（tokenization of deposits）的重要性正逐漸超越穩定幣。  </li></ol>
+<ul><li><strong>最值得看的時間點</strong>：  </li><li class="indent-1"><code>02:31</code>：評估 Kevin Warsh 上任半年來的實質改革與專案小組佈局  </li><li class="indent-1"><code>25:01</code>：2026 年聯準會獨立性保衛戰（鮑爾影片聲明、Lisa Cook 案）與通膨政治經濟學  </li><li class="indent-1"><code>35:05</code>：為何該縮減聯準會資產負債表？從銀行間市場萎縮談金融穩定風險  </li><li class="indent-1"><code>51:10</code>：2026 年的歷史定位與 2027 年四大總經觀察主軸（通膨、赤字、AI、支付代幣化）</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 2026 年學到的教訓與 Kevin Warsh 新政（00:00）</h3>
+<p><strong>本段重點</strong></p>
+<ul><li>本集由華頓商學院教授 Peter Conti-Brown 反客為主，專訪《Macro Musings》主持人 David Beckworth。  </li><li>Beckworth 表示 2026 年最顛覆他年初預期的事，是「領導力確實能讓聯準會這艘巨輪迅速轉向」。Kevin Warsh 上任後不僅大幅精簡 FOMC 聲明、調整會議頻率，還設立多項專案小組（task forces）。  </li><li>針對外界（包含 Conti-Brown 本人與《金融時報》）質疑 Warsh 演說華而不實，Beckworth 認為上任僅 6 至 7 個月仍言之過早，且在最近一次 FOMC 會議上 Warsh 已開始具體說明所關注的美元指數等指標，更重要的是他透過實質行動撬動了央行資產負債表改革的討論空間。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:00] <strong>Peter Conti-Brown</strong>：歡迎收聽 2026 年 12 月的《Macro Musings》年終特別節目。今天由我代班主持，專訪我們平時的主持人 David Beckworth，一起回顧 2026 年的總體經濟與節目歷程，並展望 2027 年。 [02:20] <strong>Peter Conti-Brown</strong>：先從宏觀問題切入：有哪些觀點是你在 2026 年 1 月 1 日深信不疑，到了 12 月 31 日卻已放棄的？ [02:31] <strong>David Beckworth</strong>：最宏觀的一點，是我驚訝且欣喜地發現聯準會本身能在一年內做出如此大的改變，這讓我深刻體會到領導力的重要性。Kevin Warsh 上任時口號喊得很響，我原本以為聯準會就像難以轉向的大船，結果他一上任就推出大幅精簡的 FOMC 聲明、調整會議次數，還成立了多個專案小組。這些原本在我看來幾乎不可能撼動的事，都在他任內發生了。 [03:48] <strong>Peter Conti-Brown</strong>：但許多聽眾（包含我自己在內）都懷疑 Warsh 時代是不是「雷聲大雨點小」？我甚至曾形容他的演說像永遠在競選學生會長，《金融時報》也統計他發言的實質內容比例低於歷任主席。你似乎比批評者更樂觀？ [04:31] <strong>David Beckworth</strong>：首先，他上任才半年多，現在下定論還太早。其次，在最近一次 FOMC 會議中，他相當深入地說明了自己關注的指標，例如美元指數，讓不少觀察家驚喜他開始展現思考脈絡。此外他還得在 FOMC 委員會與不斷施壓的川普總統之間周旋。我認為他的專案小組帶來一股新氣象，特別是在資產負債表與央行運作機制上，他用行動而非空談改變了「歐弗頓之窗」，讓原本避談縮表的人現在都願意公開討論。</p></blockquote></div></details>
+<hr>
+<h3>2. AI 工具在總經研究與訪談準備的應用（07:07）</h3>
+<p><strong>本段重點</strong></p>
+<ul><li>Beckworth 認為 AI 是「賦能好奇心」的最佳工具，就像身邊多了一位博士級研究助理與最嚴厲的評論家。  </li><li>他分享自己的實戰工作流：將大量論文與資料整理進 Obsidian，搭配 Claude 協助篩選訪談重點、檢視 Substack 專欄與研討會論文（如近期關於 Milton Friedman 貨幣政策演變的論文）的邏輯漏洞。  </li><li>面對 Conti-Brown 質疑「AI 是否正在剝奪深度閱讀與認知紀律」，Beckworth 強調前提是「使用者自己必須先讀懂材料」，AI 才能放大能力；他舉例在訪談芝加哥大學教授 Greg Kaplan 討論極為複雜的 HANK 模型（異質代理人新凱因斯模型）時，透過 Claude 寫出 Python 程式碼親自跑出模型，連 Kaplan 都驚嘆現在研討會評論人已能直接重新估計並模擬論文模型。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[07:07] <strong>Peter Conti-Brown</strong>：接著聊聊 Kevin Warsh 很愛談、也是今年節目反覆出現的主題：AI。過去一年你如何運用 AI 來準備訪談、寫 Substack 和做研究？ [07:35] <strong>David Beckworth</strong>：我認為 AI 是賦能好奇心者的神器。對知識工作者而言，身邊彷彿隨時有一位博士級專家兼最嚴厲的批評者。準備訪談時，有些來賓累積了一輩子的研究，我會把資料放進 Obsidian 資料夾並搭配 Claude 來回討論，請它幫我篩選重點、比對提問清單，甚至指出我寫作哪裡有盲點。這就像從單螢幕升級到雙螢幕，再也回不去了。 [09:35] <strong>Peter Conti-Brown</strong>：以前我們可是乖乖把整本書讀完的。我上過你節目大約十次，最欣賞的就是你每次都真的做足閱讀功課。AI 難道沒有剝奪你的認知深度與閱讀紀律嗎？ [10:15] <strong>David Beckworth</strong>：確實有這種風險，但關鍵在於你自己必須先讀懂核心材料，AI 才能成為槓桿。舉個技術面的例子：最近訪談芝加哥大學的 Greg Kaplan 談複雜的 HANK 模型，以往我根本沒時間自己解出這類模型，但這次我用 Claude 幫我在 Python 裡架好模型實際跑過一遍，訪談時就能有第一手體會。Kaplan 也跟我說，現在去開學術研討會，評論人不再只是紙上談兵，而是直接用 AI 重新估計並模擬他的模型，這簡直不可思議。</p></blockquote></div></details>
+<hr>
+<h3>3. 十年 Podcast 的獨特習慣與跨光譜對話（12:17）</h3>
+<p><strong>本段重點</strong></p>
+<ul><li>Beckworth 歸納自己主持《Macro Musings》長達十年的三大心法：持續的好奇心、認知上的謙遜（epistemic humility，承認自己並非無所不知）、以及對這份工作與每年 52 位來賓交流的深深感恩。  </li><li>Conti-Brown 則補充第四個他認為最難得的特質：Beckworth 雖然有自己的立場與意識形態，卻能把極左、極右與中間派學者都請上節目，不帶敵意地讓對方完整陳述觀點，迫使聽眾無法輕易將不同陣營臉譜化。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[12:20] <strong>Peter Conti-Brown</strong>：節目已經邁入第十年，成為業界重要殿堂。你有什麼聽眾未必知道的獨特習慣，讓你這麼擅長主持？ [13:01] <strong>David Beckworth</strong>：大概有三點：第一是好奇心，我當初學經濟就是想系統性地理解世界，做節目對我來說就像永不止息的進修；第二是認知上的謙遜，保持開放心態迎接新理論與新制度挑戰；第三是無比的感恩，當初向主管 Tyler Cowen 提案時他們並不看好，但我堅持總有回答不完的新問題，如今每年能與 52 位頂尖來賓對話、受邀走訪歐洲四家央行，真的是夢想成真。 [15:18] <strong>Peter Conti-Brown</strong>：我替你補上第四點：你明明有自己的政治與理論先驗立場，卻把《Macro Musings》打造成跨越政治光譜的對話場域。無論是堅定的共和黨人、民主黨人還是無黨派專家，你都真誠地請他們把話說完，讓身為中間派聽眾的我無法輕易對任何人貼標籤。</p></blockquote></div></details>
+<hr>
+<h3>4. 首度專訪現任央行總裁的幕後體驗（16:29）</h3>
+<p><strong>本段重點</strong></p>
+<ul><li>2026 年是節目首度邀請到「現任央行總裁」受訪，包括瑞典央行總裁 Erik Thedéen 與巴哈馬央行總裁 John Rolle。  </li><li>兩人原以為現任官員會滴水不漏、照本宣科，但實際訪談卻異常坦誠且具實質內容，甚至公開承認政策不足之處。  </li><li>Beckworth 推測這與小型開放經濟體央行較無「一言動見觀瞻」的市場包袱有關；相較之下，聯準會主席或歐洲央行總裁因一字一句都牽動全球市場，訪談勢必會保守許多。他並笑談訪問瑞典央行總裁時正值賣房搬家、剛在臨時公寓架好錄音設備的緊張趣事。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[16:40] <strong>Peter Conti-Brown</strong>：今年你首度專訪了兩位現任央行總裁——瑞典的 Erik Thedéen 與巴哈馬的 John Rolle。公職人員通常很會閃避問題，但這兩集內容卻意外扎實，跟過去訪問卸任官員有何不同？ [17:27] <strong>David Beckworth</strong>：我也非常驚訝，Erik Thedéen 非常坦率，甚至直接承認面臨的不足與改進空間。老實說我曾邀請過聯準會主席，但都被婉拒了，就算他們答應，大概也會非常謹慎，因為聯準會或歐洲央行總裁的每個字都可能被市場過度解讀。瑞典與巴哈馬屬於小型開放經濟體，也許因此更能暢所欲言。有趣的是，訪談瑞典總裁那天我們剛賣掉房子搬進臨時公寓，我老婆還緊張地問我怎麼把這麼高規格的來賓排在可能隨時有狗叫或割草聲的公寓裡錄音，幸好最後非常順利。</p></blockquote></div></details>
+<hr>
+<h3>5. 央行史的「偉人史觀」辯論：Volcker 與結構力量（20:03）</h3>
+<p><strong>本段重點</strong></p>
+<ul><li>2026 年隨著前聯準會主席 Alan Greenspan 辭世，節目透過 Don Kohn 與 David Wessel 等來賓回顧央行史，並引發對「偉人史觀」（Great-Man Theory）的討論：如果當年不是 Paul Volcker、Greenspan 或 Ben Bernanke 在位，歷史會改寫嗎？  </li><li>Beckworth 傾向「結構力量劃定護欄，個人特質加速進程」。他引用自己 Substack 分析的 1970 年代末蓋洛普民調指出，當時通膨已超越失業率成為美國民眾最痛恨的頭號議題，直到 1982 年中第二次衰退、通膨預期降溫後才退位。因此即使沒有 Volcker，強大的民意結構仍會推舉出另一位有魄力的主席來執行緊縮；Volcker 的威嚴形象只是讓過程更有效率。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[20:30] <strong>Peter Conti-Brown</strong>：今年 Alan Greenspan 辭世，你與 Don Kohn、David Wessel 都談到了央行史。David Wessel 特別推崇「央行偉人史觀」，認為少了 Paul Volcker 或 Greenspan，總經歷史就會截然不同。身為經濟學家，你怎麼看？ [21:33] <strong>David Beckworth</strong>：我會再加上金融海嘯時的 Ben Bernanke。但我對全盤接受偉人史觀持保留態度，因為背後有強大的結構力量。以 Volcker 為例，我最近研究 1970 年代中後期的蓋洛普民調，當時通膨高居全民最擔憂議題第一名，直到 1982 年中通膨預期被打下來才被失業率取代。民意與政治體系當時已做好打擊通膨的準備，Volcker 只是在對的時間出現的對的人。 [23:20] <strong>Peter Conti-Brown</strong>：如果 1977 年 Arthur Burns 成功爭取到第三任期，你覺得他有辦法在 1980 年代初打垮通膨嗎？ [24:20] <strong>David Beckworth</strong>：我高度懷疑 Burns 能做到。但如果他失敗了，通膨引發的民怨只會更沸騰，最終仍會逼出另一位有膽識下猛藥的人。結構力量決定了歷史的大方向與護欄，而關鍵人物則決定了速度與形式。</p></blockquote></div></details>
+<hr>
+<h3>6. 通膨政治經濟學與 2026 年聯準會獨立性保衛戰（25:01）</h3>
+<p><strong>本段重點</strong></p>
+<ul><li>2026 年聯準會面臨史無前例的獨立性考驗：年初時任主席 Jerome Powell 罕見錄影向全美民眾宣告，即便面臨川普政府就聯準會大樓翻修證詞發出的刑事調查傳票也絕不屈服；隨後最高法院也審理川普政府針對理事 Lisa Cook 的撤職爭議。  </li><li>Conti-Brown 提出尖銳觀點：傳統央行獨立性理論假設民眾喜歡通膨帶來的短期景氣紅利、因此需要技術官僚把關；但 2021–2022 年的通膨將川普送回白宮，而過去五年通膨持續高於目標又在 2026 年期中選舉催生「藍色浪潮」（blue tsunami）。既然選民如此痛恨通膨，我們還需要獨立央行嗎？  </li><li>兩人共識在於「政治經濟的遞延效應（lag）」比貨幣政策更長：即便選民痛恨通膨，政治人物（如川普）往往仍短視地要求壓低利率或無視長期赤字（「到時候我都死了」），因此「適度隔絕但非完全脫離民主課責」的獨立央行架構仍不可或缺。2026 年 FOMC 頂住威脅堅持多次升息，加上選舉結果，反而讓兩人對美國制度韌性重燃希望。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[25:45] <strong>Peter Conti-Brown</strong>：2026 年最大頭條就是年初 Jerome Powell 在辦公室錄影向全國宣布收到司法傳票但「絕不屈服」，接著還有最高法院審理針對 Lisa Cook 的攻勢。傳統理論認為獨立央行是為了防範民眾迷戀通膨帶來的糖衣成長，但現實是民眾極度痛恨通膨——2021–22 年通膨讓川普重返白宮，而近五年通膨壓不下來又造就了 2026 年的藍色浪潮。既然如此，幹嘛不直接用民主機制究責，還需要技術官僚的獨立央行嗎？ [28:11] <strong>David Beckworth</strong>：這取決於國家的制度韌性。拉丁美洲許多國家讓政府實質接管央行，結果就是惡性通膨。你自己怎麼看？ [29:11] <strong>Peter Conti-Brown</strong>：貨幣政策有遞延效應，但貨幣政策的「政治經濟學」遞延更嚴重。選民雖然恨透通膨，但政治人物往往讀不懂空氣，像川普至今仍堅持人為壓低利率，這反而會點燃更劇烈的通膨。政治人物的時間視野比大眾更短，因此將央行適度隔絕於短期政治壓力之外，反而是在落實民主的長遠利益。 [30:20] <strong>David Beckworth</strong>：沒錯，2026 年就是最好的證明。年初大家還擔心聯準會獨立性完蛋了，結果 Powell 挺住了，FOMC 也在威脅與對 Lisa Cook 的攻擊下照常投票多次升息，再加上期中選舉的制衡，這一年結束時我反而對美國的憲政制度更有信心。</p></blockquote></div></details>
+<hr>
+<h3>7. 聯準會的區域結構與監理權集中化爭議（30:17）</h3>
+<p><strong>本段重點</strong></p>
+<ul><li>針對華府聯準會理事會（Board of Governors）近年持續收回權力——包括 Chris Waller 推動 IT、人資與財務整併以減少冗餘，以及副主席 Michelle Bowman 將銀行監理權進一步集中至華府——前費城聯準銀行總裁 Patrick Harker 在今年節目中強烈捍衛區域聯邦儲備銀行的價值。  </li><li>Beckworth 認為區域聯準銀行不僅為 FOMC 帶來多元視角，更扮演「深入地方與企業、勞工接觸的接地氣門面」，對維持聯準會公眾正當性至關重要，絕不該淪為只是「12 個智庫」。  </li><li>兩人特別回味 Harker 分享的「阿米希人（Amish）銀行」案例：阿米希人沒有政府核發的身分證件，必須由長老攜帶族譜背書才能滿足 KYC 法規，且銀行獲 FDIC 特批經營行動分行服務社區——這凸顯熟悉在地需求的銀行監理官無可取代。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[31:15] <strong>Peter Conti-Brown</strong>：談到聯準會獨特的制度設計，你今年訪問了前費城聯準銀行總裁 Pat Harker，討論理事會正逐步收回各區域聯準銀行的權力（如 Waller 整併後勤、Bowman 集中監理權）。你認為美國應該取消區域結構，還是保留它？ [32:35] <strong>David Beckworth</strong>：我覺得區域結構有其重要價值。在外界對聯準會充滿質疑甚至陰謀論的時代，區域總裁深入地方與企業、工會對話，是極為關鍵的公眾門面與正當性來源，同時也為 FOMC 帶來觀點多樣性。Harker 提到他剛上任時還能就銀行監理個案接受申訴並彈性裁量，卸任前監理官卻已全數直屬華府。我不希望區域聯準銀行最後退化成單純的 12 家智庫。 [34:30] <strong>Peter Conti-Brown</strong>：那集我最愛的片段就是「阿米希銀行」的例子。阿米希人沒有身分證，得由長老帶著家譜書來證明身分以符合 KYC，銀行還拿到 FDIC 特例豁免開行動分行去服務他們。這證明了不只銀行家，連在地的監理官都需要理解社區的獨特需求。</p></blockquote></div></details>
+<hr>
+<h3>8. 聯準會該縮表嗎？從「金融管道」看金融穩定風險（35:05）</h3>
+<p><strong>本段重點</strong></p>
+<ul><li>Beckworth 近年從過去專注名目 GDP 目標（NGDP targeting），轉而深度鑽研聯準會資產負債表與金融市場管道（plumbing），2026 年更走訪瑞典與捷克等歐洲央行。  </li><li>面對「縮表到底為什麼重要」的靈魂拷問，Beckworth 提出比純粹意識形態更務實的「金融穩定」論點：  </li></ul>
+<ol><li class="indent-1"><strong>銀行間拆款市場萎縮</strong>：當市場充斥過量準備金，銀行間拆款市場形同虛設，失去流動性調度的「第一道防線」，一旦壓力爆發，央行被迫從最後貸款人變成「第一線貸款人」。  </li><li class="indent-1"><strong>短期易擠兌負債膨脹（Raghuram Rajan 觀點）</strong>：在危機當下，充裕準備金與 QE 確實能迅速穩盤；但長期維持龐大資產負債表會讓銀行資產端充斥超安全流動性資產，進而在行為上誘使銀行負債端擴大使用短期可隨時擠兌的資金來源，長期反而讓整體金融體系更容易發生擠兌恐慌。  </li></ol>
+<ul><li>兩人都高度期待 Kevin Warsh 成立、納入 Jeremy Stein、Raghuram Rajan 與 Karen Dynan 的資產負債表專案小組後續報告。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[36:20] <strong>Peter Conti-Brown</strong>：以前聽眾都知道你痴迷於名目 GDP 目標，現在你整個變成了資產負債表與金融管道（plumbing）專家。今年你訪問了 Claudio Borio、Bill Nelson、Darrell Duffie 與 Chris Hughes，還去歐洲取經。既然你今天是來賓，請直說：我們為什麼要在乎聯準會資產負債表太大？ [40:25] <strong>David Beckworth</strong>：我這一年走訪歐洲後，觀點也從純粹的理論原則轉向更務實的「金融穩定」考量。第一，美國現在幾乎沒有活絡的銀行間拆款市場，但這原本應該是銀行調度資金的「第一道流動性防線」；當這個市場萎縮，壓力一來央行就得立刻出手，從最後貸款人淪為第一線貸款人。 [41:45] <strong>David Beckworth</strong>：第二，充裕準備金制度與 QE 在危機當下非常有效，我完全支持在危急時動用；但長期下來卻會「以穩定養出脆弱」。正如 Raghuram Rajan 的研究所示，當銀行體系資產端吸納越來越多超安全、高流動性資產時，會從行為上誘使它們在負債端增加短期、易遭擠兌的融資。正如 John Cochrane 所言，金融恐慌的本質就是對短期債務的擠兌。所以平時將資產負債表縮減至較溫和的水準，對長期金融穩定至關重要。</p></blockquote></div></details>
+<hr>
+<h3>9. 總體經濟與金融監理的匯流：資本 vs. 流動性監理（41:59）</h3>
+<p><strong>本段重點</strong></p>
+<ul><li>Conti-Brown 戲稱節目快變《FinReg Musings》，因為 2026 年有大量關於支付（Visa 的 Todd Fox）、券商監理（Fidelity 的 Martha Miller）、精簡主帳戶（skinny master account）與金融監理的集數。  </li><li>Beckworth 指出，2008 年後總經政策與流動性監理已緊密交織——正如 Bill Nelson 所指出，銀行流動性監理規範可能直接干擾聯準會執行利率路徑的能力，迫使總經學者必須正視監理制度。  </li><li>兩人重點討論紐約聯準銀行 Stefan Luck 與 Sergio Correia、Emil Verner 的顛覆性研究：歷史證據顯示銀行擠兌多半針對「體質不良、償債能力（solvency）有問題」的銀行，挑戰了 Diamond-Dybvig 認為「連好銀行也天生脆弱」的經典假設。這讓兩人重新反思：資本適足率監理與優質監理官是否遠比繁複的流動性監理更關鍵？Conti-Brown 並透露正與該團隊合作挖掘大蕭條時期未曾曝光的銀行檢查報告。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[43:30] <strong>Peter Conti-Brown</strong>：今年我們在華頓金融監理研討會上還開玩笑說，這節目快變成《金融監理沉思錄》了。過去總經政策與金融監理壁壘分明，為何現在完全交織在一起？ [44:50] <strong>David Beckworth</strong>：再也回不去 2008 年前那種總經課本裡完全不提金融監理的單純年代了。我今年越來越清楚地看到，流動性監理法規會直接削弱或放大貨幣政策效果，甚至阻礙聯準會執行目標利率路徑，總經學者根本無法迴避。 [46:25] <strong>Peter Conti-Brown</strong>：其中我最喜歡的一集是紐約聯準銀行的 Stefan Luck 代表他與 Sergio Correia、Emil Verner 的研究，那幾乎撼動了從 Diamond-Dybvig 到 Bernanke 的銀行脆弱性經典理論。你從中得到什麼啟發？ [47:30] <strong>David Beckworth</strong>：最大收穫是核心問題在於「償債能力（solvency）」而非單純流動性，也就是資本監理可能比流動性監理更關鍵。雖然雷曼倒閉等極端案例仍顯示流動性衝擊的破壞力，但這確實讓我重新質疑：在良好的資本適足率與專業監理官之外，現行龐雜的流動性監理究竟帶來多少額外價值？ [48:55] <strong>Peter Conti-Brown</strong>：我目前也正與這三位學者合作，透過大蕭條時期剛出土的銀行檢查報告重新檢視整個銀行監理架構。從存款保險定價到影子銀行邊界，現行制度幾乎都建立在「連好銀行也隨時可能倒閉、因此銀行很特殊必須被呵護」的前提上——如果這個前提是錯的，整套監理大廈都得重新思考。</p></blockquote></div></details>
+<hr>
+<h3>10. 回顧 2026 的歷史定位與展望 2027 四大主軸（49:04）</h3>
+<p><strong>本段重點</strong></p>
+<ul><li><strong>2026 年的歷史定位</strong>：在宏觀層面，雖然整體經濟與股市表現穩健（即便有 AI 與晶片股波動），但「頑固難解的最後一哩路通膨」仍是政策制定者最大痛點並左右了選舉；在制度層面，2026 年可能是全球央行從「龐大資產負債表與純地板系統（floor system）」轉向「需求驅動（demand-driven）運作機制」的關鍵轉折點。  </li><li><strong>2027 年四大觀察重點</strong>：  </li></ul>
+<ol><li class="indent-1"><strong>通膨與長期基本財政赤字</strong>：財政赤字無解下，未來是否被迫透過通膨融資？  </li><li class="indent-1"><strong>聯準會專案小組成果</strong>：資產負債表、溝通機制與通膨三大專案小組能否端出實質改革。  </li><li class="indent-1"><strong>AI 對實體經濟的衝擊</strong>：從技術話題進一步演變為實質總經變數。  </li><li class="indent-1"><strong>支付系統與代幣化金融</strong>：Beckworth 坦言自己對穩定幣（stablecoins）的熱情在 2026 年有所降溫（成長放緩），轉而認為「存款代幣化（tokenization of deposits）」與代幣化金融體系將更具影響力。</li></ol>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[51:10] <strong>Peter Conti-Brown</strong>：你認為 2026 年在貨幣與金融史上會如何被記住？ [51:20] <strong>David Beckworth</strong>：從大局看，這一年經濟與股市整體其實表現不錯，但最大難題就是揮之不去的頑固通膨——我們在 2023 年一度快跌破 3%，之後卻失去錨定、甚至略微上飄，這也深刻影響了今年的選舉。而從我關注的央行制度來看，2026 年很可能是全球央行告別超大資產負債表與純地板系統、邁向需求驅動運作機制的關鍵轉折點，而且在 Kevin Warsh 推動下，聯準會終於也加入了這場全球對話。 [53:35] <strong>Peter Conti-Brown</strong>：那展望 2027 年，你最關注哪些議題？ [53:48] <strong>David Beckworth</strong>：第一，上半年焦點仍是通膨，我特別擔心美國看不到盡頭的基本財政赤字，最終會不會只能靠通膨來融資。第二，期待聯準會的資產負債表、溝通與通膨專案小組能開花結果。第三，AI 對整體經濟的實質影響將越來越顯著。最後是支付創新：我今年對穩定幣的熱情稍微降溫，因為近期成長趨緩，我認為「存款代幣化」與整個代幣化金融體系的演進，在明年可能更值得密切追蹤。</p></blockquote></div></details>
+<hr>
+<h3>11. 剝除 AI 可取代的一切，人還剩下什麼？（53:18）</h3>
+<p><strong>本段重點</strong></p>
+<ul><li>節目尾聲轉向哲學與人生反思：Conti-Brown 讀完 Kevin Roose 的新書《The AGI Chronicles》後感到震撼與焦慮，追問 Beckworth「當演算法能把我們多數工作做得更好時，你不可被取代的核心是什麼？」  </li><li>Beckworth 從基督教信仰出發，認為人的靈魂、良知與「讓世界變得更好、造福所處社群（improve the welfare of the city）」的使命感，以及人與人之間真實的社群連結，是 AI 永遠無法取代的核心。  </li><li>Conti-Brown 亦以身為四個兒子父親的體悟呼應：AI 雖能代做領薪水的工作，卻無法替你體會親自讀完一本書、健身或與家人共同成長的生命鮮活感。節目最後 Beckworth 感謝聽眾、52 位來賓與 Mercatus Center 幕後團隊。</li></ul>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[55:35] <strong>Peter Conti-Brown</strong>：最後問個深層問題。我剛讀完 Kevin Roose 的《The AGI Chronicles》，震撼之餘也感到不安。當 AI 與代理人把我們多數專業工作都做得比我們更好時，剝除一切可被演算法取代的能力，David Beckworth 不可取代的核心是什麼？ [56:40] <strong>David Beckworth</strong>：對我而言，我深信人擁有靈魂與良知，這是 AI 永遠不會具備的。聖經裡無論是按才幹受託的比喻，還是耶利米書 29 章勉勵人們「為所居之城求平安與福祉」，都提醒我們存在的意義是運用天賦讓世界變得更好。就算 AI 接手了許多工作，我依然能透過研究與生活去造福他人、建立真實的社群連結——AI 或許能當某些人的偽朋友，但永遠無法取代人與人之間真實的情誼。 [59:05] <strong>Peter Conti-Brown</strong>：這句話深深觸動我。無論有無宗教信仰，「我為何而在」都是最重要的問題。AI 已經在某些我領薪水做的工作上比我厲害，但它永遠無法「替我」享受親手讀完一本書的樂趣，也無法替我體驗重訓、鐵人三項，或是陪伴四個不同年齡的兒子成長。 [01:02:35] <strong>David Beckworth</strong>：這一年真是滿懷感恩。在節目尾聲，我要特別感謝每週收聽的聽眾、今年參與的 52 位優秀來賓，以及 Mercatus Center 幕後辛苦製作與轉錄的同仁們，謝謝大家陪伴我們走過精彩的 2026 年！</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>節目官方逐字稿與參考連結</strong>：<a href="https://www.mercatus.org/macro-musings/2026-macro-musings-retrospective" target="_blank" rel="noopener noreferrer">Mercatus Center - 2026 Macro Musings Retrospective</a>  </li><li><strong>David Beckworth 個人專欄</strong>：<a href="https://macroeconomicpolicynexus.substack.com/" target="_blank" rel="noopener noreferrer">Macroeconomic Policy Nexus (Substack)</a>（內含本集提及的 1970 年代蓋洛普通膨民調圖表與歐洲央行資產負債表考察筆記）  </li><li><strong>2027 年重點追蹤事件</strong>：  </li></ul>
+<ol><li class="indent-1">聯準會主席 Kevin Warsh 旗下<strong>資產負債表專案小組</strong>（成員包含 Jeremy Stein、Raghuram Rajan、Karen Dynan）之正式建議報告，觀察聯準會是否從純地板系統轉向需求驅動機制。  </li><li class="indent-1">紐約聯準銀行 Stefan Luck 等人關於「償債能力 vs. 流動性監理」的後續研究與美國銀行監理框架調整。  </li><li class="indent-1">美國基本財政赤字與 2027 上半年通膨走勢，以及銀行體系「存款代幣化」的落地進展。</li></ol></div></section>
+    <!-- DAY_NAV_START --><nav class="day-nav" aria-label="相鄰日期導覽"><a class="day-nav-card" href="./2026-12-28.html"><span class="dn-dir">← 上一天</span><span class="dn-date">2026-12-28 週一</span></a><a class="day-nav-card right" href="./2026-12-30.html"><span class="dn-dir">下一天 →</span><span class="dn-date">2026-12-30 週三</span></a></nav><!-- DAY_NAV_END -->
+  </main>
+
+  <button type="button" class="top-fab" id="top-fab" aria-label="回到頂端">↑</button>
+  <footer>本頁已設為 noindex, nofollow，僅供個人閱讀參考。</footer>
+
+  <script>
+  (function() {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeOrder = ['auto', 'light', 'dark'];
+    var themeIcons = { auto: '🌓', light: '☀️', dark: '🌙' };
+    function getTheme() {
+      try { return localStorage.getItem('yt_reader_theme') || 'auto'; } catch (e) { return 'auto'; }
+    }
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = themeIcons[mode] || '🌓';
+      themeBtn.title = '主題：' + (mode === 'auto' ? '自動' : (mode === 'light' ? '暖紙淺色' : '暖炭深色'));
+      try { localStorage.setItem('yt_reader_theme', mode); } catch (e) {}
+    }
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', function() {
+      var cur = getTheme();
+      var next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+      applyTheme(next);
+    });
+
+    var sizes = [15, 16.5, 18, 20];
+    function getSize() {
+      try {
+        var v = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+        return isNaN(v) ? 16.5 : v;
+      } catch (e) { return 16.5; }
+    }
+    function nearestIdx(v) {
+      var best = 0;
+      for (var i = 1; i < sizes.length; i++) {
+        if (Math.abs(sizes[i] - v) < Math.abs(sizes[best] - v)) best = i;
+      }
+      return best;
+    }
+    function setSize(v) {
+      document.documentElement.style.setProperty('--reader-size', v + 'px');
+      try { localStorage.setItem('yt_reader_font', String(v)); } catch (e) {}
+    }
+    document.getElementById('font-dec').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.max(0, idx - 1)]);
+    });
+    document.getElementById('font-inc').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.min(sizes.length - 1, idx + 1)]);
+    });
+
+    var tsBtn = document.getElementById('ts-toggle-all');
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('details.transcript-box'));
+    function syncTsLabel() {
+      if (!boxes.length) { tsBtn.classList.add('hidden'); return; }
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      tsBtn.textContent = anyOpen ? '收合逐字稿' : '展開逐字稿';
+    }
+    syncTsLabel();
+    boxes.forEach(function(b) { b.addEventListener('toggle', syncTsLabel); });
+    tsBtn.addEventListener('click', function() {
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      boxes.forEach(function(b) { b.open = !anyOpen; });
+      syncTsLabel();
+    });
+
+    var fab = document.getElementById('top-fab');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    fab.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+  </script>
+</body>
+</html>

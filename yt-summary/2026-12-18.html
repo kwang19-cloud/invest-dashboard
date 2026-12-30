@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YT 摘要 2026-12-18">
+  <title>2026-12-18 週五｜YT-Summary 每日摘要</title>
+  <script>(function(){
+  try {
+    var t = localStorage.getItem('yt_reader_theme') || 'auto';
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var fs = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+    if (fs >= 14 && fs <= 22) document.documentElement.style.setProperty('--reader-size', fs + 'px');
+  } catch (e) {}
+})();</script>
+  <style>
+
+    :root {
+      color-scheme: light dark;
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DD;
+      --text: #29231E;
+      --text-2: #4A4037;
+      --muted: #7A6E63;
+      --border: #E3D9C8;
+      --accent: #9A4D2A;
+      --accent-soft: #F4E6DC;
+      --quote-bg: #F4EFE5;
+      --topbar-bg: rgba(247, 243, 235, 0.92);
+      --shadow: 0 2px 12px rgba(41, 35, 30, 0.06);
+      --radius: 16px;
+      --reader-size: 16.5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181512;
+        --surface: #221E1A;
+        --surface-2: #2D2722;
+        --text: #ECE4D8;
+        --text-2: #CFC4B4;
+        --muted: #9E9182;
+        --border: #3A322B;
+        --accent: #E08B5E;
+        --accent-soft: #35261D;
+        --quote-bg: #26211D;
+        --topbar-bg: rgba(24, 21, 18, 0.92);
+        --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181512;
+      --surface: #221E1A;
+      --surface-2: #2D2722;
+      --text: #ECE4D8;
+      --text-2: #CFC4B4;
+      --muted: #9E9182;
+      --border: #3A322B;
+      --accent: #E08B5E;
+      --accent-soft: #35261D;
+      --quote-bg: #26211D;
+      --topbar-bg: rgba(24, 21, 18, 0.92);
+      --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn, .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover, .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .nav-btn, .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-inner { padding: 9px 10px; gap: 6px; }
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 14px 14px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+
+    .hero {
+      margin: 4px 0 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero-cockpit {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 6px; }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc-item:hover { border-color: var(--accent); text-decoration: none; }
+    .toc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toc-title { font-size: 14px; font-weight: 700; line-height: 1.38; color: var(--text); }
+    .toc-meta { font-size: 12px; color: var(--muted); }
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .overview-card h1 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+    .overview-card ul { margin: 0; padding-left: 20px; }
+    .overview-card li { margin-bottom: 4px; }
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      font-size: var(--reader-size);
+    }
+    @media (max-width: 520px) {
+      .episode-card { padding: 16px 14px; }
+    }
+    .ep-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ep-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .ep-pill.ch { background: var(--accent-soft); color: var(--accent); }
+    .ep-pill.watch { border: 1px solid var(--border); }
+    .ep-yt-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ep-yt-link:hover { background: var(--accent-soft); text-decoration: none; }
+    .ep-heading {
+      font-size: 1.32em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", -apple-system, serif;
+    }
+    .ep-content h2 {
+      font-size: 1.12em;
+      margin: 1.35em 0 0.55em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ep-content h3 {
+      font-size: 1.02em;
+      margin: 1.15em 0 0.45em;
+      color: var(--text);
+    }
+    .ep-content h4 {
+      font-size: 0.96em;
+      margin: 0.95em 0 0.35em;
+      color: var(--text-2);
+    }
+    .ep-content p {
+      margin: 0 0 0.85em;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .ep-content ul, .ep-content ol {
+      margin: 0 0 0.9em;
+      padding-left: 22px;
+      color: var(--text-2);
+    }
+    .ep-content li { margin-bottom: 0.4em; overflow-wrap: break-word; }
+    .ep-content li.indent-1 { margin-left: 18px; list-style-type: circle; }
+    .ep-content li.indent-2 { margin-left: 34px; list-style-type: square; }
+    .ep-content hr {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.25em 0;
+    }
+    .ep-content blockquote {
+      margin: 0.55em 0 0.95em;
+      padding: 12px 14px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--text-2);
+    }
+    .ep-content blockquote p:last-child { margin-bottom: 0; }
+    .ep-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+    }
+    .ep-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      line-height: 1.55;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 1em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; min-width: 380px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .transcript-box {
+      margin: 0.55em 0 1.1em;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .transcript-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .transcript-summary::-webkit-details-marker { display: none; }
+    .ts-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .transcript-body {
+      padding: 12px 14px;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .transcript-body blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 8px;
+    }
+    .transcript-body > *:last-child { margin-bottom: 0; }
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .day-nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .day-nav-card.right { text-align: right; }
+    .day-nav-card.disabled { opacity: 0.5; pointer-events: none; }
+    .dn-dir { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dn-date { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .top-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 35;
+    }
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-btn" href="./">← 列表</a>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="font-dec" aria-label="縮小字級">A-</button>
+        <button type="button" class="tool-btn" id="font-inc" aria-label="放大字級">A+</button>
+        <button type="button" class="tool-btn" id="ts-toggle-all">收合逐字稿</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="切換深淺色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">📺 3 集頻道摘要</span>
+        <a class="hero-cockpit" href="../">← 投資決策座艙</a>
+      </div>
+      <h1>2026-12-18（週五）</h1>
+      <div class="hero-sub">涵蓋頻道：The Verge、Ali Abdaal、Behind the Balance Sheet</div>
+    </section>
+
+    <div class="toc-card"><div class="toc-label">本日集數快跳（共 3 集）</div><div class="toc-list"><a class="toc-item" href="#ep-1"><span class="toc-num">01</span><span class="toc-main"><span class="toc-title">The AI industry is having a Muse moment | The Vergecast</span><span class="toc-meta">The Verge · 43:22 · 🟡 選擇性觀看（20…</span></span></a><a class="toc-item" href="#ep-2"><span class="toc-num">02</span><span class="toc-main"><span class="toc-title">How to Actually Achieve Your Goals in 2027 (Evidence-Based)</span><span class="toc-meta">Ali Abdaal · 11:23 · ⚪ 手機看摘要即可（…</span></span></a><a class="toc-item" href="#ep-3"><span class="toc-num">03</span><span class="toc-main"><span class="toc-title">Meta&#x27;s data centre financing: is it wasting shareholders&#x27; money?（Shorts 短片）</span><span class="toc-meta">Behind the Balance Sheet · 0:24 · ⚪ 手機看摘要即可（…</span></span></a></div></div>
+    <section class="overview-card"><h1>📺 每日 YouTube 追蹤摘要（2026-12-18）</h1>
+<ul><li><strong>追蹤時間區間</strong>：2026-12-17 08:06 至 2026-12-18 08:06（台北時間）  </li><li><strong>本期收錄新片數</strong>：3 支（涵蓋 The Verge、Ali Abdaal、Behind the Balance Sheet）</li></ul>
+<hr></section>
+    <section class="episode-card" id="ep-1"><div class="ep-meta-bar"><span class="ep-pill ch">The Verge</span><span class="ep-pill">43:22</span><span class="ep-pill watch">🟡 選擇性觀看（20…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=9Yf9PYc6fx4" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 The AI industry is having a Muse moment | The Vergecast</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：The Verge  </li><li><strong>講者／來賓</strong>：主持人 David Pierce；來賓 Hayden Field（The Verge 資深 AI 記者）  </li><li><strong>影片長度 ｜ 發布日期</strong>：43:22 ｜ 2026-12-17  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=9Yf9PYc6fx4" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=9Yf9PYc6fx4</a>  </li><li><strong>電腦觀看建議</strong>：🟡 選擇性觀看（2026 年底 AI 產業轉折點總盤點，拆解為何 AI 實驗室從「純拚前沿模型」轉向「產品化與易用性」，以及 AI 寫程式帶來的系統脆弱性與 2027 產業預測；手機看摘要與分段重點即可掌握全貌）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：2026 年底短短 72 小時內，Google（Gemini 整合類 Muse 代理）、OpenAI（電腦操作工具 Skydive 與原生影音理解模型 GPT-6.3 Astra）與 Anthropic（Claude iOS 小工具與 Claude Ship）接連出招，標誌著 AI 產業迎來「Muse 時刻」——勝負關鍵正式從模型跑分轉向大眾化產品體驗與商業變現。  </li><li><strong>三個關鍵觀點</strong>：  </li></ul>
+<ol><li class="indent-1"><strong>從「模型軍備競賽」轉向「Muse 化（簡化與破圈）」</strong>：過去四年 AI 實驗室只談新模型有多強，但 Meta 憑藉免費、一鍵下載的 <strong>Muse</strong> 成為繼初代 ChatGPT 後首個真正打進非科技圈大眾的 AI 產品，迫使 OpenAI、Anthropic 與 Google 面對現實：Anthropic 已上市、OpenAI 傳將於 2027 年初 IPO，都必須擴張一般用戶並賺錢，因此紛紛化繁為簡（如 OpenAI 合併 ChatGPT Work 分頁並壓低訂閱門檻）。  </li><li class="indent-1"><strong>AI 代理「能用了」，但一般人要的不是「萬能電腦操作」，而是「笨一點但零摩擦」的專用工具</strong>：雖然 OpenAI 的 <strong>Skydive</strong> 展示出目前最強的電腦操作能力（但 macOS 安裝過程安全警告極為繁瑣），兩位講者直言多數非重度玩家根本不知道「Computer Use」是什麼，也不習慣用提示詞思考。真正能搶下下一個「Muse 時刻」的頭號候選人是 <strong>Google</strong>——擁有龐大生態整合與免費讓利財力，但前提是必須先把 Gemini 與 Gmail 的整合做好。  </li><li class="indent-1"><strong>2027 三大產業清算：反 AI 民粹、AI 寫程式導致系統變脆、前沿推進放緩</strong>：大型科技公司工程師已幾乎不再手寫程式，甚至在 Anthropic 推出自動化審核合併工具 <strong>Claude Ship</strong> 後，被迫在缺乏人類把關下快速上線 AI 程式碼，導致近期多起服務當機並非駭客攻擊而是 AI 臭蟲所致。兩人預期 2027 年國會與大眾對反 AI 民粹的清算將加劇，且受限於算力瓶頸、政治風險與商業化壓力，前沿模型推進速度將被迫放緩（除非遞歸自我改進 RSI 提前爆發）。  </li></ol>
+<ul><li><strong>最值得看的時間點</strong>：  </li><li class="indent-1"><code>00:41–12:29</code>：年底 72 小時 AI 產品爆發潮、Google 重返領先與「Muse 化」破圈效應  </li><li class="indent-1"><code>15:53–27:52</code>：Skydive 電腦操作實測反思、為何大眾需要更簡單產品，以及 Google 能否靠免費生態拿下下一波勝局  </li><li class="indent-1"><code>27:52–36:40</code>：2027 預測——反 AI 民粹清算、Claude Ship 自動合併造成的軟體脆弱性與前沿降速</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 年底 AI 產品大爆發：Google 反彈、GPT-6.3 Astra 與「簡化」轉向（00:41）</h3>
+<p><strong>本段重點</strong>：回顧 2026 年底過去 72 小時密集登場的產品：Gemini 推出整合類 Muse 體驗的代理功能、OpenAI 推出電腦操作工具 <strong>Skydive</strong> 與首次原生理解影音的模型 <strong>GPT-6.3 Astra</strong>（承接先前關閉的 Sora 底層技術）、Claude 推出可自建 iOS Widget 的功能。David 與 Hayden 指出，這讓人聯想到一年前 Claude Code 引爆的浪潮，而更關鍵的轉變在於 OpenAI 核心產品負責人 Tibo 坦言 2027 年的主軸是「簡化（Simplicity）」——各家終於意識到光靠前沿模型還不夠，必須做出大眾真的會用的產品並創造營收。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:41] David Pierce：原本我年底只想盤點一下 2026 年的 AI 贏家與輸家——Anthropic 上市了、OpenAI 準備上市、Nvidia 暴跌——但就在過去 72 小時內，整個 AI 產業彷彿突然集體開竅，一口氣推出一堆好產品：Gemini 把類似 Muse 的代理塞進產品裡、OpenAI 推出讓大家瘋狂的電腦操作工具 <strong>Skydive</strong>、Claude 甚至能直接做 iOS 小工具。這很像一年前 Claude Code 引爆的核彈時刻。 [02:00] Hayden Field：這些其實都是漸進累積的成果，但確實是巨大躍進。像 <strong>GPT-6.3 Astra</strong> 首次能原生理解影片與音訊，就是承接他們關閉 Sora 後在後端持續研發的成果；而 Google 幾個月前還因為 Gemini 3.5 與 4 延遲被看衰，現在又瞬間重返領先位置——這就像每週都在搶爬梯子一樣。 [04:15] Hayden Field：我前幾天訪問 OpenAI 核心產品與平台負責人 Tibo，他提到 2027 年的關鍵字是「簡化（Simplicity）」。一來他們看到獨立開發者一個週末就能做出爆紅代理 OpenClaw，二來他們現在真的得賺錢、擴大用戶基數，不能再只取悅投資人了。 [08:50] Hayden Field：不過各家並沒有放棄衝刺前沿模型——因為對中國追趕的恐懼與川普政府的壓力，他們現在陷入「一邊拚最前沿、一邊做大眾產品賺錢」的雙線作戰，但算力資源並不是無限的。</p></blockquote></div></details>
+<h3>2. 「Muse 化」席捲產業與 AI 代理的破圈瓶頸（09:50）</h3>
+<p><strong>本段重點</strong>：探討 Meta 的 <strong>Muse</strong> 如何靠免費、安全、一鍵下載成為初代 ChatGPT 之後第一個真正打進普通人（甚至朋友媽媽們）生活的 AI 產品，下載量媲美 Threads 與 Disney+。David 實測升級百美元方案使用 OpenAI 的 Skydive，承認它操控視窗與打字極快，但質疑一般大眾根本不想「叫電腦幫自己操作電腦」，更不習慣用提示詞思考。兩位講者一致認為，要征服非重度玩家，產品反而必須「更笨、更單純、零決策疲勞」（如同 OpenAI 取消獨立分頁將 ChatGPT Work 合併回主介面）。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[09:50] David Pierce：我們正在見證整個產業的「Muse 化（Museification）」。Muse 是繼初代 ChatGPT 之後，第一個讓我身邊完全不懂科技的一般人也想用的 AI 產品，現在 Google 跟 Claude Duet 顯然都在往這個方向靠攏。 [10:40] Hayden Field：Muse 的成功在於它把 OpenClaw 這類代理變得更安全、免費且「一鍵下載」就能用，連朋友的媽媽都在用。這逼得 OpenAI 最近也把原本百美元起跳的功能壓低到約 20 美元訂閱價。2027 年的主題將是把 AI 代理推向科技圈以外的新族群。 [16:25] David Pierce：我花了 100 美元升級試用 <strong>Skydive</strong>，它確實超快、功能強大，但說實話，一般人根本沒有那麼多事想叫電腦代勞。AI 圈的人已經把大腦改造成「凡事從提示詞出發」，但普通人不是這樣生活的。你其實需要做出更笨、更簡單、直接解決單一痛點的產品，而不是丟給大家一個萬能工具。 [21:15] Hayden Field：完全同意，民眾不想承受「該選哪個模型、點哪個分頁」的決策疲勞。OpenAI 最近把 ChatGPT Work 合併回一般 ChatGPT 就是看清了這一點。</p></blockquote></div></details>
+<h3>3. 誰能拿下下一個「Muse 時刻」？Google 的機會與 Gmail 痛點（24:34）</h3>
+<p><strong>本段重點</strong>：在 Anthropic、OpenAI 與 Google 三雄中，Hayden 押注 <strong>Google</strong> 最有機會創造下一個 Muse 時刻：原因在於 Anthropic 已上市、OpenAI 傳將於 2027 年初上市，兩者都背負迫切營收壓力、無法長期免費補貼；唯獨 Google 財力雄厚、擁有橫跨 iPhone 用戶的龐大應用生態，能提供「免費且夠好用」的代理服務。但 David 與 Hayden 也狠批 Google 至今沒把 Gemini 整合進 Gmail（甚至連讓 Gemini 幫你退訂廣告信都做不好，反而讓 Muse 在管理信箱上贏過 Gmail），直言 Google 若再不抓緊機會就太浪費王牌。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[24:34] David Pierce：如果要在 Anthropic、OpenAI、Google 三家裡押一家拿下「下一個 Muse 時刻」，你押誰？ [24:55] Hayden Field：我最驚訝的是 Google 竟然還沒衝得更前面。他們有現成生態與雄厚資金，可以讓產品免費——對一般大眾來說，「免費且不錯」永遠打敗「付費但更好」。Anthropic 已經上市、OpenAI 據傳 2027 年初也要上市，他們沒辦法把東西都免費送，所以只要 Google 別搞砸，最有機會的就是 Google。 [26:25] David Pierce：這也是我最受不了的地方——竟然有這麼多人說「Muse 管理我的信箱比 Gmail 還好用」！如果 Google 沒辦法用 Gemini 修好 Gmail、連幫我一鍵退訂促銷信都做不好，真的該把產品經理全開除了。</p></blockquote></div></details>
+<h3>4. 2027 三大預測：反 AI 民粹清算、AI 程式碼脆化與前沿放緩（27:52）</h3>
+<p><strong>本段重點</strong>：Hayden 提出 2027 三大預測：一、反 AI 民粹將迎來真正清算（反駁科技圈稱反對者「口嫌體正直」的說法，加上新國會上任、時代雜誌年度風雲人物 Dario Amodei 的末日警告與馬斯克告 Sam Altman 訴訟揭露的內幕，各家實驗室將面臨嚴厲檢視）；二、AI 代理普及化；三、軟體工程徹底變形——大科技公司工程師已淪為「按核准鍵的人」，甚至在 Anthropic 推出自動化 PR 審查合併工具 <strong>Claude Ship</strong> 後被施壓連人工審核都省掉，導致系統故障與當機頻傳，許多號稱「非駭客攻擊」的當機其實是無人看管的 AI 程式碼惹的禍。David 則預測 2027 年前沿模型研發將因算力、政治與商業化壓力而放緩，並提醒軟體正進入「功能更新更快、但也更脆弱難修」的弔詭時代。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[27:52] Hayden Field：我對 2027 年最大的預測是「反 AI 民粹清算」。很多 AI 實驗室喜歡說反 AI 的人其實私下都在偷用、很虛偽，這根本是錯的；而且被迫使用不代表你喜歡它。加上新國會上任、《時代》年度風雲人物 Dario Amodei 大談 AI 毀滅風險，以及馬斯克與 Sam Altman 官司揭露的難看內幕，2027 年的檢視壓力會非常激烈。 [31:20] Hayden Field：另一件大事是軟體工程正在劇變。我問過各大科技公司的工程師，他們幾乎已經認不出自己的工作——整天只是在核准 AI 寫的程式碼。自從 Anthropic 感恩節推出自動化審核與合併 PR 的 <strong>Claude Ship</strong> 後，團隊甚至被施壓連人工審核都跳過，結果造成大量當機與 Bug。以後看到服務掛點官方說「不是網攻」，很多時候就是沒人看過的 AI 程式碼出包了。 [32:55] David Pierce：我的預測是 2027 年前沿模型推進會明顯放緩——算力卡關、政治風險高，加上 OpenAI 和 Anthropic 得去認真做無聊但賺錢的企業垂直軟體（像會計軟體）。我們現在正處於一個極其詭異的時代：所有軟體功能都以史上最快速度變強，同時卻也變得更脆弱、一旦壞掉能修的人更少。 [35:55] David Pierce：對了，下節目後你一定要試著在 Mac 上安裝 Skydive，Apple 跳出來的安全警告多到嚇死人，你簡直像在簽賣身契一樣才讓它接管電腦。</p></blockquote></div></details>
+<h3>5. 假期數位減壓小技巧：全面開啟「靜音傳送通知」（39:45）</h3>
+<p><strong>本段重點</strong>：節目尾聲 David 分享一個實用的假期手機設定秘訣：不要關掉通知（否則反而會因為焦慮漏接而更常主動點開 App），而是把所有 App 的通知音效與震動全關掉、設為「靜音傳送（Deliver Quietly）」（只保留太太連打兩通電話會響鈴）。如此一來，手機不再主動打斷你，而是變成由你主動滑開、一次篩選處理的「個人資訊收件匣」。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[39:45] David Pierce：結尾分享一個假期遠離手機的小技巧：我現在把手機上幾乎所有音效與震動都關了，把訊息與新聞全部設成「靜音傳送」，只有我太太連打兩通電話才會響。我發現徹底關掉通知反而會讓我焦慮地一直點開 App 檢查；但改成「靜音傳送」後，通知都在那裡不會漏，只是不再震動催促我，讓我只在自己準備好時主動打開像收件匣一樣快速處理。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>追蹤 2027 年初 OpenAI IPO 進度，以及 Google 是否加速將 Gemini 代理深度整合進 Gmail 與 Workspace 以搶奪大眾市場。  </li><li>關注企業大規模採用 AI 自動寫碼與自動合併（如 Claude Ship）後，2027 年雲端與 SaaS 服務當機頻率上升是否催生新一代 AI 程式碼驗證與維運工具需求。</li></ul></div></section>
+<section class="episode-card" id="ep-2"><div class="ep-meta-bar"><span class="ep-pill ch">Ali Abdaal</span><span class="ep-pill">11:23</span><span class="ep-pill watch">⚪ 手機看摘要即可（…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=GjAMvuopeD8" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 How to Actually Achieve Your Goals in 2027 (Evidence-Based)</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：Ali Abdaal  </li><li><strong>講者／來賓</strong>：Ali Abdaal（前醫師轉型創業家、《Feel-Good Productivity》暢銷書作者、生產力工具 Superfocus 共同創辦人）  </li><li><strong>影片長度 ｜ 發布日期</strong>：11:23 ｜ 2026-12-17  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=GjAMvuopeD8" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=GjAMvuopeD8</a>  </li><li><strong>電腦觀看建議</strong>：⚪ 手機看摘要即可（11 分鐘結構清晰的實證目標達成框架，五步驟「SPARK 方法」直接看文字整理即可馬上套用到 2027 年度計畫）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：針對最常見的三個新年願望（變健康、戒掉拖延、創業），Ali Abdaal 結合多篇心理學實證研究提出五步驟「<strong>SPARK 方法</strong>」，徹底彌合「有好意圖卻沒執行」的鴻溝。  </li><li><strong>三個關鍵觀點</strong>：  </li></ul>
+<ol><li class="indent-1"><strong>具體且正向（S）＋ 寫在紙上／每日可見（P）</strong>：Locke 與 Latham 跨度 35 年的研究顯示，「我會盡力」是最弱的目標，必須加上數字與期限；瑞典千人追蹤研究也證明「趨近型正向目標」達成率（59%）明顯高於「迴避型停止目標」（47%）。此外，多明尼加大學研究顯示光是把目標寫下來，達成機率就能提高 42%。  </li><li class="indent-1"><strong>行事曆時間區塊（A）＋ 事前預演路障（R）</strong>：Peter Gollwitzer 彙整 94 項獨立測試證實「執行意圖（Implementation Intentions）」具備中至高度正向效果——如果目標沒被排進每週行事曆，幾乎注定失敗。而在執行當下（例如冷雨早晨不想起床跑步），運用心理學家 Gabriele Oettingen 的 <strong>WOOP 方法</strong>（或水晶球法）花 5 分鐘提前寫下前三大可能失敗原因與「如果…就…」備案（下雨就改去健身房跑跑步機），能大幅降低放棄風險。  </li><li class="indent-1"><strong>每週進度追蹤與公開回報（K）</strong>：2016 年涵蓋 138 篇研究、2 萬人的統合分析證實，實體記錄進度並向他人回報能顯著提升達標率。只需每週五或週日花 5–10 分鐘做「紅／黃／綠燈」週回顧，並向伴侶、朋友或問責夥伴同步進度，就能避免年初三分鐘熱度後徹底遺忘目標。  </li></ol>
+<ul><li><strong>最值得看的時間點</strong>：  </li><li class="indent-1"><code>00:34–04:27</code>：SPARK 前兩步（具體正向改寫示範＋寫下目標提升 42% 達標率）  </li><li class="indent-1"><code>06:53–10:39</code>：WOOP 水晶球預演路障法與 5 分鐘紅黃綠燈週回顧實作</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. S（Specific &amp; Positive）：把模糊願望改寫為具體且正向的目標（00:34）</h3>
+<p><strong>本段重點</strong>：引用 Locke &amp; Latham 35 年目標設定研究，指出「變健康」這類盡力而為的目標缺乏衡量標準與終點線；再引述瑞典逾千人一年期追蹤研究，顯示正向「開始做什麼（Approach Goals）」達標率為 59%，勝過負向「停止做什麼（Avoidance Goals）」的 47%。示範改寫：變健康 →「12 週內不間斷跑完 5 公里」；戒拖延 →「未來 12 週每個平日午餐前完成 90 分鐘深度工作，達成率 80%」；創業 →「3 個月內簽下第一位付費客戶」。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:34] Ali Abdaal：SPARK 的第一個字母 <strong>S</strong> 代表「具體且正向（Specific and Positive）」。像「變健康」這種目標太模糊了，Locke 與 Latham 總結 35 年研究發現，「我會盡力」是最弱的目標，你需要具體數字和終點線。 [01:15] Ali Abdaal：另外像「戒掉拖延」是負向的「停止型目標」。瑞典一項追蹤逾千人一整年的研究發現，負向迴避目標的達成率是 47%，而正向趨近目標達 59%。所以我們把三個目標升級為：「12 週內不間斷跑完 5K」、「未來 12 週有 80% 的平日午餐前完成 90 分鐘深度工作」、以及「3 個月內拿下第一個付費客戶」。</p></blockquote></div></details>
+<h3>2. P（Put It on Paper）：把目標寫下來並放在每天看得到的地方（02:25）</h3>
+<p><strong>本段重點</strong>：引用美國個人成長大師 Jim Rohn 25 歲破產時被導師 Earl Shoaff 詢問「目標清單在哪裡」的經典故事，並引用多明尼加大學（Dominican University）149 人研究，指出光是將目標白紙黑字寫下，達成機率就比只在腦中想高出 42%。重點是寫在紙本或每天打開的 App 頂端（Ali 使用自家 Superfocus），確保每日可見。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[02:25] Ali Abdaal：有了好目標卻只留在腦子裡還不夠。<strong>P</strong> 代表「寫在紙上（Put it on paper）」。商業導師 Earl Shoaff 曾對 25 歲一文不名的 Jim Rohn 說：「你連目標清單都沒寫，我就能猜出你銀行存款大概多少。」 [03:35] Ali Abdaal：多明尼加大學追蹤 149 人的研究顯示，把目標寫下來的人，達成機率高出 42%。只要花幾分鐘寫在每天都看得到的紙上或生產力 App 最上方，就能換來 42% 的勝率提升。</p></blockquote></div></details>
+<h3>3. A（Allocate Time）：用行事曆時間區塊落實執行意圖（04:27）</h3>
+<p><strong>本段重點</strong>：穿插預告 2027 年 1 月 2 日免費年度線上峰會 Spark 後，指出多數人目標失敗的共同特徵就是「打開行事曆完全看不到為目標預留的時間」。引用心理學家 Peter Gollwitzer 彙整 94 項測試的「執行意圖（Implementation Intentions）」研究，提前約定具體的「時間與地點」（如週一三五早上 7–8 點公園跑步、平日 9:00–10:30 深度工作、週二四晚間與週末做副業），將理想週程具象化。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[05:05] Ali Abdaal：我輔導學員時最常做一件事：叫他們打開行事曆。結果九成的人嘴上說想跑步或創業，行事曆裡卻完全沒有排時間。這就是 <strong>A：分配時間（Allocate time）</strong>。 [05:30] Ali Abdaal：Peter Gollwitzer 彙整 94 項獨立測試證實，「執行意圖」——也就是提前約定在某個時間地點做某件事（例如週一三五早上 7 點在公園跑步）——對達標有中至高度顯著效果。先把你理想中的普通一週放進時間區塊裡。</p></blockquote></div></details>
+<h3>4. R（Roadblocks）：用 WOOP 與水晶球法提前消滅路障（06:53）</h3>
+<p><strong>本段重點</strong>：即使行事曆排好了，週一早上 7 點天冷下雨不想出門的那一刻，正是多數目標陣亡的「執行鴻溝」。引用心理學家 Gabriele Oettingen 的 <strong>WOOP 方法</strong>（Wish 願望、Outcome 成果、Obstacle 障礙、Plan 計畫）以及 Ali 在書中稱為「水晶球法」的技巧：花 5 分鐘假想未來失敗了，列出最可能害你失敗的前三大障礙（例如倫敦冬天太冷、怕被拒絕而不敢開發客戶），並提前寫好「如果…就…」的應對方案（下雨就改去健身房跑跑步機）。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[06:53] Ali Abdaal：週一早上七點外面又冷又下雨，你根本不想離開被窩——這就是目標陣亡的「執行鴻溝」。<strong>R</strong> 代表「預見路障（Roadblocks）」。 [07:25] Ali Abdaal：心理學家 Gabriele Oettingen 提出 <strong>WOOP 方法</strong>，我在書裡叫它「水晶球法」：想像透過水晶球看到自己沒達標，寫下最可能導致失敗的前三個原因，再為每個障礙寫一個「如果…就…」備案（例如：如果下雨，我就去健身房跑跑步機）。只要花 5 分鐘事前預演，達標率就會大幅躍升。</p></blockquote></div></details>
+<h3>5. K（Keep Track）：每週 5–10 分鐘紅黃綠燈追蹤與公開問責（08:47）</h3>
+<p><strong>本段重點</strong>：引用 2016 年涵蓋 138 項研究、2 萬人的統合分析，證實「追蹤進度」——特別是實體記錄並向他人公開回報——對達標影響最顯著；多明尼加大學研究也顯示「寫下目標＋每週回報朋友」的組別表現遠勝只寫目標的人。建議每週五或週日花 5–10 分鐘替每個目標標記紅／黃／綠燈，檢視偏離原因並訂出下週修正行動，與伴侶或朋友分享進度。最後複習 SPARK 五步驟並預告下一支談「為何年度目標常是浪費時間」的影片。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[08:47] Ali Abdaal：最後一個字母 <strong>K</strong> 是「持續追蹤（Keep track）」。2016 年一項涵蓋 138 篇研究、2 萬人的統合分析證實，追蹤目標進度——尤其當你實體記錄並向他人回報時——能大幅提升達成率。 [09:45] Ali Abdaal：最簡單的做法就是每週五晚上或週日花 5 到 10 分鐘做週回顧，幫每個目標打上「綠燈（在軌道上）、黃燈（有風險）、紅燈（完全偏離）」，寫下下週如何拉回正軌，並把進度傳給朋友或伴侶。 [10:39] Ali Abdaal：總結 SPARK 五步驟：具體正向（S）、寫下來（P）、排進時間表（A）、預演路障（R）、每週追蹤（K）。做法極簡單，卻能大幅拉高你在 2027 年真正實現目標的勝率。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>可直接將 2027 年核心投資研究或健康／工作目標套用 SPARK 五步驟（搭配每週 5 分鐘紅黃綠燈週回顧）落地執行。</li></ul></div></section>
+<section class="episode-card" id="ep-3"><div class="ep-meta-bar"><span class="ep-pill ch">Behind the Balance Sheet</span><span class="ep-pill">0:24</span><span class="ep-pill watch">⚪ 手機看摘要即可（…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=Y8IN4cmMbAw" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Meta's data centre financing: is it wasting shareholders' money?（Shorts 短片）</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：Behind the Balance Sheet  </li><li><strong>講者／來賓</strong>：Behind the Balance Sheet 節目訪談精華（財報分析觀點短片）  </li><li><strong>影片長度 ｜ 發布日期</strong>：0:24 ｜ 2026-12-17  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=Y8IN4cmMbAw" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=Y8IN4cmMbAw</a>  </li><li><strong>電腦觀看建議</strong>：⚪ 手機看摘要即可（24 秒 Shorts 短評，點出 Meta 付高額費用給 Blue Owl 將資料中心移出資產負債表的財務操作爭議）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<ul><li><strong>一句話核心</strong>：短短 24 秒犀利質疑 Meta 支付高額費用給私募資產管理巨頭 <strong>Blue Owl</strong>、只為將大型 AI 資料中心移出資產負債表（Off-balance-sheet）的融資操作，直指這種「帳面美化」實質上是在浪費股東資金。  </li><li><strong>三個關鍵觀點</strong>：  </li></ul>
+<ol><li class="indent-1"><strong>昂貴的表外融資代價</strong>：Meta 為了不讓龐大的資料中心建設出現在自家資產負債表上，向 Blue Owl 支付了極為高昂的融資成本。  </li><li class="indent-1"><strong>代理問題與所有權檢驗</strong>：講者一針見血指出，如果 Mark Zuckerberg 個人 100% 持有這家公司，他「一百年都不會這樣做」，因為為了假裝資產不在名下而付出更高昂的資本成本毫無經濟合理性。  </li><li class="indent-1"><strong>資產憑空消失的會計魔術</strong>：諷刺這類結構化融資讓龐大資料中心彷彿「奇蹟般漂浮在半空中」，不在任何人的資產負債表上，提醒投資人審視科技巨頭 AI 資本支出時必須留意表外負債風險。  </li></ol>
+<ul><li><strong>最值得看的時間點</strong>：  </li><li class="indent-1"><code>00:00–00:24</code>：全片僅 24 秒，直接閱讀下方完整逐字稿即可。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 質疑 Meta 透過 Blue Owl 進行資料中心表外融資（00:00）</h3>
+<p><strong>本段重點</strong>：批評 Meta 付給 Blue Owl 高額費用以將大型資料中心移出資產負債表，直言若是由創辦人完全自掏腰包絕不會做這種不划算的帳面魔術。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:00] 講者：到底為什麼有人會這樣做？我特別困惑的是，Meta 竟然付給 Blue Owl 一筆高得離譜的費用，只為了把他們的大型資料中心移出資產負債表。如果 Mark Zuckerberg 獨資擁有這家公司，他一百年都不會這樣做，因為為了讓帳面看起來好像不屬於自己而付出更高昂的成本，根本不划算。現在這座資料中心不在任何人的資產負債表上，彷彿奇蹟般漂浮在半空中。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li>後續可留意 Behind the Balance Sheet 是否發布針對 Meta 與 Blue Owl 表外資料中心融資結構的完整長篇財報拆解，並比對科技巨頭（Meta、Amazon、Microsoft、Oracle）在 AI 基建表外融資與租賃負債揭露上的差異。</li></ul></div></section>
+    <!-- DAY_NAV_START --><nav class="day-nav" aria-label="相鄰日期導覽"><a class="day-nav-card" href="./2026-12-17.html"><span class="dn-dir">← 上一天</span><span class="dn-date">2026-12-17 週四</span></a><a class="day-nav-card right" href="./2026-12-19.html"><span class="dn-dir">下一天 →</span><span class="dn-date">2026-12-19 週六</span></a></nav><!-- DAY_NAV_END -->
+  </main>
+
+  <button type="button" class="top-fab" id="top-fab" aria-label="回到頂端">↑</button>
+  <footer>本頁已設為 noindex, nofollow，僅供個人閱讀參考。</footer>
+
+  <script>
+  (function() {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeOrder = ['auto', 'light', 'dark'];
+    var themeIcons = { auto: '🌓', light: '☀️', dark: '🌙' };
+    function getTheme() {
+      try { return localStorage.getItem('yt_reader_theme') || 'auto'; } catch (e) { return 'auto'; }
+    }
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = themeIcons[mode] || '🌓';
+      themeBtn.title = '主題：' + (mode === 'auto' ? '自動' : (mode === 'light' ? '暖紙淺色' : '暖炭深色'));
+      try { localStorage.setItem('yt_reader_theme', mode); } catch (e) {}
+    }
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', function() {
+      var cur = getTheme();
+      var next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+      applyTheme(next);
+    });
+
+    var sizes = [15, 16.5, 18, 20];
+    function getSize() {
+      try {
+        var v = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+        return isNaN(v) ? 16.5 : v;
+      } catch (e) { return 16.5; }
+    }
+    function nearestIdx(v) {
+      var best = 0;
+      for (var i = 1; i < sizes.length; i++) {
+        if (Math.abs(sizes[i] - v) < Math.abs(sizes[best] - v)) best = i;
+      }
+      return best;
+    }
+    function setSize(v) {
+      document.documentElement.style.setProperty('--reader-size', v + 'px');
+      try { localStorage.setItem('yt_reader_font', String(v)); } catch (e) {}
+    }
+    document.getElementById('font-dec').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.max(0, idx - 1)]);
+    });
+    document.getElementById('font-inc').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.min(sizes.length - 1, idx + 1)]);
+    });
+
+    var tsBtn = document.getElementById('ts-toggle-all');
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('details.transcript-box'));
+    function syncTsLabel() {
+      if (!boxes.length) { tsBtn.classList.add('hidden'); return; }
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      tsBtn.textContent = anyOpen ? '收合逐字稿' : '展開逐字稿';
+    }
+    syncTsLabel();
+    boxes.forEach(function(b) { b.addEventListener('toggle', syncTsLabel); });
+    tsBtn.addEventListener('click', function() {
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      boxes.forEach(function(b) { b.open = !anyOpen; });
+      syncTsLabel();
+    });
+
+    var fab = document.getElementById('top-fab');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    fab.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+  </script>
+</body>
+</html>
