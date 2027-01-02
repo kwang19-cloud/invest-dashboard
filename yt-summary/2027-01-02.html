@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="YT 摘要 2027-01-02">
+  <title>2027-01-02 週六｜YT-Summary 每日摘要</title>
+  <script>(function(){
+  try {
+    var t = localStorage.getItem('yt_reader_theme') || 'auto';
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    var fs = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+    if (fs >= 14 && fs <= 22) document.documentElement.style.setProperty('--reader-size', fs + 'px');
+  } catch (e) {}
+})();</script>
+  <style>
+
+    :root {
+      color-scheme: light dark;
+      --bg: #F7F3EB;
+      --surface: #FFFDF9;
+      --surface-2: #EFE9DD;
+      --text: #29231E;
+      --text-2: #4A4037;
+      --muted: #7A6E63;
+      --border: #E3D9C8;
+      --accent: #9A4D2A;
+      --accent-soft: #F4E6DC;
+      --quote-bg: #F4EFE5;
+      --topbar-bg: rgba(247, 243, 235, 0.92);
+      --shadow: 0 2px 12px rgba(41, 35, 30, 0.06);
+      --radius: 16px;
+      --reader-size: 16.5px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181512;
+        --surface: #221E1A;
+        --surface-2: #2D2722;
+        --text: #ECE4D8;
+        --text-2: #CFC4B4;
+        --muted: #9E9182;
+        --border: #3A322B;
+        --accent: #E08B5E;
+        --accent-soft: #35261D;
+        --quote-bg: #26211D;
+        --topbar-bg: rgba(24, 21, 18, 0.92);
+        --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #181512;
+      --surface: #221E1A;
+      --surface-2: #2D2722;
+      --text: #ECE4D8;
+      --text-2: #CFC4B4;
+      --muted: #9E9182;
+      --border: #3A322B;
+      --accent: #E08B5E;
+      --accent-soft: #35261D;
+      --quote-bg: #26211D;
+      --topbar-bg: rgba(24, 21, 18, 0.92);
+      --shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Microsoft JhengHei", sans-serif;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--topbar-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .nav-btn, .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-btn:hover, .tool-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    @media (max-width: 440px) {
+      .nav-btn, .tool-btn { padding: 5px 8px; font-size: 11.5px; }
+      .topbar-inner { padding: 9px 10px; gap: 6px; }
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 12px;
+    }
+    footer {
+      max-width: 820px;
+      margin: 26px auto 0;
+      padding: 14px 14px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hidden { display: none !important; }
+
+    .hero {
+      margin: 4px 0 14px;
+      padding: 18px 18px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .hero-cockpit {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .toc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .toc-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .toc-list { display: flex; flex-direction: column; gap: 6px; }
+    .toc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc-item:hover { border-color: var(--accent); text-decoration: none; }
+    .toc-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+    .toc-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .toc-title { font-size: 14px; font-weight: 700; line-height: 1.38; color: var(--text); }
+    .toc-meta { font-size: 12px; color: var(--muted); }
+    .overview-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-2);
+    }
+    .overview-card h1 { font-size: 17px; margin: 0 0 8px; color: var(--text); }
+    .overview-card ul { margin: 0; padding-left: 20px; }
+    .overview-card li { margin-bottom: 4px; }
+    .episode-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 66px;
+      font-size: var(--reader-size);
+    }
+    @media (max-width: 520px) {
+      .episode-card { padding: 16px 14px; }
+    }
+    .ep-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .ep-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text-2);
+    }
+    .ep-pill.ch { background: var(--accent-soft); color: var(--accent); }
+    .ep-pill.watch { border: 1px solid var(--border); }
+    .ep-yt-link {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .ep-yt-link:hover { background: var(--accent-soft); text-decoration: none; }
+    .ep-heading {
+      font-size: 1.32em;
+      line-height: 1.35;
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: Georgia, "Songti TC", "Noto Serif TC", "PMingLiU", -apple-system, serif;
+    }
+    .ep-content h2 {
+      font-size: 1.12em;
+      margin: 1.35em 0 0.55em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ep-content h3 {
+      font-size: 1.02em;
+      margin: 1.15em 0 0.45em;
+      color: var(--text);
+    }
+    .ep-content h4 {
+      font-size: 0.96em;
+      margin: 0.95em 0 0.35em;
+      color: var(--text-2);
+    }
+    .ep-content p {
+      margin: 0 0 0.85em;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .ep-content ul, .ep-content ol {
+      margin: 0 0 0.9em;
+      padding-left: 22px;
+      color: var(--text-2);
+    }
+    .ep-content li { margin-bottom: 0.4em; overflow-wrap: break-word; }
+    .ep-content li.indent-1 { margin-left: 18px; list-style-type: circle; }
+    .ep-content li.indent-2 { margin-left: 34px; list-style-type: square; }
+    .ep-content hr {
+      border: none;
+      border-top: 1px dashed var(--border);
+      margin: 1.25em 0;
+    }
+    .ep-content blockquote {
+      margin: 0.55em 0 0.95em;
+      padding: 12px 14px;
+      background: var(--quote-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--text-2);
+    }
+    .ep-content blockquote p:last-child { margin-bottom: 0; }
+    .ep-content code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86em;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      background: var(--surface-2);
+    }
+    .ep-content pre {
+      overflow-x: auto;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.85em;
+      line-height: 1.55;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0 0 1em;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9em; min-width: 380px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    .transcript-box {
+      margin: 0.55em 0 1.1em;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .transcript-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      cursor: pointer;
+      list-style: none;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      user-select: none;
+    }
+    .transcript-summary::-webkit-details-marker { display: none; }
+    .ts-hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .transcript-body {
+      padding: 12px 14px;
+      color: var(--text-2);
+      overflow-wrap: break-word;
+    }
+    .transcript-body blockquote {
+      margin: 0;
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      background: var(--quote-bg);
+      border-radius: 8px;
+    }
+    .transcript-body > *:last-child { margin-bottom: 0; }
+    .day-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .day-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: var(--shadow);
+    }
+    .day-nav-card:hover { border-color: var(--accent); text-decoration: none; }
+    .day-nav-card.right { text-align: right; }
+    .day-nav-card.disabled { opacity: 0.5; pointer-events: none; }
+    .dn-dir { font-size: 11.5px; font-weight: 700; color: var(--accent); }
+    .dn-date { font-size: 13.5px; font-weight: 700; color: var(--text); }
+    .top-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 35;
+    }
+    .top-fab.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="nav-btn" href="./">← 列表</a>
+      <div class="tool-group">
+        <button type="button" class="tool-btn" id="font-dec" aria-label="縮小字級">A-</button>
+        <button type="button" class="tool-btn" id="font-inc" aria-label="放大字級">A+</button>
+        <button type="button" class="tool-btn" id="ts-toggle-all">收合逐字稿</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-label="切換深淺色">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-badge">📺 2 集頻道摘要</span>
+        <a class="hero-cockpit" href="../">← 投資決策座艙</a>
+      </div>
+      <h1>2027-01-02（週六）</h1>
+      <div class="hero-sub">涵蓋頻道：The Compound（The Compound and Friends Ep. 274）、Alex Kantrowitz（Big Technology Podcast）</div>
+    </section>
+
+    <div class="toc-card"><div class="toc-label">本日集數快跳（共 2 集）</div><div class="toc-list"><a class="toc-item" href="#ep-1"><span class="toc-num">01</span><span class="toc-main"><span class="toc-title">Why Wall Street Says 2027 Will Be Better Than 2026</span><span class="toc-meta">The Compound（The Compound and Friends Ep. 274） · 1:06:24 · 🟡 建議搭配電腦觀看…</span></span></a><a class="toc-item" href="#ep-2"><span class="toc-num">02</span><span class="toc-main"><span class="toc-title">Big Technology&#x27;s 2027 Predictions: Cyberattacks, Anthropic Backlash, End of the Interface?</span><span class="toc-meta">Alex Kantrowitz（Big Technology Podcast） · 28:32 · ⚪ 純聽</span></span></a></div></div>
+    <section class="overview-card"><h1>📅 2027-01-02 每日 YouTube 新片追蹤摘要</h1>
+<ul><li><strong>追蹤區間</strong>：2027-01-01 08:03 ～ 2027-01-02 08:03（台北時間）  </li><li><strong>本次收錄</strong>：2 支新上架訪談／對談影片（已排除已處理紀錄與非訪談短片）  </li></ul>
+<ol><li class="indent-1">[The Compound] Why Wall Street Says 2027 Will Be Better Than 2026（1:06:24）  </li><li class="indent-1">[Alex Kantrowitz] Big Technology's 2027 Predictions: Cyberattacks, Anthropic Backlash, End of the Interface?（28:32）</li></ol>
+<hr></section>
+    <section class="episode-card" id="ep-1"><div class="ep-meta-bar"><span class="ep-pill ch">The Compound（The Compound and Friends Ep. 274）</span><span class="ep-pill">1:06:24</span><span class="ep-pill watch">🟡 建議搭配電腦觀看…</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=f-ZatcE-y6E" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Why Wall Street Says 2027 Will Be Better Than 2026</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：The Compound（The Compound and Friends Ep. 274）  </li><li><strong>講者／來賓</strong>：Josh Brown（主持人）、Michael Batnick（主持人）、Sam Ro（來賓，TKer 創辦人兼主編）  </li><li><strong>影片長度 ｜ 發布日期</strong>：1:06:24 ｜ 2027-01-01（UTC 11:00 ／ 台北時間 19:00）  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=f-ZatcE-y6E" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=f-ZatcE-y6E</a>  </li><li><strong>電腦觀看建議</strong>：🟡 建議搭配電腦觀看（片中多次展示標普 500 預估本益比壓縮、七巨頭 vs. 其餘 493 檔成分股表現、類股報酬與最大回檔，以及前十大權值股佔美股總市值比重等圖表，可搭配視覺輔助核對數據）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<p><strong>一句話核心</strong>：2026 年堪稱史上新聞頭條最瘋狂的一年（黃仁勳醜聞、伊朗戰事油價飆漲、聯準會意外升息），標普 500 卻交出極為「平庸」的 8.4% 漲幅與劇烈估值壓縮；展望 2027 年，華爾街目標價全面看漲（7,700～9,000 點），但機構客戶的真正焦慮已提前轉向 2028 年 AI 資本支出與企業獲利的續航力。</p>
+<p><strong>關鍵觀點</strong>：</p>
+<ol><li><strong>「反泡沫（Anti-Bubble）」與極端估值壓縮</strong>：2026 年標普 500 企業獲利暴增約 34%（遠超華爾街年初預估的 12%～14%），但預估本益比卻重挫 26% 至約 17 倍。這反映投資人對 AI 顛覆傳統軟體與企業終端價值的高度不確定性，加上聯準會因伊朗戰事與油價衝擊被迫在 9 月與 12 月逆勢升息，使市場不願再給予高估值溢價。  </li><li><strong>市場廣度全面擴散，但前十大集中度因新巨頭 IPO 再創高</strong>：2026 年美股七巨頭（Mag 7）幾乎原地踏步（約 +2%），反觀標普其餘 493 檔成分股大漲 14%、價值股漲 22%、能源與醫療保健領漲；然而隨著 SpaceX 與 Anthropic 上市，前十大股票佔美國總市值（81 兆美元）比重反升至 34%。  </li><li><strong>2027 年共識偏多，但真正的勝負年在 2028 年</strong>：華爾街對 2027 年標普 500 目標價落在 7,700（摩根大通，近期才剛下修）至 9,000（德意志銀行），市場共識預估 2027 年與 2028 年 EPS 各成長 16%（2027 年約 428 美元）。但美銀 Savita Subramanian、高盛與摩根大通皆指出，客戶已不再關心 2027 年已簽約動工的 AI 資本支出，焦點全在 2028 年新國會審批、融資環境與獲利是否面臨溫和衰退。</li></ol>
+<p><strong>最值得看的時間點</strong>：</p>
+<ul><li><strong>21:12 ～ 30:20</strong>：剖析 2026 年華爾街策略師如何「猜對指數、猜錯原因」，以及 34% 獲利成長配 26% 本益比崩跌的「AI 反泡沫」結構。  </li><li><strong>37:46 ～ 45:54</strong>：拆解 Mag 7 與其餘 493 檔的劇烈輪動，並點評 2026 年表現最出色的策略師（美銀 Savita Subramanian 與巴克萊 Venu Krishna）。  </li><li><strong>54:18 ～ 1:02:50</strong>：盤點 2027 年華爾街目標價區間、17 倍本益比的估值安全邊際，以及為何機構集體把焦點移往 2028 年。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 開場與 2026 年度頭條：AI 信任危機與黃仁勳風波（01:00）</h3>
+<p><strong>本段重點</strong>：三位講者回顧 2026 年震撼市場的科技與商業事件——從 Leopold Aschenbrenner 對沖基金爆倉、Meta AI 主管 Alexandr Wang 失言風波、民眾對資料中心電費與失業焦慮引發的反 AI 浪潮（並在期中選舉發酵），到 Nvidia 市值自 5.6 兆美元高點腰斬、黃仁勳醜聞辭職又復職的戲劇性轉折。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[01:00] <strong>Josh Brown</strong>：歡迎來到《The Compound and Friends》，我們在 2026 年底錄製這集，但大家聽到時已經是 2027 年 1 月 1 日，先祝各位新年快樂！今天一樣有我的搭檔 Michael Batnick，以及我們的好朋友、TKer 電子報創辦人兼主編 Sam Ro。 [02:22] <strong>Josh Brown</strong>：我在錄影前回顧 2026 年發生的所有大事，覺得全都被 10、11 月爆發的黃仁勳（Jensen Huang）風波蓋過了。這件事一旦燒起來，前面發生的事幾乎都顯得微不足道，這可能是這十年來最大的商業與投資故事之一。 [03:05] <strong>Michael Batnick</strong>：我覺得 2026 年是「大眾開始反感 AI」的一年。從春天 Sam Altman 在 Podcast 的怪異發言、Leopold Aschenbrenner（Situational Awareness）對沖基金爆倉，一路延燒到黃仁勳事件。2023 年大家說 AI 只是幻覺不能用，2025 年出現代理工具，到了 2026 年 AI 真的變現、IPO 湧現，但除了舊金山以外，幾乎所有輿論都在罵 AI。 [04:15] <strong>Sam Ro</strong>：黃仁勳事件給所有投資人上了一課：金融市場什麼事都可能發生。這曾是全球市值最大的公司、處於全球最重要經濟敘事的核心，結果執行長先下台又復職，沒有任何模型能預測這種事。 [07:01] <strong>Josh Brown</strong>：從期中選舉的「藍色浪潮（Blue Wave）」就能看出，大眾對 AI 的觀感大概是九比一甚至十比一負面。此外，2026 年也是市場開始質疑 AI 融資的一年——2025 年科技巨頭還靠自有現金流支應資本支出，2026 年卻變成庫藏股逆轉為增資售股、原本財務堡壘般的公司開始大舉發債。 [07:45] <strong>Sam Ro</strong>：弔詭的是，大家痛恨資料中心、怕失業、嫌電費漲、擔心資安攻擊，但消費端每個人卻天天都在用免費的 AI 產品。就像你們說的，大眾「熱愛產品，但討厭背後的人」。 [09:20] <strong>Josh Brown</strong>：像 Meta 花數百億美元收購延攬的 AI 負責人 Alexandr Wang，在私人晚宴上對一般人說出極具冒犯性的字眼、大談 100% 失業率；還有 Anthropic 被爆出在 10% 使用者硬碟植入監控測試軟體。這群矽谷領袖始終沒有贏得公眾信任。 [18:00] <strong>Josh Brown</strong>：談回 Nvidia，醜聞爆發前股價才剛突破創高、市值一度達 5.6 兆美元，結果三週內腰斬，投資人蒸發數兆美元。身為股東，我不會評斷私德，但我會嚴格檢視他對股東的責任。</p></blockquote></div></details>
+<h3>2. 評分 2026 年華爾街預測：猜對指數，卻完全猜錯獲利與本益比（21:12）</h3>
+<p><strong>本段重點</strong>：儘管 2026 年充斥黑天鵝頭條，標普 500 卻收漲約 8.4%、最大回檔僅 11%～12%，數據上極為平庸。華爾街年初目標價中位數 7,600 點看似神準，實則大錯特錯——企業獲利飆升 34%（遠超預估的 12%～14%），卻被 26% 的預估本益比暴跌抵銷，形成罕見的「非熊市估值崩跌（AI 反泡沫）」。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[20:15] <strong>Josh Brown</strong>：2026 年是史上頭條最瘋狂的一年，結果美股卻交出極為平凡的一年：漲約 8.4%、最大回檔 11%～12%，完全符合歷史平均。 [21:12] <strong>Josh Brown</strong>：年初華爾街大型投行對標普 500 的目標價中位數是 7,600 點（隱含上漲 11%），週一收在 7,419 點（上漲 8.4%），表面上猜得很準，但理由完全相反！ [23:05] <strong>Sam Ro</strong>：過去策略師通常 EPS 估得準、本益比估錯；2026 年最荒謬的是他們同時大幅低估獲利（原本估 300～320 美元、成長 12%～14%，實際扣除帳面投資收益後仍暴增 34%），又大幅高估本益比。所以雖然指數猜對了，但過程完全失格。 [24:55] <strong>Michael Batnick</strong>：這張圖表很驚人：2026 年標普 500 預估本益比暴跌了 25%～26%，過去自 1991 年以來，單年預估本益比跌超 15% 的年份（2002、2008、2020、2022）全都是熊市，只有 2026 年是獲利大增 34%、股價漲 8%、估值卻大殺 26%。 [26:05] <strong>Michael Batnick</strong>：這就是 AI 造成的「反泡沫（Anti-Bubble）」。以 Adobe 為例，市場對許多企業的終端價值（Terminal Value）充滿高度不確定性，投資人現在只願給 17 倍本益比，不願為今年成長 20% 但未來可能被大型語言模型侵蝕利潤的公司付出 22 倍。 [27:10] <strong>Sam Ro</strong>：我注意到至少有三家投行策略師在報告中提到，機構客戶現在根本不關心 2027 年，全都在問 2028、2029 甚至 2030 年。目前市場由下而上（Bottoms-up）共識預估 2027 與 2028 年獲利都將再成長 16%，但由上而下（Top-down）的策略師非常懷疑；摩根大通甚至剛下修了才發布一個月的 2027 年目標價，並警告無法排除 2028 年出現「溫和獲利衰退」的可能。 [29:30] <strong>Sam Ro</strong>：2027 年的 AI 資本支出已經簽約、拿到許可、挖土機都進場了；但 2028 年以後，面臨華府新國會與融資環境變化，沒人有把握，這讓目前 17 倍的保守估值顯得異常理性。</p></blockquote></div></details>
+<h3>3. 聯準會意外升息、伊朗戰事油價衝擊與資本支出泡沫隱憂（30:20）</h3>
+<p><strong>本段重點</strong>：華爾街年初一致押注聯準會降息、油價跌破 60 美元，結果荷姆茲海峽封鎖兩個月使布蘭特原油 4 月一度飆上 138 美元，聯準會被迫在 9 月與 12 月逆勢升息至 4%～4.25%，十年期美債殖利率飆上 5%。講者也對比 1990 年代末 Y2K 資本支出透支潮，警惕 AI 資本支出高峰後的獲利懸崖。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[30:20] <strong>Josh Brown</strong>：高盛、花旗、美銀、摩根士丹利一年前全預測聯準會 2026 年會降息，結果沒人能預測到伊朗戰事與荷姆茲海峽封鎖兩個月。我們最後迎來 9 月與 12 月兩次升息，基準利率回到 4%～4.25%，十年期美債殖利率最高衝上 5.31%，週一收在 5%。 [32:45] <strong>Sam Ro</strong>：我一直認為執著於猜聯準會升息幾碼是浪費時間，因為貨幣政策取決於通膨與成長。現在失業率約 4%、核心通膨約 3%，跟 2021～2022 年核心通膨 5%～6% 的危機完全不同；只要升息不是伴隨經濟衰退，股市未必會跌。 [36:11] <strong>Josh Brown</strong>：比起聯準會，我更擔心的是「資本支出泡沫」。1998～1999 年企業為了防範 Y2K 搶購伺服器與主機，那是提前透支需求，結果 2000 年無法複製而爆發獲利衰退，股市 3 月就開始崩盤。 [36:55] <strong>Josh Brown</strong>：油價也是全員槓龜——高盛年初估布蘭特原油均價 56 美元、摩根大通估 58 美元，結果 4 月飆到 138 美元，現在還在 90 美元附近徘徊。這種地緣衝擊根本不可能事先預測。</p></blockquote></div></details>
+<h3>4. 美股廣度擴散、最佳策略師點評與比特幣全軍覆沒（37:46）</h3>
+<p><strong>本段重點</strong>：華爾街 2026 年最準的預測是「行情擴散至七巨頭以外」——標普 493 檔漲 14%、價值股漲 22%、能源漲 40%、醫療保健漲 17%（Moderna 暴漲 750% 奪冠）。講者盛讚美銀 Savita Subramanian 精準看空本益比，以及巴克萊 Venu Krishna 在 3 月崩盤時逆勢調升目標價；同時調侃華爾街對比特幣 14～25 萬美元的目標價全數慘敗（年底僅約 4.8 萬美元），並指出 SpaceX 與 Anthropic 上市推升前十大市值佔比至 34%。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[37:46] <strong>Josh Brown</strong>：華爾街今年猜對的一件事是市場廣度擴散。價值股漲 22%、成長股跌 4%、等權重標普漲 13%、標普剔除七巨頭（S\&amp;P 493）漲 14%，而七巨頭幾乎持平（約 +2%）。 [39:15] <strong>Sam Ro</strong>：2027 年市場焦點會更轉向「AI 採用者（AI Adopters）」。過去一年企業光說導入 AI 就能過關，明年起必須拿出實質數據——例如沒增聘人手卻讓營收成長 20%。 [43:05] <strong>Sam Ro</strong>：今年有兩位策略師值得特別表揚。第一位是美銀的 Savita Subramanian，過去幾年她主張企業輕資產值得高本益比，但今年初卻率先轉向看空本益比，精準命中估值壓縮。第二位是巴克萊的 Venu Krishna，3 月大盤急跌 10% 時，別人都忙著下修目標價，他卻緊盯企業財報與獲利上修，逆勢把目標價從 7,400 調升到 7,650，非常有膽識。 [46:00] <strong>Josh Brown</strong>：類股方面，花旗的 Scott Chronert 表現最亮眼，成功加碼能源（+40%）、醫療保健（+17%）與科技（+16%）。醫療保健受惠 GLP-1 與腫瘤新藥突破，Moderna 大漲 750% 成為標普年度最強股。選股清單上，摩根士丹利首選股（Palo Alto +177%、Western Digital +106%）平均漲 66%。 [49:22] <strong>Josh Brown</strong>：加密貨幣方面華爾街全員陣亡。Tom Lee 喊 20～25 萬美元、摩根大通 17 萬、渣打與 Bernstein 15 萬、花旗 14.3 萬，結果比特幣年底收在約 4.8 萬美元。 [51:45] <strong>Michael Batnick</strong>：雖然七巨頭表現落後，但美股總市值集中度反而更高。總市值已從 2018 年的 29 兆膨脹到 81 兆美元，隨著 SpaceX（1.75 兆美元 IPO）與 Anthropic 加入，前十大股票佔美國總市值比重從 2025 年初的 32% 升至進入 2027 年的 34%——光這十家公司的市值就超過 2020 年整個美股市場。</p></blockquote></div></details>
+<h3>5. 2027 年展望：華爾街目標價、Q4 財報季與 2028 年決勝點（54:18）</h3>
+<p><strong>本段重點</strong>：華爾街對 2027 年標普 500 目標價落在 7,700 至 9,000 點，在 16% 獲利成長（EPS 428 美元）與 17 倍低本益比支撐下，策略師很難給出悲觀目標。兩週後的 Q4 財報季與全年財測將是第一個信心試金石；而美銀、高盛與摩根大通都將 2028 年定調為 AI 資本支出與政策變數的真正「決勝年（Swing Year）」。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[54:18] <strong>Sam Ro</strong>：進入 2027 年，華爾街幾乎全員看漲。低標是剛下修的摩根大通 7,700 點，高標是德意志銀行 Binky Chadha 的 9,000 點（甚至高過 Tom Lee）。這區間落在歷史常態波動內，背後有 16% 的獲利成長支撐。 [55:45] <strong>Sam Ro</strong>：我讀完各家報告的感覺是，許多策略師其實有點「不情願地」給出較高目標價——因為在預估本益比僅 16～17 倍、且市場共識預估 2027 與 2028 年獲利都成長 16%（2027 年 EPS 428 美元）的條件下，很難寫出看空報告。 [57:10] <strong>Sam Ro</strong>：17 倍本益比其實已經預先反映了獲利下修的緩衝空間——就算 EPS 從 428 下修到 400 美元，股市仍可能上漲。Tom Lee 也指出，只要 2027 年獲利如期達標，市場信心回籠、本益比從 17 倍修復到 19 倍，漲幅就會非常可觀。 [58:30] <strong>Sam Ro</strong>：兩週後 Q4 財報季登場，企業將首度發布 2027 全年財測，如果分析師估太高，這幾天就會看到企業透過 8-K 文件或溝通引導下修，這將是年初最大的信心指標。 [1:01:05] <strong>Josh Brown</strong>：來看看美銀 Savita 的最新觀點：客戶對 2027 年預測興趣缺缺，反而把 2028 年視為 AI 的「決勝年（Swing Year）」。在民主黨掌控國會的「藍色浪潮」下，政治上不受歡迎的 AI 資本支出能否延續？她認為 2028 年共識過高，但要等 1 月底國會復會及雲端巨頭（Hyperscalers）公布財報後，能見度才會明朗。 [1:02:10] <strong>Sam Ro</strong>：摩根大通與高盛也同樣指出客戶最關心 2028 年。因為 2028 年尚未取得許可的新資料中心能不能過關，完全取決於華府政策與民意走向。</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>1 月中下旬 Q4 財報季與 2027 全年財測</strong>：重點觀察雲端巨頭（Hyperscalers）資本支出指引，以及非科技業（S\&amp;P 493）能否交出具體的 AI 導入獲利數據。  </li><li><strong>1 月底美國新國會復會</strong>：追蹤民主黨主導的國會對資料中心審批、電力補貼與 AI 監管的立法方向，將直接牽動 2028 年市場獲利共識。  </li><li><strong>估值與利率連動</strong>：持續追蹤十年期美債殖利率（5% 關卡）與標普 500 預估本益比（17 倍）的拉鋸，確認是否由「估值壓縮」轉向「估值修復」。</li></ul></div></section>
+<section class="episode-card" id="ep-2"><div class="ep-meta-bar"><span class="ep-pill ch">Alex Kantrowitz（Big Technology Podcast）</span><span class="ep-pill">28:32</span><span class="ep-pill watch">⚪ 純聽</span><a class="ep-yt-link" href="https://www.youtube.com/watch?v=qIaN_5XeLzE" target="_blank" rel="noopener noreferrer">↗ 原片連結</a></div><h1 class="ep-heading">🎬 Big Technology's 2027 Predictions: Cyberattacks, Anthropic Backlash, End of the Interface?</h1><div class="ep-content"><ul><li><strong>頻道名稱</strong>：Alex Kantrowitz（Big Technology Podcast）  </li><li><strong>講者／來賓</strong>：Alex Kantrowitz（主持人，Big Technology 創辦人）、Ranjan Roy（來賓，Margins 共同創辦人）  </li><li><strong>影片長度 ｜ 發布日期</strong>：28:32 ｜ 2027-01-01（UTC 17:30 ／ 台北時間 2027-01-02 01:30）  </li><li><strong>原片連結</strong>：<a href="https://www.youtube.com/watch?v=qIaN_5XeLzE" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=qIaN_5XeLzE</a>  </li><li><strong>電腦觀看建議</strong>：⚪ 純聽覺即可（全片為兩位科技評論者的年度預測對談，無螢幕簡報或圖表，直接閱讀摘要或通勤聆聽即可）</li></ul>
+<hr>
+<h2>⚡ 3 分鐘重點摘要</h2>
+<p><strong>一句話核心</strong>：2026 年是 AI 代理與寫程式的爆發年，而 2027 年將迎來「自主知識工作」與「AI 精銳小組（AI Pods）」全面改寫企業組織、真正的 SaaS 末日、AI 實驗室「囤積智慧」引發的反撲，以及 OpenAI IPO 變數與重大資安／系統「故障化（Glitchification）」衝擊。</p>
+<p><strong>關鍵觀點</strong>：</p>
+<ol><li><strong>自主知識工作與「AI Pods」重塑職場，真正的 SaaS 末日開打</strong>：2026 年 Claude Code 掀起的長程自主開發浪潮，將於 2027 年擴散至行銷、CRM、非結構化資料等所有知識工作；企業將改採配備高額 Token 預算的小型跨職能「AI Pods」取代龐大部門。同時，長程寫程式與 AI 代理能直接操作現有系統，用戶將捨棄繁瑣的 SaaS 儀表板、開始大量退訂席次（Seats）。  </li><li><strong>反「智慧囤積（Intelligence Hoarding）」浪潮與 OpenAI 的 IPO 危機</strong>：OpenAI 與 Anthropic 屢以安全為由將最強模型（如 Mythos）留作自用，並推出垂直應用直接收割客戶業務（宛如 Amazon 自有品牌模式），將在民主黨重掌國會的 2027 年引爆強烈反彈與聽證會。Ranjan 大膽預測缺乏聚焦的 OpenAI 今年無法順利 IPO（面臨估值下修甚至被併購風險），Alex 則認為 OpenAI 憑藉人才與早期低價算力合約仍會勉強上市。  </li><li><strong>資安危機「故障化」、無螢幕介面轉型與 Nvidia 命運</strong>：面對 AI 驅動的資安威脅，Alex 警告可能出現讓數十億美元企業倒閉的重大駭客攻擊，Ranjan 則認為更普遍的是日常數位服務頻繁當機變慢的「故障化（Glitchification）」。硬體端看好語音代理與輕量化穿戴裝置（如 Muse Charm、Meta Ray-Ban）讓傳統複雜操作介面逐漸消失；市場端 Alex 看好黃仁勳留任且 Nvidia 市值再增 1 兆美元，對 2027 年美股則分別給出「平盤」與「上漲 10%」的保守預估。</li></ol>
+<p><strong>最值得看的時間點</strong>：</p>
+<ul><li><strong>01:55 ～ 06:00</strong>：解析「自主知識工作」與亞馬遜式「AI Pods」如何從根本重寫企業工作流。  </li><li><strong>06:25 ～ 16:50</strong>：激辯 AI 實驗室的「Amazon 自有品牌」反撲效應，以及 OpenAI 2027 年究竟能不能成功 IPO。  </li><li><strong>19:25 ～ 24:30</strong>：剖析為何 2027 年才是真正的「SaaS 末日（SaaSpocalypse）」，以及「代理對代理（Agent-to-Agent）」如何終結傳統軟體介面。</li></ul>
+<hr>
+<h2>🗂️ 分段重點與逐字稿</h2>
+<h3>1. 自主知識工作與「AI Pods」取代傳統大團隊（00:00）</h3>
+<p><strong>本段重點</strong>：Ranjan 去年精準命中「2026 是代理之年」，今年進一步預測 2027 年將由「自主知識工作（Autonomous Knowledge Work）」接管日常與企業流程；Alex 不約而同預測「AI Pods（小型跨職能團隊＋高額 Token 預算）」將成為職場新顯學，企業不再把 AI 拼貼在舊流程上，而是以結果為導向全面重塑組織。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[00:10] <strong>Alex Kantrowitz</strong>：歡迎來到《Big Technology Podcast》週五特別版！2026 年可能是科技史上最具影響力的一年，但 2027 年看來會不相上下甚至超越它。新年快樂 Ranjan，今天是 2027 年 1 月 1 日，你覺得今年會像一年，還是像四五年壓縮在一起？ [01:20] <strong>Ranjan Roy</strong>：我希望像一年就好，但感覺會像四五年。你既然提到我去年命中了「2026 是代理之年」，那今年的第一個預測我就延續這條脈絡：<strong>真正的「自主知識工作（Autonomous Knowledge Work）」將接管企業與日常工作</strong>。去年我們在軟體開發（如 Claude Code、Devin）看到整個流程自動生成與部署，今年這股轉折點會擴散到非結構化資料、創意素材、行銷與 CRM——例如讓 AI 自己找主題、寫信、上傳並發送，甚至直接淘汰傳統 CRM。 [04:15] <strong>Alex Kantrowitz</strong>：這跟我的預測不謀而合：<strong>2027 年職場最大熱潮將是「AI Pods」</strong>。像 Amazon 等成熟企業發現，把一小群跨職能人才編成 Pod、給予宏大目標與可觀的 Token 預算，就能完成過去龐大團隊的工作。今年會有許多公司全面改組為 Pod 架構，用「小團隊＋大量 AI」取代大部門。 [05:20] <strong>Ranjan Roy</strong>：完全一致！關鍵轉變在於企業不再是「畫出舊流程、再想哪裡塞 AI」，而是直接問「最終要達成什麼結果」，然後由懂業務又懂 AI 的跨職能小組從零重新設計。</p></blockquote></div></details>
+<h3>2. AI 實驗室「囤積智慧」引發反撲與國會監管（06:25）</h3>
+<p><strong>本段重點</strong>：Alex 預測 2027 年將爆發針對 OpenAI 與 Anthropic 權力集中的強烈反彈——他們一方面以安全為名保留最強模型（如 Mythos）自用，一方面吸收客戶資料後推出自有工具直接競爭，宛如 Amazon 複製第三方賣家爆品。隨民主黨重掌華府，兩人預期 Altman、Dario Amodei 與馬斯克將面臨國會聽證會。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[06:25] <strong>Alex Kantrowitz</strong>：我的下一個預測是：<strong>2027 年將爆發針對 AI 實驗室權力集中的重大反撲</strong>。Anthropic 與 OpenAI 已經因把最強模型（例如 Mythos）留作內部使用而挨轟，他們宣稱模型太強大不能輕易釋出，甚至切斷競爭對手使用其工具。安全固然重要，但也很容易假借安全之名行市場壟斷之實。今年大家對「囤積智慧（Intelligence Hoarding）」的反感會全面爆發。 [07:08] <strong>Ranjan Roy</strong>：去年 12 月最後一週就已經看到對 Anthropic 的強烈反彈了。這就像有人分析的「Amazon／Walmart 模式」——你把業務餵給 Claude，結果 Anthropic 轉頭就推出自己的垂直工具直接跟你搶生意。 [08:20] <strong>Alex Kantrowitz</strong>：隨著民主黨在 2026 年重掌華府，我們會看到反壟斷行動嗎？雖然傳統反壟斷法不太適用（他們不是併購對手，而是用數據跟客戶競爭），而且過去科技聽證會最後往往雷聲大雨點小，但我預期 2027 年 Altman、Dario Amodei 甚至 Elon Musk 都會被叫到國會作證。 [09:45] <strong>Ranjan Roy</strong>：沒錯，反壟斷法本來就會演進，這正是 Lina Khan 當初針對 Amazon 的成名路數。民主黨回來後，這股監管壓力確實有可能捲土重來。</p></blockquote></div></details>
+<h3>3. 最辛辣預測：OpenAI 2027 年到底會不會 IPO？（10:45）</h3>
+<p><strong>本段重點</strong>：Ranjan 拋出最辛辣預測：OpenAI 2027 年將<strong>不會 IPO</strong>，因為其戰略失焦（消費、企業、硬體、晶片全沾），不像 Anthropic 靠 Claude Code 展現完美執行力並順利上市，估值已從 1.7 兆滑落至約 1.3 兆美元。Alex 則反駁認為 OpenAI 急需資金，加上其頂級研究員與 2025 年秋季搶下的低價算力合約本身價值連城，最終仍會完成規模較溫和的 IPO。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[10:45] <strong>Ranjan Roy</strong>：來聽我最辛辣的預測：<strong>我認為 OpenAI 在 2027 年不會 IPO</strong>。2026 年夏秋促成 Anthropic 與 SpaceX 上市的條件非常特殊，Anthropic 全公司聚焦在 Claude Code 上並展現了完美執行力，帶動營收爆發；反觀 OpenAI 至今沒找到核心定位，一下做消費端、一下做企業、又談硬體與晶片，上一輪估值已經從原本傳聞的 1.7 兆掉到約 1.3 兆美元。這種動能遊戲一旦估值跌破 1 兆，他們要嘛流血上市，要嘛乾脆不上市，甚至面臨被收購的討論。 [12:15] <strong>Alex Kantrowitz</strong>：微軟絕不可能收購 OpenAI，文化完全不合，搞不好 Anthropic 市值翻倍後用全股票收購 OpenAI 還比較有可能！不過我反對你的預測，我覺得 OpenAI 還是會 IPO，只是規模可能比較溫和。 [14:15] <strong>Alex Kantrowitz</strong>：而且就算公司本身遇阻，有兩樣東西的價值可能比整家公司還高：第一是他們的研究人才（看看 Alexandr Wang 一個人／一小群人就值 160 億美元）；第二是他們在 2025 年秋季算力較便宜時簽下的龐大算力合約，當初看似沉重包袱，如今反而可能變成能加價轉售的稀缺資產。他們極度需要資金，所以我仍押注 OpenAI 今年會上市。</p></blockquote></div></details>
+<h3>4. 重大資安攻擊、日常「故障化」與真正的 SaaS 末日（17:00）</h3>
+<p><strong>本段重點</strong>：Alex 警告 2027 年無疑將發生足以摧毀數十億美元企業的災難性資安攻擊；Ranjan 則認為更真實的趨勢是日常數位服務頻繁當機與降速的「故障化（Glitchification）」。隨後兩人一致認同 2027 年才是真正的「SaaS 末日（SaaSpocalypse）」，企業將開始實際取消傳統軟體席次。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[17:00] <strong>Alex Kantrowitz</strong>：下一個預測：2027 年毫無疑問會發生一場<strong>重大資安攻擊</strong>，嚴重到可能讓一家數十億美元規模的企業（例如銀行或醫療機構）直接倒閉或系統癱瘓。 [18:10] <strong>Ranjan Roy</strong>：我希望沒那麼災難性。我最近聽到一個很傳神的詞叫\<em>\</em>「故障化（Glitchification）」\<em>\</em>——我們會越來越習慣各種服務突然當機、系統變慢、原本絲滑流暢的數位生活（像幾小時送達的包裹或金融服務）開始頻繁中斷。過去幾個月已經看得到苗頭，我認為這會是今年更普遍的現象。 [19:25] <strong>Alex Kantrowitz</strong>：再來一個：<strong>真正的「SaaS 末日（SaaSpocalypse）」今年才正式開始</strong>。2026 年市場看空軟體股的方向是對的，但當時技術還不夠成熟；2027 年隨著長程寫程式與 AI 代理能直接操作既有軟體，使用傳統 SaaS 儀表板會變得異常笨重，人們會選擇代理、開始大舉退訂軟體席次。 [20:00] <strong>Ranjan Roy</strong>：我完全同意，大企業雖然轉換需要時間，但結合我們前面談的自主知識工作與 AI Pods，今年一定會看到明顯加速。</p></blockquote></div></details>
+<h3>5. 後手機時代的 AI 硬體與「介面消失」（20:30）</h3>
+<p><strong>本段重點</strong>：Ranjan 認為 2027 年我們將終於看清「後手機時代」的 AI 硬體主流型態（偏向口袋型微螢幕裝置或語音眼鏡，而非單純常駐監聽手環）；Alex 則延伸指出，隨著多模態語音 AI 成熟（他自己已天天在散步時用 OpenAI 的 Dot 口述處理信件），繁瑣的軟體操作介面將被抽象化，邁向由人類指揮的「代理對代理（Agent-to-Agent）」溝通。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[20:30] <strong>Ranjan Roy</strong>：我認為 2027 年我們終於會看清「手機之後的下一個硬體型態」是什麼——可能是 Muse Charm、OpenAI 的裝置，或是搭配 Meta Ray-Ban 眼鏡與語音互動。我對減少盯著手機螢幕、改用語音與輕量裝置互動感到非常興奮。 [22:05] <strong>Alex Kantrowitz</strong>：我去年預測不會出現主流 AI 硬體，猜對了，但今年確實很有可能成真。現在多模態語音 AI 進步神速，我自己散步時就天天打開 OpenAI 的 Dot 問今天還有什麼沒回覆，直接口述叫它擬好草稿存進信箱。 [22:55] <strong>Alex Kantrowitz</strong>：這也引出一個推論——<strong>大量的運算介面將逐漸消失（抽象化）</strong>。我們只需對自己的代理下指令，由我們的代理去跟別人的代理溝通協商，過去那些冗長複雜的數位操作將簡化為「代理對代理」，人類則退居總指揮（Orchestrator）。 [23:30] <strong>Ranjan Roy</strong>：這確實能消除每天數位生活中龐大的「心智稅（Mental Tax）」，讓軟體回歸無摩擦的本質。</p></blockquote></div></details>
+<h3>6. 黃仁勳留任、Nvidia 再增 1 兆市值與 2027 美股預測（24:40）</h3>
+<p><strong>本段重點</strong>：Alex 看好黃仁勳撐過最壞風波、2027 年繼續執掌 Nvidia 並讓公司市值再增 1 兆美元；Ranjan 則認為預測市場 Kalshi 開出「2028 年前下台機率 42%」反映民主黨掌控國會後的高度政治不確定性，算是相當有效率的定價。最後對 2027 年美股走勢，Ranjan 估「平盤震盪」，Alex 估「上漲 10%，但會有幾家公司爆雷」。</p>
+<details class="transcript-box" open><summary class="transcript-summary"><span class="ts-title">🎙️ 完整逐字稿</span><span class="ts-hint">點此收合 / 展開</span></summary><div class="transcript-body"><blockquote><p>[24:40] <strong>Alex Kantrowitz</strong>：我最後一個預測：<strong>黃仁勳會繼續留在 Nvidia，而且公司市值在 2027 年將再增加 1 兆美元</strong>（非投資建議）。我認為他已經熬過最慘的階段，會強勢回歸，Nvidia 不會換執行長。 [25:10] <strong>Ranjan Roy</strong>：針對黃仁勳，Kalshi 預測市場目前給他 2028 年 1 月 1 日前下台的機率是 42%（留任 58%）。考量民主黨重返國會後對 AI 產業與各家巨頭（包括 Nvidia 與 Anthropic）帶來的政治變數，我覺得這個賠率定價非常合理。 [26:45] <strong>Alex Kantrowitz</strong>：最後一題，2027 年美股會漲還是跌？ [26:55] <strong>Ranjan Roy</strong>：這永遠最難猜，我猜<strong>平盤（Flat）</strong>——走勢會更像 2026 年下半年那種震盪格局，而不是上半年。 [27:10] <strong>Alex Kantrowitz</strong>：我覺得會<strong>上漲 10%</strong>，不過過程中會有幾家公司爆雷！在升息與動盪環境下，敢喊漲 10% 也算很有膽了（笑）。祝大家 2027 新年快樂，準備好迎接這「一年抵四年」的精彩年份吧！</p></blockquote></div></details>
+<hr>
+<h2>💡 延伸閱讀／後續追蹤</h2>
+<ul><li><strong>AI Pods 與 SaaS 席次退訂潮</strong>：追蹤 2027 年企業財報中 SaaS 龍頭（如 Salesforce、Adobe、ServiceNow）的席次淨留存率（NDR）是否因 AI 代理而出現結構性下滑。  </li><li><strong>OpenAI 上市動向與算力合約估值</strong>：留意 OpenAI 2027 年是否啟動 IPO 程序、最新一輪融資估值變化，以及是否出現算力合約轉讓或策略重組。  </li><li><strong>華府新國會與 AI 反壟斷聽證會</strong>：關注民主黨主導國會後，是否針對 AI 實驗室「保留頂尖模型自用」與垂直競爭行為召開聽證會，以及 Nvidia 執行長黃仁勳的政治與公司治理風險。</li></ul></div></section>
+    <!-- DAY_NAV_START --><nav class="day-nav" aria-label="相鄰日期導覽"><a class="day-nav-card" href="./2027-01-01.html"><span class="dn-dir">← 上一天</span><span class="dn-date">2027-01-01 週五</span></a><span class="day-nav-card right disabled"><span class="dn-dir">下一天 →</span><span class="dn-date">已是最新收錄</span></span></nav><!-- DAY_NAV_END -->
+  </main>
+
+  <button type="button" class="top-fab" id="top-fab" aria-label="回到頂端">↑</button>
+  <footer>本頁已設為 noindex, nofollow，僅供個人閱讀參考。</footer>
+
+  <script>
+  (function() {
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeOrder = ['auto', 'light', 'dark'];
+    var themeIcons = { auto: '🌓', light: '☀️', dark: '🌙' };
+    function getTheme() {
+      try { return localStorage.getItem('yt_reader_theme') || 'auto'; } catch (e) { return 'auto'; }
+    }
+    function applyTheme(mode) {
+      if (mode === 'auto') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', mode);
+      themeBtn.textContent = themeIcons[mode] || '🌓';
+      themeBtn.title = '主題：' + (mode === 'auto' ? '自動' : (mode === 'light' ? '暖紙淺色' : '暖炭深色'));
+      try { localStorage.setItem('yt_reader_theme', mode); } catch (e) {}
+    }
+    applyTheme(getTheme());
+    themeBtn.addEventListener('click', function() {
+      var cur = getTheme();
+      var next = themeOrder[(themeOrder.indexOf(cur) + 1) % themeOrder.length];
+      applyTheme(next);
+    });
+
+    var sizes = [15, 16.5, 18, 20];
+    function getSize() {
+      try {
+        var v = parseFloat(localStorage.getItem('yt_reader_font') || '16.5');
+        return isNaN(v) ? 16.5 : v;
+      } catch (e) { return 16.5; }
+    }
+    function nearestIdx(v) {
+      var best = 0;
+      for (var i = 1; i < sizes.length; i++) {
+        if (Math.abs(sizes[i] - v) < Math.abs(sizes[best] - v)) best = i;
+      }
+      return best;
+    }
+    function setSize(v) {
+      document.documentElement.style.setProperty('--reader-size', v + 'px');
+      try { localStorage.setItem('yt_reader_font', String(v)); } catch (e) {}
+    }
+    document.getElementById('font-dec').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.max(0, idx - 1)]);
+    });
+    document.getElementById('font-inc').addEventListener('click', function() {
+      var idx = nearestIdx(getSize());
+      setSize(sizes[Math.min(sizes.length - 1, idx + 1)]);
+    });
+
+    var tsBtn = document.getElementById('ts-toggle-all');
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('details.transcript-box'));
+    function syncTsLabel() {
+      if (!boxes.length) { tsBtn.classList.add('hidden'); return; }
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      tsBtn.textContent = anyOpen ? '收合逐字稿' : '展開逐字稿';
+    }
+    syncTsLabel();
+    boxes.forEach(function(b) { b.addEventListener('toggle', syncTsLabel); });
+    tsBtn.addEventListener('click', function() {
+      var anyOpen = boxes.some(function(b) { return b.open; });
+      boxes.forEach(function(b) { b.open = !anyOpen; });
+      syncTsLabel();
+    });
+
+    var fab = document.getElementById('top-fab');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('show', window.scrollY > 420);
+    }, { passive: true });
+    fab.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  })();
+  </script>
+</body>
+</html>
