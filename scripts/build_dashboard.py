@@ -1082,6 +1082,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border: 1px solid rgba(245, 158, 11, 0.4);
       white-space: nowrap;
     }
+    .ic-approved-badge {
+      font-size: 11px;
+      font-weight: 750;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      white-space: nowrap;
+    }
     .ic-section { margin: 0 0 18px; }
     .ic-section h3 { margin: 0 0 9px; font-size: 15.5px; color: var(--text); padding-bottom: 4px; border-bottom: 2px solid var(--accent-soft); }
     .ic-agent-grid {
@@ -1468,9 +1478,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         }).join("");
 
         var recHtml = (selected.themeLightRecommendations || []).map(function (r) {
+          var st = r.approvalStatus || "待使用者確認";
+          var bCls = String(st).indexOf("已核准") === 0 ? "ic-approved-badge" : "ic-pending-badge";
           return '<div class="ic-rec-row">'
             + '<span><strong>' + esc(r.theme) + '：</strong>' + lightText(r.currentLight) + ' → ' + lightText(r.recommendedLight) + '（' + esc(r.action) + '）</span>'
-            + '<span class="ic-pending-badge">' + esc(r.approvalStatus || "待使用者確認") + '</span>'
+            + '<span class="' + bCls + '">' + esc(st) + '</span>'
             + '</div>';
         }).join("");
 
@@ -1496,7 +1508,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           + '<div class="ic-box dissent"><div class="block-title">🛡️ 紅隊反方異議（保留不和稀泥）</div><ul>' + dissItems + '</ul></div>'
           + '</div>'
           + '<div><div class="block-title" style="margin-bottom:6px">📡 未來一週關鍵跨市場指標</div><div class="ic-watch-grid">' + watchHtml + '</div></div>'
-          + (recHtml ? '<div class="ic-rec-strip"><div class="block-title" style="margin:0 0 2px">🚦 主線燈號調整建議（未自動修改）</div>' + recHtml + '</div>' : "")
+          + (recHtml ? '<div class="ic-rec-strip"><div class="block-title" style="margin:0 0 2px">🚦 主線燈號與操作調整建議</div>' + recHtml + '</div>' : "")
           + '<div class="cockpit-cta-row">'
           + '<button type="button" class="primary-btn" id="open-ic-btn">展開 6 大決議與完整辯論紀錄 →</button>'
           + driveBtn
@@ -1593,12 +1605,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
         // 6. themeLightRecommendations
         var recRows = (ic.themeLightRecommendations || []).map(function (r) {
+          var st = r.approvalStatus || "待使用者確認";
+          var bCls = String(st).indexOf("已核准") === 0 ? "ic-approved-badge" : "ic-pending-badge";
           return '<tr><td><strong>' + esc(r.theme) + '</strong></td>'
             + '<td>' + lightText(r.currentLight) + ' → ' + lightText(r.recommendedLight) + '</td>'
             + '<td>' + esc(r.action) + '</td><td>' + esc(r.reason) + '</td>'
-            + '<td><span class="ic-pending-badge">' + esc(r.approvalStatus || "待使用者確認") + '</span></td></tr>';
+            + '<td><span class="' + bCls + '">' + esc(st) + '</span></td></tr>';
         }).join("");
-        var recHtml = '<div class="ic-section"><h3>6. 主線燈號調整建議（僅供決策，未自動改寫主線檔）</h3><div class="table-wrap"><table>'
+        var recHtml = '<div class="ic-section"><h3>6. 主線燈號與操作調整建議</h3><div class="table-wrap"><table>'
           + '<thead><tr><th>主線</th><th>燈號變化</th><th>建議動作</th><th>理由</th><th>核准狀態</th></tr></thead>'
           + '<tbody>' + recRows + '</tbody></table></div></div>';
 
