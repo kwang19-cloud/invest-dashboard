@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 from datetime import datetime
@@ -145,6 +146,8 @@ def _load_outputs_and_themes(outputs_dir: Path) -> tuple[list[dict[str, Any]], l
         return themes, outputs
 
     for path in sorted(outputs_dir.glob("*.md")):
+        if path.name.lower().startswith("ic_"):
+            continue
         raw = path.read_text(encoding="utf-8")
         meta, body = parse_frontmatter(raw)
         kind = str(meta.get("kind") or "")
@@ -232,6 +235,39 @@ def _load_outputs_and_themes(outputs_dir: Path) -> tuple[list[dict[str, Any]], l
     return themes, outputs
 
 
+def _load_ic_meetings(outputs_dir: Path) -> list[dict[str, Any]]:
+    meetings: list[dict[str, Any]] = []
+    if not outputs_dir.exists():
+        return meetings
+    for path in sorted(outputs_dir.glob("ic_*.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise RuntimeError(f"無法解析投委會 JSON {path.name}: {exc}") from exc
+        if not isinstance(data, dict):
+            continue
+        item = dict(data)
+        overall_light = str(item.get("overallLight") or "yellow").lower()
+        if overall_light not in ("green", "yellow", "red"):
+            overall_light = "yellow"
+        item["overallLight"] = overall_light
+        item.setdefault("overallLightLabel", LIGHT_LABEL_DEFAULT[overall_light])
+        item.setdefault("dataAsOf", str(item.get("date") or ""))
+        item.setdefault("driveUrl", "")
+        item.setdefault("filename", path.name)
+
+        md_path = path.with_suffix(".md")
+        if md_path.exists():
+            _, md_body = parse_frontmatter(md_path.read_text(encoding="utf-8"))
+            item["fullReportHtml"] = markdown_to_html(md_body)
+        else:
+            item.setdefault("fullReportHtml", "")
+        meetings.append(item)
+
+    meetings.sort(key=lambda x: (-_date_sort_key(str(x.get("date") or "")), str(x.get("id") or "")), reverse=False)
+    return meetings
+
+
 def _load_whiteboards(whiteboard_dir: Path) -> list[dict[str, Any]]:
     boards: list[dict[str, Any]] = []
     if not whiteboard_dir.exists():
@@ -290,7 +326,9 @@ def _build_index_md(
     notes: list[dict[str, Any]],
     outputs: list[dict[str, Any]],
     whiteboards: list[dict[str, Any]],
+    ic_meetings: list[dict[str, Any]] | None = None,
 ) -> str:
+    ic_list = ic_meetings or []
     latest_evidence = [n for n in notes if n["type"] != "背景框架" and not n["isHistorical"]]
     historical_notes = [n for n in notes if n["isHistorical"]]
     framework_notes = [n for n in notes if n["type"] == "背景框架"]
@@ -300,13 +338,39 @@ def _build_index_md(
         "# 投資交易決策座艙｜索引總表（index.md）",
         "",
         f"> **最後更新（台灣時間）**：{generated_at}",
-        f"> **統計**：活主線 **{len(themes)}** 條｜最新證據 **{len(latest_evidence)}** 篇（歷史快照 **{len(historical_notes)}**／框架 **{len(framework_notes)}**）｜策略報告 **{len(outputs)}** 篇｜白板 **{len(whiteboards)}** 份（待擴寫 **{len(pending_wb)}**）",
+        f"> **統計**：投委會 **{len(ic_list)}** 期｜活主線 **{len(themes)}** 條｜最新證據 **{len(latest_evidence)}** 篇（歷史快照 **{len(historical_notes)}**／框架 **{len(framework_notes)}**）｜策略報告 **{len(outputs)}** 篇｜白板 **{len(whiteboards)}** 份（待擴寫 **{len(pending_wb)}**）",
         "",
         "---",
         "",
-        "## 一、決策座艙｜活躍跨資產主線（Living Theses）",
-        "",
     ]
+    if ic_list:
+        latest_ic = ic_list[0]
+        icon_ic = {"green": "🟢", "yellow": "🟡", "red": "🔴"}.get(latest_ic.get("overallLight", "yellow"), "🟡")
+        lines.extend(
+            [
+                "## 零、跨資產投資委員會（Swarm IC）",
+                "",
+                f"### {icon_ic} 最新決議：{latest_ic.get('title', '')}（數據基準：{latest_ic.get('dataAsOf', '')}）",
+                f"- **CIO 定調**：{latest_ic.get('cioStance', '')}",
+                f"- **燈號標籤**：{latest_ic.get('overallLightLabel', '')}",
+                "",
+                "| 期次日期 | 標題 | 燈號 | 檔名 |",
+                "| :--- | :--- | :---: | :--- |",
+            ]
+        )
+        for ic in ic_list:
+            ic_icon = {"green": "🟢", "yellow": "🟡", "red": "🔴"}.get(ic.get("overallLight", "yellow"), "🟡")
+            lines.append(
+                f"| {ic.get('date', '')} | {ic.get('title', '')} | {ic_icon} {ic.get('overallLightLabel', '')} | `{ic.get('filename', '')}` |"
+            )
+        lines.extend(["", "---", ""])
+
+    lines.extend(
+        [
+            "## 一、決策座艙｜活躍跨資產主線（Living Theses）",
+            "",
+        ]
+    )
     if themes:
         for t in themes:
             icon = {"green": "🟢", "yellow": "🟡", "red": "🔴"}.get(t["riskLight"], "🟡")
@@ -899,6 +963,178 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     th { background: var(--surface-2); font-weight: 700; }
     tr:last-child td { border-bottom: none; }
 
+    /* Cross-Asset IC Card & Drawer */
+    .ic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--purple);
+      border-radius: 16px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .ic-card.light-green { border-top-color: #10b981; }
+    .ic-card.light-yellow { border-top-color: #f59e0b; }
+    .ic-card.light-red { border-top-color: #ef4444; }
+    .ic-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ic-eyebrow {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--purple);
+    }
+    .ic-title {
+      font-size: 18px;
+      font-weight: 850;
+      line-height: 1.32;
+      margin: 2px 0 0;
+    }
+    .ic-select {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    .ic-stance {
+      background: var(--purple-soft);
+      border-left: 3.5px solid var(--purple);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      font-weight: 750;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .ic-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 680px) { .ic-two-col { grid-template-columns: 1fr; } }
+    .ic-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: var(--bg);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .ic-box.consensus { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.35); }
+    .ic-box.dissent { background: var(--danger-soft); border-color: rgba(239, 68, 68, 0.35); }
+    .ic-box ul { margin: 0; padding-left: 17px; }
+    .ic-box li { margin-bottom: 5px; }
+    .ic-box li:last-child { margin-bottom: 0; }
+    .ic-watch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 680px) { .ic-watch-grid { grid-template-columns: 1fr; } }
+    .ic-watch-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      background: var(--bg);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .ic-watch-name { font-weight: 800; color: var(--text); margin-bottom: 3px; }
+    .ic-watch-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 700; color: var(--accent); }
+    .ic-watch-th { font-size: 11.5px; color: var(--amber); font-weight: 700; margin-top: 2px; }
+    .ic-rec-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      font-size: 12.5px;
+    }
+    .ic-rec-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ic-pending-badge {
+      font-size: 11px;
+      font-weight: 750;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      white-space: nowrap;
+    }
+    .ic-section { margin: 0 0 18px; }
+    .ic-section h3 { margin: 0 0 9px; font-size: 15.5px; color: var(--text); padding-bottom: 4px; border-bottom: 2px solid var(--accent-soft); }
+    .ic-agent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+    @media (max-width: 720px) { .ic-agent-grid { grid-template-columns: 1fr; } }
+    .ic-agent-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px;
+      background: var(--bg);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .ic-agent-card h4 { margin: 4px 0 5px; font-size: 14px; }
+    .ic-dir-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 750;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ic-dir-negative { background: var(--danger-soft); color: var(--danger); }
+    .ic-dir-positive { background: var(--green-soft); color: var(--green); }
+    .ic-dir-mixed { background: var(--amber-soft); color: var(--amber); }
+    .ic-dissent-card {
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      background: var(--danger-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .ic-full-report {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--bg);
+      margin-top: 14px;
+    }
+    .ic-full-report summary {
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--accent);
+      padding: 4px 0;
+    }
+    .ic-full-report[open] summary { margin-bottom: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -973,6 +1209,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
     <!-- Tab 1: 決策座艙 -->
     <section id="pane-cockpit" role="tabpanel">
+      <div id="ic-summary-wrap"></div>
       <div id="cockpit-list"></div>
     </section>
 
@@ -1072,6 +1309,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         assets: new Set(),
         tags: new Set(),
         filtersOpen: true,
+        selectedIcId: "",
         theme: localStorage.getItem("invest-theme") || "auto"
       };
 
@@ -1185,6 +1423,190 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           if (s === "all") btn.textContent = "全部（" + DATA.notes.length + "）";
           if (s === "framework") btn.textContent = "核心分析框架（" + fwCount + "）";
         });
+      }
+
+      function lightBadgeClass(light) {
+        return light === "green" ? "lb-green" : (light === "red" ? "lb-red" : "lb-yellow");
+      }
+
+      function lightText(light) {
+        if (light === "green") return "🟢 綠燈";
+        if (light === "red") return "🔴 紅燈";
+        return "🟡 黃燈";
+      }
+
+      function renderIcSummary() {
+        var wrap = document.getElementById("ic-summary-wrap");
+        if (!wrap) return;
+        var meetings = Array.isArray(DATA.icMeetings) ? DATA.icMeetings : [];
+        if (!meetings.length) { wrap.innerHTML = ""; return; }
+
+        var selected = meetings.find(function (m) { return m.id === state.selectedIcId; }) || meetings[0];
+        state.selectedIcId = selected.id;
+
+        var selectHtml = '<select class="ic-select" id="ic-meeting-select" aria-label="切換投委會期次">'
+          + meetings.map(function (m) {
+              var sel = m.id === selected.id ? " selected" : "";
+              return '<option value="' + esc(m.id) + '"' + sel + '>' + esc(m.date) + '｜' + esc(m.title) + '</option>';
+            }).join("")
+          + '</select>';
+
+        var consItems = (selected.consensus || []).slice(0, 3).map(function (c) {
+          return "<li>" + esc(c) + "</li>";
+        }).join("");
+
+        var dissItems = (selected.redTeamDissents || []).slice(0, 3).map(function (d) {
+          return "<li><strong>" + esc(d.target || "紅隊質疑") + "：</strong>" + esc(d.risk || "") + "</li>";
+        }).join("");
+
+        var watchHtml = (selected.topWatchIndicators || []).slice(0, 3).map(function (w) {
+          return '<div class="ic-watch-item">'
+            + '<div class="ic-watch-name">' + esc(w.name) + '</div>'
+            + '<div class="ic-watch-val">' + esc(w.current) + '</div>'
+            + '<div class="ic-watch-th">警戒：' + esc(w.threshold) + '</div>'
+            + '</div>';
+        }).join("");
+
+        var recHtml = (selected.themeLightRecommendations || []).map(function (r) {
+          return '<div class="ic-rec-row">'
+            + '<span><strong>' + esc(r.theme) + '：</strong>' + lightText(r.currentLight) + ' → ' + lightText(r.recommendedLight) + '（' + esc(r.action) + '）</span>'
+            + '<span class="ic-pending-badge">' + esc(r.approvalStatus || "待使用者確認") + '</span>'
+            + '</div>';
+        }).join("");
+
+        var driveBtn = selected.driveUrl
+          ? '<a class="ghost-link" href="' + esc(selected.driveUrl) + '" target="_blank" rel="noopener noreferrer">Drive 紀錄 ↗</a>'
+          : "";
+
+        wrap.innerHTML = '<article class="ic-card light-' + esc(selected.overallLight) + '">'
+          + '<div class="ic-head-row">'
+          + '<div style="min-width:0;flex:1">'
+          + '<div class="ic-eyebrow">🏛️ 跨資產投資委員會（SWARM IC）</div>'
+          + '<h2 class="ic-title">' + esc(selected.title) + '</h2>'
+          + '<div class="badges" style="margin-top:6px">'
+          + '<span class="light-badge ' + lightBadgeClass(selected.overallLight) + '">' + lightIcon(selected.overallLight) + ' ' + esc(selected.overallLightLabel || "") + '</span>'
+          + '<span class="date-text">數據基準：' + esc(selected.dataAsOf || selected.date) + '</span>'
+          + '</div>'
+          + '</div>'
+          + selectHtml
+          + '</div>'
+          + '<div class="ic-stance">CIO 定調：' + esc(selected.cioStance) + '</div>'
+          + '<div class="ic-two-col">'
+          + '<div class="ic-box consensus"><div class="block-title">🤝 委員會共識</div><ul>' + consItems + '</ul></div>'
+          + '<div class="ic-box dissent"><div class="block-title">🛡️ 紅隊反方異議（保留不和稀泥）</div><ul>' + dissItems + '</ul></div>'
+          + '</div>'
+          + '<div><div class="block-title" style="margin-bottom:6px">📡 未來一週關鍵跨市場指標</div><div class="ic-watch-grid">' + watchHtml + '</div></div>'
+          + (recHtml ? '<div class="ic-rec-strip"><div class="block-title" style="margin:0 0 2px">🚦 主線燈號調整建議（未自動修改）</div>' + recHtml + '</div>' : "")
+          + '<div class="cockpit-cta-row">'
+          + '<button type="button" class="primary-btn" id="open-ic-btn">展開 6 大決議與完整辯論紀錄 →</button>'
+          + driveBtn
+          + '</div>'
+          + '</article>';
+
+        var selEl = document.getElementById("ic-meeting-select");
+        if (selEl) {
+          selEl.addEventListener("change", function () {
+            state.selectedIcId = selEl.value;
+            renderIcSummary();
+          });
+        }
+        var openBtn = document.getElementById("open-ic-btn");
+        if (openBtn) {
+          openBtn.addEventListener("click", function () { openIcMeeting(selected.id); });
+        }
+      }
+
+      function openIcMeeting(id) {
+        var meetings = Array.isArray(DATA.icMeetings) ? DATA.icMeetings : [];
+        var ic = meetings.find(function (m) { return m.id === id; });
+        if (!ic) return;
+
+        var badges = '<span class="badge b-concl">Swarm IC</span>'
+          + '<span class="light-badge ' + lightBadgeClass(ic.overallLight) + '">' + lightIcon(ic.overallLight) + ' ' + esc(ic.overallLightLabel || "") + '</span>'
+          + '<span class="badge b-fw">基準 ' + esc(ic.dataAsOf || ic.date) + '</span>';
+
+        var actions = ic.driveUrl
+          ? '<div class="drawer-actions"><a class="action-link" href="' + esc(ic.driveUrl) + '" target="_blank" rel="noopener noreferrer">開啟 Google Drive 完整辯論紀錄 ↗</a></div>'
+          : "";
+
+        var stanceHtml = '<div class="ic-stance" style="margin-bottom:14px">CIO 定調：' + esc(ic.cioStance) + '</div>';
+
+        // 1. marketViews
+        var viewsHtml = '<div class="ic-section"><h3>1. 各市場核心觀點摘要</h3><div class="ic-agent-grid">'
+          + (ic.marketViews || []).map(function (v) {
+              var kd = (v.keyData || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+              var cat = (v.catalysts || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+              return '<div class="ic-agent-card">'
+                + '<div class="card-top"><span class="light-badge ' + lightBadgeClass(v.light) + '">' + lightIcon(v.light) + ' ' + esc(v.agent || "") + '</span></div>'
+                + '<h4>' + esc(v.role) + '</h4>'
+                + '<p style="margin:0 0 6px;font-weight:700;color:var(--text)">' + esc(v.stance) + '</p>'
+                + '<p style="margin:0 0 6px;color:var(--text-2)">' + esc(v.summary) + '</p>'
+                + (kd ? '<div style="font-weight:750;margin-top:5px">關鍵數據</div><ul style="margin:3px 0 6px;padding-left:16px">' + kd + '</ul>' : "")
+                + (cat ? '<div style="font-weight:750;margin-top:5px">1–3 個月催化劑</div><ul style="margin:3px 0 6px;padding-left:16px">' + cat + '</ul>' : "")
+                + (v.falsification ? '<div class="falsify-bar" style="margin-top:6px"><strong>推翻條件：</strong>' + esc(v.falsification) + '</div>' : "")
+                + '</div>';
+            }).join("")
+          + '</div></div>';
+
+        // 2. crossAssetMatrix
+        var matrixRows = (ic.crossAssetMatrix || []).map(function (row) {
+          var dir = row.direction === "positive" ? "positive" : (row.direction === "negative" ? "negative" : "mixed");
+          return '<tr><td><strong>' + esc(row.from) + '</strong></td><td><strong>' + esc(row.to) + '</strong></td>'
+            + '<td><span class="ic-dir-pill ic-dir-' + dir + '">' + esc(row.impactLabel || row.direction) + '</span></td>'
+            + '<td>' + esc(row.mechanism) + '</td></tr>';
+        }).join("");
+        var matrixHtml = '<div class="ic-section"><h3>2. 跨資產交互影響矩陣</h3><div class="table-wrap"><table>'
+          + '<thead><tr><th>來源市場</th><th>影響市場</th><th>方向</th><th>傳導機制</th></tr></thead>'
+          + '<tbody>' + matrixRows + '</tbody></table></div></div>';
+
+        // 3. consensus vs redTeamDissents
+        var consList = (ic.consensus || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
+        var dissCards = (ic.redTeamDissents || []).map(function (d) {
+          return '<div class="ic-dissent-card">'
+            + '<div><strong>質詢對象：</strong>' + esc(d.target) + '</div>'
+            + '<div style="margin-top:3px"><strong>盲點／風險：</strong>' + esc(d.risk) + '</div>'
+            + '<div style="margin-top:3px;color:var(--text-2)"><strong>情境與警訊：</strong>' + esc(d.scenario) + '</div>'
+            + '</div>';
+        }).join("");
+        var debateHtml = '<div class="ic-section"><h3>3. 委員會共識 vs. 反方風控紅隊異議</h3>'
+          + '<div class="ic-box consensus" style="margin-bottom:10px"><div class="block-title">🤝 委員會共識</div><ul>' + consList + '</ul></div>'
+          + '<div class="block-title">🛡️ 紅隊反方異議</div>' + dissCards
+          + '</div>';
+
+        // 4. topWatchIndicators
+        var watchRows = (ic.topWatchIndicators || []).map(function (w) {
+          return '<tr><td><strong>' + esc(w.name) + '</strong></td><td><code>' + esc(w.current) + '</code></td>'
+            + '<td>' + esc(w.threshold) + '</td><td>' + esc(w.why) + '</td></tr>';
+        }).join("");
+        var watchHtml = '<div class="ic-section"><h3>4. 未來一週關鍵跨市場指標</h3><div class="table-wrap"><table>'
+          + '<thead><tr><th>指標</th><th>最新讀值</th><th>警戒門檻</th><th>跨資產意義</th></tr></thead>'
+          + '<tbody>' + watchRows + '</tbody></table></div></div>';
+
+        // 5. coreTargets
+        var targetRows = (ic.coreTargets || []).map(function (t) {
+          return '<tr><td><code>' + esc(t.ticker) + '</code></td><td>' + esc(t.name) + '</td>'
+            + '<td>' + esc(t.consensusBias) + '</td><td>' + esc(t.redTeamNote) + '</td><td>' + esc(t.focus) + '</td></tr>';
+        }).join("");
+        var targetHtml = '<div class="ic-section"><h3>5. 核心標的對照表</h3><div class="table-wrap"><table>'
+          + '<thead><tr><th>代碼</th><th>標的</th><th>共識偏向</th><th>紅隊異議</th><th>觀察重點</th></tr></thead>'
+          + '<tbody>' + targetRows + '</tbody></table></div></div>';
+
+        // 6. themeLightRecommendations
+        var recRows = (ic.themeLightRecommendations || []).map(function (r) {
+          return '<tr><td><strong>' + esc(r.theme) + '</strong></td>'
+            + '<td>' + lightText(r.currentLight) + ' → ' + lightText(r.recommendedLight) + '</td>'
+            + '<td>' + esc(r.action) + '</td><td>' + esc(r.reason) + '</td>'
+            + '<td><span class="ic-pending-badge">' + esc(r.approvalStatus || "待使用者確認") + '</span></td></tr>';
+        }).join("");
+        var recHtml = '<div class="ic-section"><h3>6. 主線燈號調整建議（僅供決策，未自動改寫主線檔）</h3><div class="table-wrap"><table>'
+          + '<thead><tr><th>主線</th><th>燈號變化</th><th>建議動作</th><th>理由</th><th>核准狀態</th></tr></thead>'
+          + '<tbody>' + recRows + '</tbody></table></div></div>';
+
+        var fullReportHtml = ic.fullReportHtml
+          ? '<details class="ic-full-report"><summary>📜 展開三輪完整辯論紀錄（Round 1 專家初稿／Round 2 交叉質詢與紅隊壓測／CIO 裁決）</summary>' + ic.fullReportHtml + '</details>'
+          : "";
+
+        showDrawer(badges, ic.title, actions + stanceHtml + viewsHtml + matrixHtml + debateHtml + watchHtml + targetHtml + recHtml + fullReportHtml);
       }
 
       function renderCockpit() {
@@ -1498,6 +1920,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       applyTheme();
       initMeta();
+      renderIcSummary();
       renderCockpit();
       renderOutputs();
       renderWhiteboards();
@@ -1523,11 +1946,13 @@ def main() -> None:
     now_tpe = datetime.now(ZoneInfo("Asia/Taipei")).strftime("%Y-%m-%d %H:%M 台灣時間")
     notes = _load_notes(Path(args.processed_dir))
     themes, outputs = _load_outputs_and_themes(Path(args.outputs_dir))
+    ic_meetings = _load_ic_meetings(Path(args.outputs_dir))
     whiteboards = _load_whiteboards(Path(args.whiteboard_dir))
     wb_template = _load_whiteboard_template(Path(args.template_whiteboard) if args.template_whiteboard else None)
 
     payload = {
         "generatedAt": now_tpe,
+        "icMeetings": ic_meetings,
         "themes": themes,
         "notes": notes,
         "outputs": outputs,
@@ -1540,14 +1965,14 @@ def main() -> None:
     out_html.parent.mkdir(parents=True, exist_ok=True)
     out_html.write_text(html_out, encoding="utf-8")
 
-    index_md = _build_index_md(now_tpe, themes, notes, outputs, whiteboards)
+    index_md = _build_index_md(now_tpe, themes, notes, outputs, whiteboards, ic_meetings)
     out_md = Path(args.out_index_md)
     out_md.parent.mkdir(parents=True, exist_ok=True)
     out_md.write_text(index_md, encoding="utf-8")
 
     print(
         f"建置完成：{out_html} ({out_html.stat().st_size/1024:.1f} KB)｜"
-        f"活主線 {len(themes)} 條｜證據／框架 {len(notes)} 筆｜"
+        f"投委會 {len(ic_meetings)} 期｜活主線 {len(themes)} 條｜證據／框架 {len(notes)} 筆｜"
         f"策略報告 {len(outputs)} 篇｜白板 {len(whiteboards)} 份"
     )
 

@@ -108,6 +108,47 @@ def main() -> None:
         if not isinstance(note["assets"], list) or not isinstance(note["tags"], list):
             fail(f"第 {idx+1} 筆 note 的 assets/tags 必須為陣列")
 
+    # 3b. 驗證跨資產投委會（icMeetings，允許為空以向後相容）
+    ic_meetings = data.get("icMeetings", [])
+    if not isinstance(ic_meetings, list):
+        fail("icMeetings 必須為陣列")
+    required_ic_fields = (
+        "id",
+        "date",
+        "title",
+        "cioStance",
+        "overallLight",
+        "marketViews",
+        "crossAssetMatrix",
+        "consensus",
+        "redTeamDissents",
+        "topWatchIndicators",
+        "coreTargets",
+        "themeLightRecommendations",
+    )
+    list_ic_fields = (
+        "marketViews",
+        "crossAssetMatrix",
+        "consensus",
+        "redTeamDissents",
+        "topWatchIndicators",
+        "coreTargets",
+        "themeLightRecommendations",
+    )
+    for idx, ic in enumerate(ic_meetings):
+        if not isinstance(ic, dict):
+            fail(f"第 {idx+1} 期 icMeeting 必須為物件")
+        for field in required_ic_fields:
+            if field not in ic or ic[field] in (None, "", []):
+                fail(f"第 {idx+1} 期 icMeeting ({ic.get('title', '?')}) 缺少或空欄位：{field}")
+        if ic["overallLight"] not in VALID_LIGHTS:
+            fail(f"第 {idx+1} 期 icMeeting overallLight 不合法：{ic['overallLight']}")
+        for lf in list_ic_fields:
+            if not isinstance(ic[lf], list) or len(ic[lf]) == 0:
+                fail(f"第 {idx+1} 期 icMeeting 的 {lf} 必須為非空陣列")
+        if len(ic["topWatchIndicators"]) < 3:
+            fail(f"第 {idx+1} 期 icMeeting 的 topWatchIndicators 至少需 3 項")
+
     # 4. 抽出所有非 JSON <script> 區塊執行 node --check
     script_blocks = re.findall(r"<script(?![^>]*type=[\"']application/json[\"'])[^>]*>(.*?)</script>", content, re.S | re.I)
     if not script_blocks:
@@ -130,9 +171,9 @@ def main() -> None:
 
     print(
         f"[驗證通過] {target.name}｜大小：{size_bytes/1024:.1f} KB｜"
-        f"活主線：{len(data['themes'])} 條｜證據／框架：{len(data['notes'])} 筆｜"
-        f"策略報告：{len(data['outputs'])} 篇｜白板：{len(data['whiteboards'])} 份｜"
-        f"JS 語法與零依賴檢查 OK"
+        f"投委會：{len(ic_meetings)} 期｜活主線：{len(data['themes'])} 條｜"
+        f"證據／框架：{len(data['notes'])} 筆｜策略報告：{len(data['outputs'])} 篇｜"
+        f"白板：{len(data['whiteboards'])} 份｜JS 語法與零依賴檢查 OK"
     )
 
 
